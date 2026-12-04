@@ -1,0 +1,15 @@
+/* Toasts overlay the workspace, without shifting its layout. */
+.pilot #status.toast-notice[hidden]{display:none!important}
+.pilot #status.toast-notice{position:fixed;inset:auto;top:max(18px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));z-index:60;width:min(390px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;margin:0;padding:14px;display:grid;grid-template-columns:34px minmax(0,1fr) 32px;align-items:start;gap:11px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--alert-accent,var(--cyan));border-radius:14px;box-shadow:0 12px 36px #102b4b26,0 2px 6px #102b4b10;animation:toast-in .2s ease-out}
+.pilot #status .toast-icon{display:grid;place-items:center;width:34px;height:34px;background:var(--bg);border:1px solid var(--alert-accent,var(--cyan));border-radius:50%;color:var(--alert-accent,var(--cyan));font-size:20px;line-height:1;font-weight:850}
+.pilot #status .toast-copy{min-width:0;overflow-wrap:anywhere;padding-top:1px}
+.pilot #status #statusTitle{font-size:.95em;line-height:1.35;margin:0}
+.pilot #status #statusMessage{font-size:.86em;line-height:1.5;margin:4px 0 0}
+.pilot #status .toast-dismiss{display:grid;place-items:center;width:32px;min-width:32px;height:32px;min-height:32px;padding:0;margin:0;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:23px;line-height:1}
+.pilot #status .toast-dismiss:hover{background:var(--bg);color:var(--ink)}
+.pilot #status .toast-dismiss:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@keyframes toast-in{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.pilot #status.toast-notice{top:auto;right:max(10px,env(safe-area-inset-right));left:max(10px,env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));width:auto;max-width:440px;margin-inline:auto;max-height:calc(100dvh - 110px);grid-template-columns:34px minmax(0,1fr) 44px;gap:9px;padding:12px;animation-name:toast-in-mobile}.pilot:has(#dashboard:not([hidden])) #status.toast-notice{bottom:calc(var(--mobile-nav-height,76px) + 12px)}.pilot #status .toast-dismiss{min-height:44px;min-width:44px;width:44px;height:44px}.pilot #status .toast-icon{margin-top:4px}}
+@keyframes toast-in-mobile{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.pilot #status.toast-notice{animation:none}}
+:root[data-motion=reduce] .pilot #status.toast-notice{animation:none}

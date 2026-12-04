@@ -4,12 +4,34 @@ const url="https://jpnhqzsnhrcimzyocwgh.supabase.co", key="sb_publishable_sdcYtp
 const $=id=>document.getElementById(id);
 let session=null,profile=null,portuguese=false,busy=false,selectedId=null,searchTerm="",pending=null,historyVersion=0;
 const money=n=>"W$ "+Number(n).toLocaleString(staffPortuguese?"pt-BR":"en-US");
+let toastTimer=null,toastRemaining=0,toastStarted=0,toastHover=false,toastFocus=false;
+function pauseToast(){
+ if(toastTimer!==null){clearTimeout(toastTimer);toastTimer=null;toastRemaining=Math.max(0,toastRemaining-(Date.now()-toastStarted));}
+}
+function resumeToast(){
+ if($("status").hidden||toastRemaining<=0||toastHover||toastFocus||document.hidden||toastTimer!==null)return;
+ toastStarted=Date.now();toastTimer=setTimeout(()=>{toastTimer=null;toastRemaining=0;say();},toastRemaining);
+}
 function say(message="",kind="info",title=""){
- const box=$("status");box.hidden=!message;box.dataset.kind=kind;
- $("statusTitle").textContent=tr(title||({success:"Success",error:"Action unsuccessful",warning:"Attention",info:"Status"}[kind]));
+ pauseToast();toastRemaining=0;
+ const box=$("status");
+ if(!message){box.hidden=true;$("statusTitle").textContent="";$("statusMessage").textContent="";toastHover=false;toastFocus=false;return;}
+ const severity=["success","error","warning","info"].includes(kind)?kind:"info";
+ box.dataset.kind=severity;
+ $("statusIcon").textContent=({success:"✓",error:"×",warning:"!",info:"i"})[severity];
+ $("statusTitle").textContent=tr(title||({success:"Success",error:"Action unsuccessful",warning:"Attention",info:"Status"}[severity]));
  $("statusMessage").textContent=tr(message);
+ box.hidden=false;toastHover=box.matches(":hover");toastFocus=box.contains(document.activeElement);
+ // Keep warnings, errors, and progress messages visible until explicitly replaced or dismissed.
+ if(severity==="success"||(severity==="info"&&!/(?:…|\.\.\.)\s*$/.test(message)))toastRemaining=severity==="success"?5500:6500;
+ resumeToast();
 }
 $("dismissStatus").onclick=()=>say();
+$("status").addEventListener("mouseenter",()=>{toastHover=true;pauseToast();});
+$("status").addEventListener("mouseleave",()=>{toastHover=false;resumeToast();});
+$("status").addEventListener("focusin",()=>{toastFocus=true;pauseToast();});
+$("status").addEventListener("focusout",e=>{toastFocus=$("status").contains(e.relatedTarget);if(!toastFocus)resumeToast();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseToast();else resumeToast();});
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
 async function api(path,method="GET",body,token=session?.access_token){
  const headers={apikey:key,"Content-Type":"application/json"};
@@ -18,7 +40,7 @@ async function api(path,method="GET",body,token=session?.access_token){
  if(!r.ok){const e=new Error("Request unsuccessful");e.status=r.status;try{e.detail=(await r.json()).message;}catch{}throw e;}
  return r.status===204?null:await r.json();
 }
-function clear(){resetWorkspace();resetDaily();resetBookProfile();resetSupport();resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;setLocale(true);help();if($("staffGuideDialog").open)$("staffGuideDialog").close();selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
+function clear(){say();resetWorkspace();resetDaily();resetBookProfile();resetSupport();resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;setLocale(true);help();if($("staffGuideDialog").open)$("staffGuideDialog").close();selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
 function handle(e){if(e.status===401){clear();say(tr("Session expired or sign-in unsuccessful. Please sign in again."),"error");}else say(tr("Unable to complete the request. Check your connection or contact school staff."),"error");}
 const PT_PREF="wizwallet-pt-help";
 try{portuguese=localStorage.getItem(PT_PREF)==="on";}catch{}
