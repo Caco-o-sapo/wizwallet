@@ -14,3 +14,42 @@
 :root[data-text-size=larger] .play-upcoming{grid-template-columns:minmax(0,1fr)}:root[data-text-size=larger] .play-level small{font-size:16px}:root[data-text-size=larger] .play-cover-grid{display:none}:root[data-text-size=larger] .play-hero .play-art{display:none}
 
 .play-pack-picker{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.play-pack-picker select{min-width:0;max-width:100%}.play-pack-picker .muted{line-height:1.45}.play-levels[hidden]{display:none!important}
+
+/* V0.9.3.4 — visual collection library, no dropdown. */
+.play-pack-picker{padding:0;border:0;background:none;gap:14px}
+.collection-modes,.book-collections,.play-levels{border:0;padding:0;margin:0;min-inline-size:0}
+.collection-modes legend,.book-collections legend,.play-levels legend{font-weight:800;margin-bottom:10px;font-size:1em}
+.collection-mode-grid,.difficulty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.collection-mode,.difficulty-grid .play-level,.collection-card{position:relative;min-width:0;cursor:pointer;border:1px solid var(--line);border-radius:13px;background:var(--panel);transition:box-shadow .18s,border-color .18s,transform .18s}
+.collection-mode{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:12px;min-height:108px;overflow-wrap:anywhere}
+.collection-mode input,.difficulty-grid .play-level input,.collection-card input{position:absolute!important;opacity:0;width:1px!important;height:1px!important;min-height:0!important;margin:0!important;padding:0!important;pointer-events:none}
+.collection-mode-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e7f5fc;color:#102b4b;font-size:19px;font-weight:850}
+.collection-mode:nth-child(2) .collection-mode-mark{background:#102b4b;color:#fff}.collection-mode:nth-child(3) .collection-mode-mark{background:#55477c;color:#fff}
+.collection-mode strong,.collection-mode small,.collection-card strong,.collection-card small,.difficulty-grid .play-level strong,.difficulty-grid .play-level small{display:block;line-height:1.35;overflow-wrap:anywhere}
+.collection-mode strong,.difficulty-grid .play-level strong{font-size:.9em}.collection-mode small,.collection-card small,.difficulty-grid .play-level small{font-size:.77em;color:var(--muted);margin-top:3px}
+.collection-mode:has(input:checked),.collection-card:has(input:checked),.difficulty-grid .play-level:has(input:checked){border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+.collection-mode:has(input:focus-visible),.collection-card:has(input:focus-visible),.difficulty-grid .play-level:has(input:focus-visible){outline:3px solid var(--cyan);outline-offset:3px}
+.difficulty-grid .play-level{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;padding:12px;min-height:110px}
+.difficulty-grid .level-number{width:auto;height:auto;padding:6px 9px;font-size:15px;letter-spacing:2px;display:inline-flex;gap:0;white-space:nowrap}.level-empty{opacity:.5}
+.book-collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.collection-card{padding:8px;display:flex;flex-direction:column;gap:8px;min-height:112px}
+.collection-cover{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.55;padding:9px 9px 8px 14px;background:linear-gradient(145deg,#102b4b,#24628b);color:#fff;border-radius:8px;min-height:62px}
+.collection-cover:after{content:"";position:absolute;z-index:-1;right:-18px;bottom:-35px;width:85px;height:85px;border:12px solid #ffffff18;border-radius:50%}
+.collection-spine{position:absolute;left:5px;top:0;bottom:0;width:2px;background:#ffffff35}
+.collection-book-label{font-size:clamp(14px,1.9vw,23px);font-weight:850;line-height:1.08;overflow-wrap:anywhere}
+.collection-book-art{font-size:11px;letter-spacing:2px;color:#f9d477;font-weight:800}
+.collection-card[data-series=teens] .collection-cover{background:linear-gradient(145deg,#55477c,#346c88)}
+.collection-meta{display:block;min-width:0;padding:0 2px}.collection-meta strong{font-size:.92em}
+.collection-check{display:none;position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;background:#08764d;color:white;font-size:12px;font-weight:800;place-items:center;z-index:2;border:1px solid white}
+.collection-card:has(input:checked) .collection-check,.difficulty-grid .play-level:has(input:checked) .collection-check{display:grid}
+.collection-summary{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.collection-summary>div{min-width:0;display:grid;gap:4px}.collection-summary strong{overflow-wrap:anywhere}.collection-summary p{font-size:.83em;line-height:1.5}
+.collection-count{flex:none;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.8em;color:var(--ink);font-weight:700;white-space:nowrap}
+.book-collections[hidden],.play-levels[hidden]{display:none!important}
+@media(min-width:1051px){#playLobby.play-lobby{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}}
+@media(max-width:760px){.collection-mode-grid,.difficulty-grid{gap:6px}.collection-mode,.difficulty-grid .play-level{padding:9px;min-height:105px}.collection-mode strong,.difficulty-grid .play-level strong{font-size:13px}.collection-mode small,.difficulty-grid .play-level small{font-size:11px}.collection-mode-mark{width:31px;height:31px}.book-collection-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.collection-card{padding:6px;min-height:98px}.collection-book-label{font-size:16px}.collection-cover{padding:8px 7px 7px 12px}.collection-meta small{font-size:12px}}
+@media(max-width:380px){.collection-mode-grid,.difficulty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.book-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-summary{flex-wrap:wrap}}
+:root[data-text-size=larger] .collection-mode-grid,:root[data-text-size=larger] .difficulty-grid,:root[data-text-size=larger] .book-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-text-size=larger] .collection-mode strong,:root[data-text-size=larger] .difficulty-grid .play-level strong,:root[data-text-size=larger] .collection-card strong{font-size:17px}
+:root[data-text-size=larger] .collection-mode small,:root[data-text-size=larger] .difficulty-grid .play-level small,:root[data-text-size=larger] .collection-card small{font-size:15px}
+@media(hover:hover){.collection-mode:hover,.collection-card:hover,.difficulty-grid .play-level:hover{border-color:var(--cyan)}}
