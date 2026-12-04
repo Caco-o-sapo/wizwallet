@@ -25,7 +25,7 @@ function drawUserDirectory(){
  const b=el("button",undefined,"user-choice");b.type="button";b.setAttribute("aria-pressed",String(userSelected===u.id));
  const avatar=el("span",u.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name"),meta=el("span",undefined,"user-choice-meta");
  name.append(el("strong",u.display_name),el("small","@"+u.username,"muted"));meta.append(el("span",userRoleLabels[u.role]??u.role,"muted"),el("span",u.active?"Active":"Inactive","invite-badge "+(u.active?"available":"expired")));b.append(avatar,name,meta);
- b.onclick=()=>{if(busy)return;userSelected=u.id;drawUserDirectory();drawUserDetails();};host.append(b);
+ b.onclick=()=>{if(busy)return;userSelected=u.id;drawUserDirectory();drawUserDetails();mobileReveal($("userDetails"));};host.append(b);
  }
  if(!rows.length)host.append(el("p","No matching accounts.","muted"));
 }

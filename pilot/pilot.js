@@ -18,7 +18,7 @@ async function api(path,method="GET",body,token=session?.access_token){
  if(!r.ok){const e=new Error("Request unsuccessful");e.status=r.status;try{e.detail=(await r.json()).message;}catch{}throw e;}
  return r.status===204?null:await r.json();
 }
-function clear(){forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
+function clear(){resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
 function handle(e){if(e.status===401){clear();say("Session expired or sign-in unsuccessful. Please sign in again.","error");}else say("Unable to complete the request. Check your connection or contact school staff.","error");}
 function help(){document.querySelectorAll(".pt").forEach(e=>e.hidden=!portuguese);}
 $("help").onclick=()=>{portuguese=!portuguese;$("help").setAttribute("aria-pressed",String(portuguese));help();};
@@ -75,7 +75,7 @@ function renderDirectory(balances){
  const avatar=el("span",b.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name");
  name.append(el("strong",b.display_name),el("small","@"+b.username,"muted"));
  button.append(avatar,name,el("strong",money(b.balance),"student-money"));
- button.onclick=async()=>{if(busy)return;if(pending&&pending.payload.p_student!==b.id){say("Resolve the pending transaction before switching students.","warning");return;}selectedId=b.id;draw();try{await showSelected(balances);}catch(e){handle(e);}};
+ button.onclick=async()=>{if(busy)return;if(pending&&pending.payload.p_student!==b.id){say("Resolve the pending transaction before switching students.","warning");return;}selectedId=b.id;draw();try{const task=showSelected(balances);mobileReveal($("staff"));await task;}catch(e){handle(e);}};
  results.append(button);
  }
  }
@@ -173,6 +173,7 @@ function showPage(page){
  $("dashboard").dataset.role=profile?.role??"";
  if(student)$("studentHistoryHost").append($("historyPanel"));else $("walletPage").append($("historyPanel"));
  if(page==="settings"&&profile)renderSettings();
+ renderMobileNav(page);
 }
 function resetCodes(){
  generatedCodes=[];inviteRows=[];inviteSelection.clear();$("inviteHistory").replaceChildren();$("codeMetrics").replaceChildren();$("codeSearch").value="";$("codeStatus").value="all";$("codeRoleFilter").value="all";$("showArchived").checked=false;$("batchFilter").replaceChildren(new Option("All batches","all"));$("codeList").replaceChildren();$("codeOutput").hidden=true;$("adminNav").hidden=true;
