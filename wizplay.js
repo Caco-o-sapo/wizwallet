@@ -2,7 +2,7 @@
 let wordState=null,wordLast={};
 const wordLevels={beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"};
 const wordLabels=["absent","present","exact"],wordSymbols=["×","↔","✓"];
-function resetWizPlay(){wordState=null;wordLast={};document.querySelector('input[name="playCollection"][value="general"]').checked=true;$("playLevel").querySelector('input[value="beginner"]').checked=true;for(const id of ["wizardCollections","teensCollections"])$(id).querySelector("input").checked=true;syncBookPack();$("playHero").hidden=false;$("playLobby").hidden=false;$("wordGame").hidden=true;$("wordBoard").replaceChildren();$("wordKeys").replaceChildren();$("wordResult").replaceChildren();$("wordResult").hidden=true;wordFeedback("");$("wordHintText").textContent="";$("wordHintText").hidden=true;}
+function resetWizPlay(){wordState=null;wordLast={};document.querySelector('input[name="playCollection"][value="general"]').checked=true;$("playLevel").querySelector('input[value="beginner"]').checked=true;for(const id of ["wizardCollections","teensCollections"])$(id).querySelector("input").checked=true;syncBookPack();$("playHero").hidden=false;$("playLobby").hidden=false;$("practiceSetup").hidden=true;$("wordGame").hidden=true;$("wordBoard").replaceChildren();$("wordKeys").replaceChildren();$("wordResult").replaceChildren();$("wordResult").hidden=true;wordFeedback("");$("wordHintText").textContent="";$("wordHintText").hidden=true;}
 function openWizPlay(){if(!busy&&profile?.role==="student")showPage("play");}
 $("playTab").onclick=openWizPlay;
 function newWord(){
@@ -11,10 +11,10 @@ function newWord(){
  const {pack,level,list}=selectedCollection();if(!list?.length)return;
  const options=list.filter(w=>w[0]!==wordLast[level]),entry=options[Math.floor(Math.random()*options.length)]??list[0];wordLast[level]=entry[0];
  wordState={level,label:pack?pack.label:wordLevels[level],entry,rows:[],draft:"",done:false,won:false,hint:false};
- $("playLobby").hidden=true;$("playHero").hidden=true;$("wordGame").hidden=false;buildWordKeys();renderWord();wordFeedback("Enter five letters.","Digite cinco letras.");
+ $("playLobby").hidden=true;$("practiceSetup").hidden=true;$("playHero").hidden=true;$("wordGame").hidden=false;buildWordKeys();renderWord();wordFeedback("Enter five letters.","Digite cinco letras.");
 }
 $("playStart").onclick=newWord;
-$("wordExit").onclick=()=>{wordState=null;$("wordGame").hidden=true;$("playLobby").hidden=false;$("playHero").hidden=false;$("wordResult").replaceChildren();$("wordBoard").replaceChildren();$("wordKeys").replaceChildren();$("wordHintText").textContent="";wordFeedback("");};
+$("wordExit").onclick=()=>{wordState=null; $("wordGame").hidden=true;$("playLobby").hidden=true;$("playHero").hidden=true;$("practiceSetup").hidden=false;$("wordResult").replaceChildren();$("wordBoard").replaceChildren();$("wordKeys").replaceChildren();$("wordHintText").textContent="";wordFeedback("");};
 function buildWordKeys(){
  const host=$("wordKeys");host.replaceChildren();
  for(const row of ["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"]){
@@ -78,3 +78,7 @@ for(const control of document.querySelectorAll('.play-pack-picker input[type="ra
 syncBookPack();
 
 function wordFeedback(en,pt=""){ $("wordFeedback").textContent=en; $("wordFeedbackPT").textContent=pt; }
+
+function openPracticeSetup(){if(busy||profile?.role!=="student")return;resetDaily();$("playLobby").hidden=true;$("playHero").hidden=true;$("wordGame").hidden=true;$("practiceSetup").hidden=false;$("practiceBack").focus();}
+$("practiceOpen").onclick=openPracticeSetup;
+$("practiceBack").onclick=()=>{if(busy)return;$("practiceSetup").hidden=true;$("playLobby").hidden=false;$("playHero").hidden=false;$("practiceOpen").focus();};

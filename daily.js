@@ -1,7 +1,7 @@
 "use strict";
 let dailyState=null,dailyPending=null,dailyDraft="";
 function dailyMessage(en="",pt=""){$("dailyFeedback").textContent=en;$("dailyFeedbackPT").textContent=pt;}
-function resetDaily(){dailyState=null;dailyPending=null;dailyDraft="";$("dailyGame").hidden=true;$("dailyBoard").replaceChildren();$("dailyKeys").replaceChildren();$("dailyResult").replaceChildren();$("dailyResult").hidden=true;dailyMessage();}
+function resetDaily(){resetDailyRanking();dailyState=null;dailyPending=null;dailyDraft="";$("dailyGame").hidden=true;$("dailyBoard").replaceChildren();$("dailyKeys").replaceChildren();$("dailyResult").replaceChildren();$("dailyResult").hidden=true;dailyMessage();}
 function dailyDate(){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).filter(x=>x.type!=="literal").reduce((obj,x)=>(obj[x.type]=x.value,obj),{});}
 function localDailyDate(){const d=dailyDate();return d.year+"-"+d.month+"-"+d.day;}
 function dailySnapshot(data){
@@ -20,6 +20,7 @@ function renderDaily(){
  for(const b of $("dailyKeys").querySelectorAll("button")){const k=b.dataset.key,v=seen[k];b.className="word-key"+(v!==undefined?" "+wordLabels[v]:"")+(k.length>1?" word-key-wide":"");b.disabled=s.done||busy;b.setAttribute("aria-label",k==="Backspace"?"Delete letter":k==="Enter"?"Submit guess":k+(v!==undefined?", "+wordLabels[v]:""));}
  $("dailyKeys").hidden=s.done;
  const result=$("dailyResult");result.hidden=!s.done;result.replaceChildren();
+ $("dailyRankingEntry").hidden=!s.done;
  if(s.done){result.append(el("h3",s.won?"Well done!":"Here's today's word"),el("strong",s.answer[0],"word-answer"),el("p",s.answer[1],"word-translation"),el("p",s.answer[2]),el("p",s.answer[3],"word-example"),el("p",s.won?"Solved in "+s.rows.length+" of 6 tries.":"You used all six tries.","muted"));}
 }
 async function openDaily(){
@@ -28,12 +29,12 @@ async function openDaily(){
  try{
  const data=await api("/rest/v1/rpc/wiz_daily_start","POST",{});
  if(profile!==who)return;
- wordState=null;$("wordGame").hidden=true;$("playHero").hidden=true;$("playLobby").hidden=true;$("dailyGame").hidden=false;buildDailyKeys();dailySnapshot(data);dailyMessage(data.done?"Today's puzzle is complete.":"Enter a five-letter word.",data.done?"Desafio de hoje concluído.":"Digite uma palavra de cinco letras.");help();
+ wordState=null;$("wordGame").hidden=true;$("practiceSetup").hidden=true;$("playHero").hidden=true;$("playLobby").hidden=true;$("dailyGame").hidden=false;buildDailyKeys();dailySnapshot(data);dailyMessage(data.done?"Today's puzzle is complete.":"Enter a five-letter word.",data.done?"Desafio de hoje concluído.":"Digite uma palavra de cinco letras.");help();
  }catch(e){if(e.status===401)handle(e);else if(profile===who){if($("dailyGame").hidden)say("Daily challenge could not be loaded. Please try again.","warning");else dailyMessage("Could not refresh saved progress. Try again.","Não foi possível atualizar o progresso. Tente novamente.");}}
  finally{busy=false;$("dailyStart").disabled=false;$("dailyRefresh").disabled=false;$("dailyExit").disabled=false;if(dailyState&&!$("dailyGame").hidden)renderDaily();}
 }
 $("dailyStart").onclick=openDaily;$("dailyRefresh").onclick=openDaily;
-$("dailyExit").onclick=()=>{if(busy)return;resetDaily();$("playHero").hidden=false;$("playLobby").hidden=false;$("dailyStart").focus();};
+$("dailyExit").onclick=()=>{if(busy)return;resetDaily();$("practiceSetup").hidden=true;$("playHero").hidden=false;$("playLobby").hidden=false;$("dailyStart").focus();};
 async function dailySubmit(){
  const s=dailyState;if(!s||s.done||busy||profile?.role!=="student")return;
  if(dailyDraft.length!==5){dailyMessage("Enter a five-letter word.","Digite cinco letras.");return;}
