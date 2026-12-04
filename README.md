@@ -1,7 +1,8 @@
-# WizWallet
+# WizWallet — authenticated app
 
-**Your progress pays off.**
+Private testing with fictional accounts only. See [ROADMAP.md](ROADMAP.md) for implementation status and pending work.
 
-Internal school rewards wallet. No real money, online store or peer transfers. The authenticated pilot is at `/pilot/`; the root redirects to it. The fictional V0.1 interface is retired, but remains in Git history. Shared stylesheet and icon remain in use.
+The app uses Supabase Auth password login with in-memory sessions by default, optional short-lived access token in sessionStorage for the current private tab and a publishable key; usernames map to internal addresses, not real inboxes. Role and transaction authorization is enforced in the database. Invitations, individual and group rewards, user management, avatars, and authenticated password changes are implemented. Administrative recovery by code is implemented but issuance is disabled pending native Auth configuration and end-to-end testing. See the roadmap. The authenticated app now lives at `/`. Legacy `/pilot/` links redirect to the root. The old manifest identity is retained to support migration of installed PWAs. No real student data until school authorization and security review.
 
-See [ROADMAP.md](ROADMAP.md) and [pilot/README.md](pilot/README.md). Serve the root with a static server for development. Use fictional accounts only until school approval, privacy review and security testing are complete. Never commit secrets or student records.
+
+PWA: install from a supported browser. Offline fallback contains no account data; all wallet operations require internet.

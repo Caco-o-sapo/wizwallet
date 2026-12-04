@@ -2,14 +2,14 @@
 let wordState=null,wordLast={};
 const wordLevels={beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"};
 const wordLabels=["absent","present","exact"],wordSymbols=["×","↔","✓"];
-function resetWizPlay(){wordState=null;wordLast={};$("playLevel").querySelector('input[value="beginner"]').checked=true;$("playHero").hidden=false;$("playLobby").hidden=false;$("wordGame").hidden=true;$("wordBoard").replaceChildren();$("wordKeys").replaceChildren();$("wordResult").replaceChildren();$("wordResult").hidden=true;$("wordFeedback").textContent="";$("wordHintText").textContent="";$("wordHintText").hidden=true;}
+function resetWizPlay(){wordState=null;wordLast={};$("playPack").value="general";syncBookPack();$("playLevel").querySelector('input[value="beginner"]').checked=true;$("playHero").hidden=false;$("playLobby").hidden=false;$("wordGame").hidden=true;$("wordBoard").replaceChildren();$("wordKeys").replaceChildren();$("wordResult").replaceChildren();$("wordResult").hidden=true;$("wordFeedback").textContent="";$("wordHintText").textContent="";$("wordHintText").hidden=true;}
 function openWizPlay(){if(!busy&&profile?.role==="student")showPage("play");}
 $("playTab").onclick=openWizPlay;
 function newWord(){
  if(busy||profile?.role!=="student")return;
- const level=$("playLevel").querySelector("input:checked")?.value,list=wizWords[level];if(!list)return;
+ const pack=wizBookPacks.find(p=>p.id===$("playPack").value),level=pack?pack.id:$("playLevel").querySelector("input:checked")?.value,list=pack?pack.words:wizWords[level];if(!list)return;
  const options=list.filter(w=>w[0]!==wordLast[level]),entry=options[Math.floor(Math.random()*options.length)]??list[0];wordLast[level]=entry[0];
- wordState={level,entry,rows:[],draft:"",done:false,won:false,hint:false};
+ wordState={level,label:pack?pack.label:wordLevels[level],entry,rows:[],draft:"",done:false,won:false,hint:false};
  $("playLobby").hidden=true;$("playHero").hidden=true;$("wordGame").hidden=false;buildWordKeys();renderWord();$("wordFeedback").textContent="Enter five letters.";
 }
 $("playStart").onclick=newWord;
@@ -24,7 +24,7 @@ function buildWordKeys(){
 }
 function renderWord(){
  if(!wordState)return;const s=wordState,host=$("wordBoard");host.replaceChildren();
- $("wordRound").textContent=wordLevels[s.level]+" · "+s.rows.length+" of 6 tries";
+ $("wordRound").textContent=s.label+" · "+s.rows.length+" of 6 tries";
  const seen={};
  for(let i=0;i<6;i++){
  const row=el("div",undefined,"word-row");row.setAttribute("role","group");row.setAttribute("aria-label","Attempt "+(i+1));const saved=s.rows[i],letters=saved?saved.guess:i===s.rows.length&&!s.done?s.draft:"";
@@ -56,3 +56,7 @@ document.addEventListener("keydown",e=>{
 });
 
 $("playDictionaryCount").textContent=wizDictionary.size.toLocaleString("en-US")+" words";
+
+function syncBookPack(){const p=wizBookPacks.find(x=>x.id===$("playPack").value);$("playLevel").hidden=!!p;$("playLevel").disabled=!!p;$("playPackDescription").textContent=p?p.desc+" · "+p.words.length+" practice words. Inspired by the guide, not an official glossary.":"Choose a difficulty level for general English.";}
+for(const p of wizBookPacks){const option=el("option",p.label+" · "+p.words.length+" words");option.value=p.id;$("playPack").querySelectorAll("optgroup")[p.id.startsWith("w")?0:1].append(option);}
+$("playPack").onchange=syncBookPack;syncBookPack();
