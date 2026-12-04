@@ -1,0 +1,17 @@
+# WizWallet — support, backup and maintenance
+Status: implementation and release preparation only; no production approval.
+
+## Support workflow
+Signed-in active accounts may submit structured technical reports: screen, symptom, device category, frequency. No free text, attachments, location, passwords, tokens, names or balance snapshots. The database retains an internal reporter ID to restrict access, rate-limit and show users their own reports; the inbox does not expose reporter IDs or names. This is not anonymous reporting. Limit: three reports per fifteen minutes and ten per day per account; retries with the same request ID and content are idempotent. Only active admins may list all reports and change status. This is technical support, not an emergency, safeguarding or account recovery channel. Use school staff directly for personal or account issues. Before launch agree on staff ownership, retention and deletion procedure with school administration.
+
+## Backup procedure (proposed, not yet executed)
+- The school owner must confirm the Supabase plan and backup options in Database > Backups. Supabase recommends regular external logical exports for free-tier projects; managed backups depend on plan. See https://supabase.com/docs/guides/platform/backups and https://supabase.com/docs/guides/platform/migrating-within-supabase.
+- Before launch and before schema changes, an authorized administrator should create a supported encrypted backup, stored in a restricted school-controlled location, not GitHub, chat, public storage or personal devices. Set a regular schedule and retention with the school; proposed daily when in use.
+- Inventory schema, migrations, roles/grants, Auth account data, private tables, Vault-dependent invite encryption, edge functions and configuration. Standard database dumps may omit managed schemas, role passwords, Storage objects and secret configuration. Confirm the supported restore path and key handling; never export secrets in logs or the repository. Separate configuration inventory from secret values.
+- Restore into an isolated approved test environment, never overwrite the live project during a drill. Verify roles and RLS, account login, ledger balances and reversal relationships, invitation state, reports, recovery disabled state and support access. Document results without student details or credentials. Verify schema and record counts, aggregate ledger sums, no negative balances and reference integrity before returning to service.
+- If failure occurs, notify authorized staff, stop mutations using an approved maintenance procedure, preserve evidence securely, determine the last known-good backup, reconcile paper or later entries with staff, and resume only after validation. Do not blindly rerun migrations or restore into the live database.
+- GitHub version history backs up code, not Supabase data. A rollback of code does not undo database changes. Keep deployment commit and migration history aligned.
+- Keep private pilot data fictional until authorization and security review. No backup file or restore was created/executed in this update.
+
+## Release checks
+Review security advisors and Auth settings; verify end-to-end role isolation, login, enrollment, session revocation, reversal, PWA, report submission and status, mobile UI and PT Help; confirm backups and a restore drill; agree data retention, incident handling and school approval. No credential recovery activation in this update.

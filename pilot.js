@@ -18,7 +18,7 @@ async function api(path,method="GET",body,token=session?.access_token){
  if(!r.ok){const e=new Error("Request unsuccessful");e.status=r.status;try{e.detail=(await r.json()).message;}catch{}throw e;}
  return r.status===204?null:await r.json();
 }
-function clear(){resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
+function clear(){resetSupport();resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
 function handle(e){if(e.status===401){clear();say("Session expired or sign-in unsuccessful. Please sign in again.","error");}else say("Unable to complete the request. Check your connection or contact school staff.","error");}
 const PT_PREF="wizwallet-pt-help";
 try{portuguese=localStorage.getItem(PT_PREF)==="on";}catch{}
@@ -176,17 +176,17 @@ $("refresh").onclick=async()=>{if(busy||!profile)return;if(pending){say("Retry t
 let generatedCodes=[];
 function showPage(page){
  const admin=profile?.role==="admin",student=profile?.role==="student",staff=admin||profile?.role==="teacher";
- const map={wallet:"walletPage",codes:"codesPage",users:"usersPage",batch:"batchPage",reports:"reportsPage",history:"studentHistoryPage",card:"studentCardPage",settings:"settingsPage",play:"playPage"};
- const allowed=["wallet","settings",...(student?["history","card","play"]:[]),...(staff?["batch"]:[]),...(admin?["codes","users","reports"]:[])];
+ const map={wallet:"walletPage",codes:"codesPage",users:"usersPage",batch:"batchPage",reports:"reportsPage",history:"studentHistoryPage",card:"studentCardPage",settings:"settingsPage",play:"playPage",support:"supportPage"};
+ const allowed=["wallet","settings",...(student?["history","card","play"]:[]),...(staff?["batch"]:[]),...(admin?["codes","users","reports","support"]:[])];
  if(!allowed.includes(page))page="wallet";
  for(const [name,id] of Object.entries(map))$(id).hidden=name!==page;
- const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",card:"studentCardTab",settings:"settingsTab",play:"playTab"};
+ const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",card:"studentCardTab",settings:"settingsTab",play:"playTab",support:"supportTab"};
  for(const [name,id] of Object.entries(tabs)){$(id).hidden=!allowed.includes(name);$(id).setAttribute("aria-pressed",String(name===page));}
  $("walletTabLabel").textContent=student?"My wallet":"Wallet management";
  $("staffNavLabel").textContent=admin?"ADMINISTRATION":student?"STUDENT AREA":staff?"TEACHER TOOLS":"SCHOOL STORE";
  $("dashboard").dataset.role=profile?.role??"";
  if(student)$("studentHistoryHost").append($("historyPanel"));else $("walletPage").append($("historyPanel"));
- if(page==="settings"&&profile)renderSettings();
+ if(page==="settings"&&profile){renderSettings();$("adminSupportShortcut").hidden=!admin;}
  renderMobileNav(page);
 }
 function resetCodes(){

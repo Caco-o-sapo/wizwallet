@@ -1,9 +1,9 @@
 "use strict";
 const mobileMedia=matchMedia("(max-width: 760px)");
 const mobileTabs={
- wallet:["walletTab","Wallet"],history:["studentHistoryTab","History"],card:["studentCardTab","WizCard"],batch:["batchTab","Rewards"],users:["usersTab","Users"],codes:["codesTab","Access codes"],reports:["reportsTab","Reports & history"],play:["playTab","Play"],settings:["settingsTab","Settings"]
+ wallet:["walletTab","Wallet"],history:["studentHistoryTab","History"],card:["studentCardTab","WizCard"],batch:["batchTab","Rewards"],users:["usersTab","Users"],codes:["codesTab","Access codes"],reports:["reportsTab","Reports & history"],play:["playTab","Play"],support:["supportTab","Support"],settings:["settingsTab","Settings"]
 };
-const moreTabs=["codes","reports","settings"];
+const moreTabs=["codes","reports","support","settings"];
 let mobilePage="wallet",mobileFocusPage=null;
 function mobileReveal(target){if(mobileMedia.matches&&target&&!target.hidden)target.scrollIntoView({block:"start",behavior:"auto"});}
 function resetMobile(){
