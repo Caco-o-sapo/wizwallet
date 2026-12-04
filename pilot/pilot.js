@@ -279,6 +279,46 @@ async function archiveInvites(ids){
  }catch(e){handle(e);}finally{busy=false;syncSelection();}
 }
 
+
+let enrollReady=false,enrollCheck=0;
+function wipeEnrollment(){
+ $("enrollForm").reset();$("enrollPassword").type="password";$("enrollAgain").type="password";
+}
+function showAuth(mode){
+ const create=mode==="enroll";$("signInView").hidden=create;$("enrollView").hidden=!create;
+ if(!create){enrollCheck++;wipeEnrollment();}
+}
+async function checkEnrollment(){
+ const check=++enrollCheck;enrollReady=false;$("submitEnroll").disabled=true;
+ $("enrollAvailability").hidden=false;$("enrollAvailability").textContent="Checking registration availability…";
+ try{
+ const response=await api("/functions/v1/wiz-enroll","GET",undefined,null);
+ if(check!==enrollCheck)return;
+ enrollReady=response?.ready===true;
+ }catch{if(check!==enrollCheck)return;enrollReady=false;}
+ if(check!==enrollCheck)return;
+ $("enrollAvailability").hidden=enrollReady;
+ $("enrollAvailability").textContent=enrollReady?"":"Registration is not available yet. Please contact your school.";
+ $("submitEnroll").disabled=!enrollReady;
+}
+$("openEnroll").onclick=()=>{if(busy)return;say();showAuth("enroll");checkEnrollment();};
+$("backLogin").onclick=()=>{if(busy)return;say();showAuth("login");};
+$("showEnrollPassword").onchange=()=>{const type=$("showEnrollPassword").checked?"text":"password";$("enrollPassword").type=type;$("enrollAgain").type=type;};
+$("enrollForm").onsubmit=async e=>{
+ e.preventDefault();if(busy||!enrollReady||profile)return;
+ const code=$("enrollCode").value.trim().toLowerCase(),name=$("enrollName").value.trim(),username=$("enrollUser").value.trim().toLowerCase(),password=$("enrollPassword").value;
+ if(!/^[a-f0-9]{32}$/.test(code)||!name||name.length>80||!/^[a-z0-9_]{3,32}$/.test(username)||password.length<10||new TextEncoder().encode(password).length>72||password!==$("enrollAgain").value){say("Check your access code, username and matching passwords (at least 10 characters).","error","Check your details");return;}
+ busy=true;$("submitEnroll").disabled=true;say("Creating your account…");
+ try{
+ const result=await api("/functions/v1/wiz-enroll","POST",{code,name,username,password},null);
+ if(result?.ok!==true)throw Error("Unconfirmed registration");
+ showAuth("login");$("username").value=username;say("Your account is ready. Sign in with your username and password.","success","Welcome to WizWallet!");
+ }catch(err){
+ $("enrollPassword").value="";$("enrollAgain").value="";
+ say(err.status===400?"Registration was rejected. Check your code and username or contact your school.":"Registration could not be confirmed. Try logging in first before using another invitation.","error");
+ }finally{busy=false;$("submitEnroll").disabled=!enrollReady;}
+};
+
 // Store only the visual preference, never credentials or session tokens.
 const themeMedia=matchMedia("(prefers-color-scheme: dark)");
 let themePref=null;
