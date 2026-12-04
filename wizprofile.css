@@ -1,0 +1,31 @@
+/* Book colors are approximate design accents, not official color codes. */
+.profile-book-group{margin:10px 0 16px}.profile-book-group h3{font-size:15px;margin-bottom:8px}.profile-book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.profile-book-option{display:grid;gap:5px;min-width:0;min-height:76px;padding:7px;text-align:center;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}.profile-book-option[aria-pressed=true],.book-standard[aria-pressed=true]{border-color:var(--cyan);box-shadow:inset 0 0 0 2px var(--cyan)}.profile-book-cover{display:grid;place-items:center;min-height:45px;background:var(--book-cover,#102b4b);color:#fff;border-radius:6px;font-weight:850;font-size:15px;overflow-wrap:anywhere;padding:6px}.profile-book-label{font-size:12px;font-weight:650}.tour-book-cover{width:132px;min-height:88px;font-size:24px}.book-standard{width:100%}.book-dialog{max-width:600px!important}.book-dialog #saveBook{width:100%}.book-settings-head{display:flex;align-items:center;gap:12px}.book-symbol{background:var(--bg);border:1px solid var(--line);color:var(--cyan);display:grid;place-items:center;border-radius:10px;width:44px;height:44px;font-size:22px;flex:none}.settings-book #changeBook{width:100%}.book-overview{border-left:4px solid var(--cyan)}.onboarding-dialog:has(.profile-book-grid) .onboard-art{min-height:85px}.onboarding-dialog:has(.profile-book-grid) .onboard-content{min-height:0}
+@media(max-width:380px){.profile-book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.profile-book-cover[data-book="w2"]{--book-cover:#155b9e}
+:root[data-book="w2"][data-palette="default"][data-contrast="normal"]{--book-accent:#155b9e;--book-accent-dark:#a9d3ff;--book-hero:#155b9e}
+.profile-book-cover[data-book="w4"]{--book-cover:#087051}
+:root[data-book="w4"][data-palette="default"][data-contrast="normal"]{--book-accent:#087051;--book-accent-dark:#a6e7cd;--book-hero:#087051}
+.profile-book-cover[data-book="w6"]{--book-cover:#a74409}
+:root[data-book="w6"][data-palette="default"][data-contrast="normal"]{--book-accent:#a74409;--book-accent-dark:#ffd4a8;--book-hero:#a74409}
+.profile-book-cover[data-book="w8"]{--book-cover:#87364b}
+:root[data-book="w8"][data-palette="default"][data-contrast="normal"]{--book-accent:#87364b;--book-accent-dark:#ffc4d2;--book-hero:#87364b}
+.profile-book-cover[data-book="w10"]{--book-cover:#216b6c}
+:root[data-book="w10"][data-palette="default"][data-contrast="normal"]{--book-accent:#216b6c;--book-accent-dark:#a7e1df;--book-hero:#216b6c}
+.profile-book-cover[data-book="w12"]{--book-cover:#69456e}
+:root[data-book="w12"][data-palette="default"][data-contrast="normal"]{--book-accent:#69456e;--book-accent-dark:#e4c2eb;--book-hero:#69456e}
+.profile-book-cover[data-book="pre"]{--book-cover:#006f79}
+:root[data-book="pre"][data-palette="default"][data-contrast="normal"]{--book-accent:#006f79;--book-accent-dark:#a1e8eb;--book-hero:#006f79}
+.profile-book-cover[data-book="t2"]{--book-cover:#923873}
+:root[data-book="t2"][data-palette="default"][data-contrast="normal"]{--book-accent:#923873;--book-accent-dark:#f8c7e6;--book-hero:#923873}
+.profile-book-cover[data-book="t4"]{--book-cover:#176b89}
+:root[data-book="t4"][data-palette="default"][data-contrast="normal"]{--book-accent:#176b89;--book-accent-dark:#b4e4fa;--book-hero:#176b89}
+.profile-book-cover[data-book="t6"]{--book-cover:#28684f}
+:root[data-book="t6"][data-palette="default"][data-contrast="normal"]{--book-accent:#28684f;--book-accent-dark:#b2e5cd;--book-hero:#28684f}
+.profile-book-cover[data-book="t8"]{--book-cover:#99421b}
+:root[data-book="t8"][data-palette="default"][data-contrast="normal"]{--book-accent:#99421b;--book-accent-dark:#ffd0ad;--book-hero:#99421b}
+:root[data-book][data-palette="default"][data-contrast="normal"][data-theme="light"]{--cyan:var(--book-accent);--primary-action:var(--book-accent)}
+:root[data-book][data-palette="default"][data-contrast="normal"][data-theme="dark"]{--cyan:var(--book-accent-dark);--primary-action:var(--book-accent)}
+:root[data-book][data-palette="default"][data-contrast="normal"] #dashboard[data-role="student"] .dashboard-hero{background:linear-gradient(115deg,#102b4b,var(--book-hero))}
+:root[data-book][data-palette="default"][data-contrast="normal"] #dashboard[data-role="student"] .pilot-nav button[aria-pressed=true]{color:var(--cyan);background:var(--panel);box-shadow:inset 3px 0 var(--cyan)}
+:root[data-book][data-palette="default"][data-contrast="normal"] .wizcard-wallet-button{background:var(--book-accent);color:#fff}
+:root:not([data-palette="default"]) .profile-book-cover,:root[data-contrast="high"] .profile-book-cover{background:var(--panel);color:var(--ink);border:1px solid var(--line)}

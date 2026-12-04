@@ -1,14 +1,15 @@
 "use strict";
-let tourStep=0,tourAvatar=null,tourWorking=false;
+let tourStep=0,tourAvatar=null,tourWorking=false,tourBook=null;
 const tourSteps=[
  {k:"01 / GET STARTED",icon:"welcome",title:"Welcome to WizWallet!",desc:"Your English journey deserves to be celebrated. This is your school wallet for learning rewards.",pt:"Bem-vindo! Esta é a sua carteira de recompensas da escola."},
  {k:"02 / YOUR PROFILE",icon:"profile",title:"Make yourself at home.",desc:"Your profile belongs to you. Keep your password private and ask the school if you need help.",pt:"Seu perfil é individual. Nunca compartilhe sua senha."},
  {k:"03 / MAKE IT YOURS",icon:"avatar",title:"Choose your avatar.",desc:"Pick a character you like, or keep your current avatar. You can change it whenever you want.",pt:"Escolha um avatar, se quiser. Você poderá alterá-lo depois."},
- {k:"04 / LEARN & EARN",icon:"rewards",title:"Meet your WizDollars!",desc:"Earn W$ for eligible learning activities. Your school decides the rewards. Use them at the physical school store.",pt:"Ganhe W$ por atividades de aprendizagem e use na lojinha da escola. Não é dinheiro real."},
- {k:"05 / YOU'RE READY",icon:"card",title:"Your journey starts here.",desc:"Check your wallet, view your history, and show your WizCard to school staff when you visit the store.",pt:"Consulte seu saldo, extrato e WizCard. Você pode rever este tour sempre que quiser."}
+ {k:"04 / MY BOOK",icon:"book",title:"Choose your current book.",desc:"Pick the book you are studying to personalize your wallet and suggest practice words. You can skip this or change it later.",pt:"Escolha seu livro para personalizar o site. Você pode deixar sem livro ou alterar depois."},
+ {k:"05 / LEARN & EARN",icon:"rewards",title:"Meet your WizDollars!",desc:"Earn W$ for eligible learning activities. Your school decides the rewards. Use them at the physical school store.",pt:"Ganhe W$ por atividades de aprendizagem e use na lojinha da escola. Não é dinheiro real."},
+ {k:"06 / YOU'RE READY",icon:"card",title:"Your journey starts here.",desc:"Check your wallet, view your history, and show your WizCard to school staff when you visit the store.",pt:"Consulte seu saldo, extrato e WizCard. Você pode rever este tour sempre que quiser."}
 ];
 function resetOnboarding(){
- tourStep=0;tourAvatar=null;tourWorking=false;$("replayOnboarding").hidden=true;
+ tourStep=0;tourAvatar=null;tourBook=null;tourWorking=false;$("replayOnboarding").hidden=true;
  $("onboardingArt").replaceChildren();$("onboardingExtra").replaceChildren();$("onboardingFeedback").textContent="";
  if($("onboardingDialog").open)$("onboardingDialog").close();
 }
@@ -34,6 +35,7 @@ function renderTour(){
  extra.append(grid);
  const reset=el("button","Keep my current avatar","quiet onboard-keep");reset.type="button";reset.onclick=()=>{if(tourWorking)return;tourAvatar=profile.avatar??null;renderTour();$("onboardingExtra").querySelector(".onboard-keep")?.focus();};extra.append(reset);
  }
+ if(s.icon==="book"){const b=findBook(tourBook);const cover=el("span",b?.label??"Aa","profile-book-cover tour-book-cover");cover.dataset.book=b?.id??"none";art.append(cover);bookGrid(extra,tourBook,id=>{if(tourWorking)return;tourBook=id;renderTour();for(const button of extra.querySelectorAll("button[data-book]"))if(button.dataset.book===(id??"none")){button.focus();break;}});}
  if(s.icon==="rewards"){
  art.append(tourCoin(),el("span","+" ,"onboard-plus"),tourCoin());
  const activities=el("div",undefined,"onboard-activities");
@@ -49,7 +51,7 @@ function renderTour(){
 function gridFocus(id){for(const b of $("onboardingExtra").querySelectorAll("[data-avatar]"))if(b.dataset.avatar===id){b.focus();break;}}
 function openTour(){
  if(busy||profile?.role!=="student"||document.querySelector("dialog[open]"))return;
- tourStep=0;tourAvatar=profile.avatar??null;renderTour();$("onboardingDialog").showModal();$("onboardingTitle").focus();
+ tourStep=0;tourAvatar=profile.avatar??null;tourBook=profile.current_book??null;renderTour();$("onboardingDialog").showModal();$("onboardingTitle").focus();
 }
 function maybeOnboard(){if(profile?.role==="student"&&!profile.onboarding_seen_at)openTour();}
 $("replayOnboarding").onclick=openTour;
@@ -61,13 +63,13 @@ $("onboardingDialog").addEventListener("close",()=>{tourAvatar=null;$("onboardin
 async function finishTour(skip){
  if(busy||tourWorking||profile?.role!=="student"||!$("onboardingDialog").open)return;
  tourWorking=true;busy=true;
- const who=profile,choice=skip?null:tourAvatar;
+ const who=profile,choice=skip?null:tourAvatar,bookChoice=tourBook;
  $("onboardingNext").disabled=true;$("onboardingBack").disabled=true;$("onboardingSkip").disabled=true;$("onboardingFeedback").textContent="Saving your preference…";
  try{
- const ok=await api("/rest/v1/rpc/wiz_finish_onboarding","POST",{p_avatar:choice});
+ const ok=await api("/rest/v1/rpc/wiz_finish_onboarding_book","POST",{p_avatar:choice,p_book:bookChoice,p_save_book:!skip});
  if(ok!==true||profile!==who)throw Error("Tour not saved");
  profile.onboarding_seen_at=profile.onboarding_seen_at||new Date().toISOString();
- if(choice)profile.avatar=choice;renderOwnAvatar();$("onboardingDialog").close();
+ if(choice)profile.avatar=choice;if(!skip)profile.current_book=bookChoice;renderOwnAvatar();applyBookTheme();suggestBookCollection();$("onboardingDialog").close();
  if(!skip)say("Your wallet is ready. You can replay the quick tour anytime.","success","Welcome!");
  }catch(e){
  if(e.status===401)handle(e);

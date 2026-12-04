@@ -20,11 +20,11 @@ async function expireTab(){
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)expireTab();});
 async function activateSession(){
  if(!session?.access_token||!session?.user?.id)throw Error("Invalid session");
- const rows=await api("/rest/v1/wiz_profiles?select=id,username,display_name,role,active,avatar,onboarding_seen_at&id=eq."+encodeURIComponent(session.user.id));
+ const rows=await api("/rest/v1/wiz_profiles?select=id,username,display_name,role,active,avatar,onboarding_seen_at,current_book&id=eq."+encodeURIComponent(session.user.id));
  profile=rows[0];
  if(!profile?.active||!["student","teacher","cashier","admin"].includes(profile.role)){await signOut();say(tr("This account is not enabled for WizWallet."),"error");return false;}
  setLocale(profile.role!=="student");help();syncAppearance();$("greeting").textContent=(staffPortuguese?"Olá, ":"Hello, ")+profile.display_name+"!";$("roleLabel").textContent=tr(profile.role==="cashier"?"Reception":profile.role[0].toUpperCase()+profile.role.slice(1));
- renderOwnAvatar();$("replayOnboarding").hidden=profile.role!=="student";
+ renderOwnAvatar();applyBookTheme();suggestBookCollection();$("replayOnboarding").hidden=profile.role!=="student";
  $("login").hidden=true;$("dashboard").hidden=false;$("adminNav").hidden=false;showPage("wallet");return true;
 }
 async function restoreTab(){
@@ -47,7 +47,7 @@ function resetPolish(){
  $("settingsName").textContent="";$("settingsUsername").textContent="";$("settingsAvatar").textContent="W$";$("settingsAvatar").style.background="";$("sessionInfo").textContent="";$("forgetSession").hidden=true;$("keepSession").checked=false;
 }
 function renderSettings(){
- syncAppearance();
+ syncAppearance();applyBookTheme();
  const a=avatars.find(x=>x[0]===profile?.avatar);
  $("settingsAvatar").textContent=a?a[1]:(profile.display_name.slice(0,1).toUpperCase()||"W$");$("settingsAvatar").style.background=a?a[3]:"#dbeafe";
  $("settingsName").textContent=profile.display_name;$("settingsUsername").textContent="@"+profile.username;
@@ -65,7 +65,7 @@ $("onboardingDialog").addEventListener("close",()=>{if(profile&&!$("settingsPage
 function appendStudentOverview(host){
  const grid=el("div",undefined,"student-overview spaced");
  const activity=el("section",undefined,"panel overview-tile"),button=el("button","View history","quiet");button.type="button";button.onclick=()=>{if(!busy)$("studentHistoryTab").click();};
- activity.append(el("h2","Your activity"),el("p","See the rewards you've earned and what you've spent.","muted"),ptGuide("Veja seu extrato de recompensas e compras."),button);grid.append(activity);
+ activity.append(el("h2","Your activity"),el("p","See the rewards you've earned and what you've spent.","muted"),ptGuide("Veja seu extrato de recompensas e compras."),button);grid.append(activity);appendBookOverview(grid);
  const earn=el("section",undefined,"panel overview-tile overview-earn");earn.append(el("h2","Every step counts"),el("p","Homework, revision, completed books and benchmarks can earn school rewards.","muted"),ptGuide("Tarefas, revisões, livros concluídos e benchmarks podem render recompensas, conforme as regras da escola."));grid.append(earn);host.append(grid);
 }
 const prefDefaults={font:"system",size:"normal",spacing:"normal",contrast:false,motion:false,palette:"default"};
