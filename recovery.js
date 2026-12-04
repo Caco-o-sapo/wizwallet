@@ -4,7 +4,7 @@ function wipeRecoveryForm(){
  $("recoveryForm").reset();$("recoveryPassword").type="password";$("recoveryConfirm").type="password";$("recoveryFeedback").textContent="";$("submitRecovery").disabled=false;
 }
 function wipeIssueRecovery(){
- recoveryTarget=null;$("identityConfirmed").checked=false;$("generateRecovery").disabled=true;$("generateRecovery").hidden=false;$("identityConfirmationLabel").hidden=false;$("copyRecovery").hidden=true;$("issuedRecoveryCode").hidden=true;$("issuedRecoveryCode").textContent="";$("issueRecoveryTarget").textContent="";$("issueRecoveryFeedback").textContent="";
+ recoveryTarget=null;$("identityConfirmed").checked=false;$("generateRecovery").disabled=true;$("generateRecovery").hidden=false;$("identityConfirmationLabel").hidden=false;$("copyRecovery").hidden=true;$("hideRecoveryCode").hidden=true;$("issuedRecoveryCode").hidden=true;$("issuedRecoveryCode").textContent="";$("issueRecoveryTarget").textContent="";$("issueRecoveryFeedback").textContent="";
 }
 function resetRecovery(){wipeRecoveryForm();wipeIssueRecovery();if($("issueRecoveryDialog").open)$("issueRecoveryDialog").close();}
 $("forgotDialog").addEventListener("close",wipeRecoveryForm);
@@ -12,17 +12,18 @@ $("forgotDialog").addEventListener("cancel",e=>{if(recoveryWorking)e.preventDefa
 $("showRecoveryPasswords").onchange=()=>{const type=$("showRecoveryPasswords").checked?"text":"password";$("recoveryPassword").type=type;$("recoveryConfirm").type=type;};
 async function appendRecoveryPanel(host,u,version){
  const panel=el("section",undefined,"panel spaced"),header=el("h2","Password recovery"),sub=el("p","Verify the student's identity before issuing a private, one-time recovery credential.","muted"),btn=el("button","Checking availability…","quiet spaced"),history=el("div",undefined,"spaced");
- btn.type="button";btn.disabled=true;panel.append(header,sub,btn,el("h3","Recovery activity","spaced"),history);host.append(panel);history.append(el("p","Loading…","muted"));
+ btn.type="button";btn.disabled=true;const availabilityNote=el("p","Checking whether school-assisted recovery is available.","muted recovery-state");panel.append(header,sub,ptGuide("Recuperação de senha para alunos: confirme a identidade presencialmente. Códigos não devem ser publicados ou guardados."),availabilityNote,btn,el("h3","Recovery activity","spaced"),history);host.append(panel);history.append(el("p","Loading…","muted"));
  const who=profile;
  try{
- const [availability,records]=await Promise.all([api("/functions/v1/wiz-recovery","GET"),api("/rest/v1/rpc/wiz_recovery_history","POST",{p_id:u.id})]);
+ const [availabilityResult,historyResult]=await Promise.allSettled([api("/functions/v1/wiz-recovery","GET"),api("/rest/v1/rpc/wiz_recovery_history","POST",{p_id:u.id})]);const availability=availabilityResult.status==="fulfilled"?availabilityResult.value:null;const records=historyResult.status==="fulfilled"?historyResult.value:null;
  if(who!==profile||version!==userDetailVersion)return;
  btn.textContent=availability?.ready&&u.active?"Generate recovery code":u.active?"Recovery not available yet":"Inactive account";btn.disabled=!availability?.ready||!u.active;
- btn.onclick=()=>openIssueRecovery(u);
+ availabilityNote.textContent=!u.active?"This student account is inactive.":availabilityResult.status==="rejected"?"Could not verify recovery availability. No credential can be issued here.":availability?.ready?"Available for verified students only.":"Issuance is currently disabled by the school configuration.";btn.onclick=()=>openIssueRecovery(u);
  history.replaceChildren();
+ if(historyResult.status==="rejected"){history.append(el("p","Unable to load recovery activity. Refresh the account to retry.","muted"));return;}
  if(!records?.length)history.append(el("p","No recovery requests yet.","muted"));
- else for(const r of records){const row=el("div",undefined,"transaction");row.append(el("strong",r.status==="issued"?"Credential issued":r.status==="failed"?"Issue failed":"Request recorded"),el("p",dateText(r.created_at)+" · @"+r.actor,"muted"));if(r.password_changed_at)row.append(el("p","Password changed after issue: "+dateText(r.password_changed_at),"muted"));history.append(row);}
- }catch{if(who!==profile||version!==userDetailVersion)return;btn.textContent="Recovery unavailable";history.replaceChildren(el("p","Unable to load recovery activity.","muted"));}
+ else for(const r of records){const row=el("div",undefined,"transaction");row.append(el("strong",r.status==="issued"?"Credential issued":r.status==="failed"?"Issue failed":"Request recorded"),el("p",dateText(r.created_at)+" · @"+r.actor,"muted"));if(r.password_changed_at)row.append(el("p","Password changed after issue (not proof of code redemption): "+dateText(r.password_changed_at),"muted"));history.append(row);}
+ }catch{if(who!==profile||version!==userDetailVersion)return;btn.textContent="Recovery unavailable";availabilityNote.textContent="Could not verify availability.";history.replaceChildren(el("p","Unable to load recovery activity.","muted"));}
 }
 function openIssueRecovery(u){
  if(busy||profile?.role!=="admin"||!u.active||u.role!=="student"||selectedUser()?.id!==u.id)return;
@@ -32,6 +33,7 @@ $("identityConfirmed").onchange=()=>{$("generateRecovery").disabled=!$("identity
 $("closeIssueRecovery").onclick=()=>{if(!recoveryWorking)$("issueRecoveryDialog").close();};
 $("issueRecoveryDialog").addEventListener("cancel",e=>{if(recoveryWorking)e.preventDefault();});
 $("issueRecoveryDialog").addEventListener("close",wipeIssueRecovery);
+$("hideRecoveryCode").onclick=()=>{if(!recoveryWorking)$("issueRecoveryDialog").close();};
 $("generateRecovery").onclick=async()=>{
  if(busy||recoveryWorking||profile?.role!=="admin"||!recoveryTarget||!$("identityConfirmed").checked)return;
  recoveryWorking=true;busy=true;$("generateRecovery").disabled=true;
@@ -40,8 +42,8 @@ $("generateRecovery").onclick=async()=>{
  try{
  const r=await api("/functions/v1/wiz-recovery","POST",{student_id:target.id,identity_confirmed:true});
  if(profile!==who||!r?.code||!/^[a-f0-9]{64}$/i.test(r.code))throw Error("Invalid response");
- $("issuedRecoveryCode").textContent=r.code;$("issuedRecoveryCode").hidden=false;$("identityConfirmationLabel").hidden=true;$("generateRecovery").hidden=true;$("copyRecovery").hidden=false;
- $("issueRecoveryFeedback").textContent="Give this code privately to the student. It will not be shown again. The native Auth expiry applies.";
+ $("issuedRecoveryCode").textContent=r.code;$("issuedRecoveryCode").hidden=false;$("identityConfirmationLabel").hidden=true;$("generateRecovery").hidden=true;$("copyRecovery").hidden=false;$("hideRecoveryCode").hidden=false;
+ $("issueRecoveryFeedback").textContent="Give this code privately to the verified student. It will not be shown again after closing. Use promptly; native Auth expiry applies.";
  }catch(e){$("issueRecoveryFeedback").textContent="Could not issue a credential. Check availability and wait before requesting again.";}
  finally{recoveryWorking=false;busy=false;$("generateRecovery").disabled=!$("identityConfirmed").checked;}
 };
@@ -63,7 +65,7 @@ $("recoveryForm").onsubmit=async e=>{
  if(result?.id!==r.user.id)throw Error("Unconfirmed update");
  changed=true;
  try{await api("/auth/v1/logout?scope=global","POST",undefined,token);revoked=true;}catch{}
- $("forgotDialog").close();$("username").value=username;say(revoked?"Password updated. Sign in with your new password.":"Password updated. Sign in again. Sign-out of other sessions was not confirmed.",revoked?"success":"warning");
+ $("forgotDialog").close();$("username").value=username;say(revoked?"Password updated. Sign in with your new password. Previously issued access tokens may remain valid until expiry.":"Password updated. Sign in again. Sign-out of other sessions was not confirmed.",revoked?"success":"warning");
  }catch{wipeRecoveryForm();$("recoveryUsername").value=username;$("recoveryFeedback").textContent=attempted?"The update could not be confirmed. Try signing in with the new password first, or contact the school.":"Recovery was not confirmed. Check your details or ask the school for a new code.";}
  finally{
  if(token&&!revoked){try{await api("/auth/v1/logout?scope=local","POST",undefined,token);}catch{}}

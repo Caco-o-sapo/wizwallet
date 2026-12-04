@@ -33,7 +33,7 @@ $("passwordChangeForm").onsubmit=async e=>{
  if(result?.id!==who.id)throw Error("Password update not confirmed");
  let revoked=true;try{await api("/auth/v1/logout?scope=global","POST",undefined,fresh.access_token);}catch{revoked=false;}
  clear();$("username").value=username;
- say(revoked?"Password changed. Sign in again with your new password.":"Password changed. Sign in again. Other sessions could not be confirmed as signed out.",revoked?"success":"warning","Password updated");
+ say(revoked?"Password changed. Sign in again with your new password. Previously issued access tokens may remain valid until expiry.":"Password changed. Sign in again. Other sessions could not be confirmed as signed out.",revoked?"success":"warning","Password updated");
  }catch(err){
  if(attempted){
  try{if(fresh?.access_token)await api("/auth/v1/logout?scope=local","POST",undefined,fresh.access_token);}catch{}
