@@ -7,6 +7,7 @@ function openWizPlay(){if(!busy&&profile?.role==="student")showPage("play");}
 $("playTab").onclick=openWizPlay;
 function newWord(){
  if(busy||profile?.role!=="student")return;
+ resetDaily();
  const {pack,level,list}=selectedCollection();if(!list?.length)return;
  const options=list.filter(w=>w[0]!==wordLast[level]),entry=options[Math.floor(Math.random()*options.length)]??list[0];wordLast[level]=entry[0];
  wordState={level,label:pack?pack.label:wordLevels[level],entry,rows:[],draft:"",done:false,won:false,hint:false};
@@ -50,7 +51,7 @@ function wordInput(k){
 $("wordHint").onclick=()=>{if(wordState&&!wordState.done){wordState.hint=!wordState.hint;renderWord();}};
 $("wordReveal").onclick=()=>{if(wordState&&!wordState.done){wordState.done=true;wordState.won=false;wordState.draft="";wordFeedback("Word revealed.","Resposta revelada.");renderWord();}};
 document.addEventListener("keydown",e=>{
- if(!wordState||wordState.done||$("playPage").hidden||profile?.role!=="student"||busy||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat||document.querySelector("dialog[open]")||e.target?.matches?.("input,select,textarea,[contenteditable=true]"))return;
+ if(!wordState||wordState.done||$("wordGame").hidden||$("playPage").hidden||profile?.role!=="student"||busy||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat||document.querySelector("dialog[open]")||e.target?.matches?.("input,select,textarea,[contenteditable=true]"))return;
  if(e.target?.matches?.("button")&&(e.key==="Enter"||e.key===" "))return;
  const k=e.key.length===1?e.key.toUpperCase():e.key;if(/^[A-Z]$/.test(k)||["Enter","Backspace"].includes(k)){e.preventDefault();wordInput(k);}
 });
