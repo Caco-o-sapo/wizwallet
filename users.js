@@ -65,9 +65,9 @@ function drawUserDetails(){
  const toggle=el("button",tr(u.active?"Deactivate account":"Reactivate account"),u.active?"quiet user-danger":"quiet");toggle.type="button";toggle.onclick=()=>updateUser(u,u.display_name,!u.active);controls.append(toggle,el("p",tr("Deactivation blocks WizWallet access without deleting the wallet or history."),"muted"));
  }
  panel.append(controls);host.append(panel);if(u.role==="student")appendRecoveryPanel(host,u,version);
- const history=el("section",undefined,"panel spaced"),activity=el("div",undefined,"spaced");
- history.append(el("h2",tr(u.role==="student"?"Wallet history":"Transactions recorded")),el("p",tr("Latest 100 transactions"),"muted"),activity);activity.append(el("p",tr("Loading…"),"muted"));
- const auditPanel=el("section",undefined,"panel spaced"),audit=el("div",undefined,"spaced");auditPanel.append(el("h2",tr("Account changes")),el("p",tr("Latest 100 changes"),"muted"),audit);audit.append(el("p",tr("Loading…"),"muted"));host.append(history,auditPanel);
+ const history=el("details",undefined,"panel workspace-disclosure spaced"),activity=el("div",undefined,"spaced workspace-records");
+ history.append(el("summary",tr(u.role==="student"?"Wallet history":"Transactions recorded")),el("p",tr("Latest 100 transactions"),"muted"),activity);activity.append(el("p",tr("Loading…"),"muted"));
+ const auditPanel=el("details",undefined,"panel workspace-disclosure spaced"),audit=el("div",undefined,"spaced workspace-records");auditPanel.append(el("summary",tr("Account changes")),el("p",tr("Latest 100 changes"),"muted"),audit);audit.append(el("p",tr("Loading…"),"muted"));host.append(history,auditPanel);
  loadUserHistory(u,version,activity,audit);
 }
 async function loadUserHistory(u,version,activity,audit){

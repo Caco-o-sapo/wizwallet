@@ -66,7 +66,7 @@ function appendStudentOverview(host){
  const grid=el("div",undefined,"student-overview spaced");
  const activity=el("section",undefined,"panel overview-tile"),button=el("button","View history","quiet");button.type="button";button.onclick=()=>{if(!busy)$("studentHistoryTab").click();};
  activity.append(el("h2","Your activity"),el("p","See the rewards you've earned and what you've spent.","muted"),ptGuide("Veja seu extrato de recompensas e compras."),button);grid.append(activity);appendBookOverview(grid);
- const earn=el("section",undefined,"panel overview-tile overview-earn");earn.append(el("h2","Every step counts"),el("p","Homework, revision, completed books and benchmarks can earn school rewards.","muted"),ptGuide("Tarefas, revisões, livros concluídos e benchmarks podem render recompensas, conforme as regras da escola."));grid.append(earn);host.append(grid);
+ const play=el("section",undefined,"panel overview-tile overview-earn"),playButton=el("button","Explore WizPlay","quiet");playButton.type="button";playButton.onclick=()=>{if(!busy)$("playTab").click();};play.append(el("h2","WizPlay"),el("p","Practice English at your own pace.","muted"),ptGuide("Pratique inglês no seu ritmo."),playButton);grid.append(play);host.append(grid);
 }
 const prefDefaults={font:"system",size:"normal",spacing:"normal",contrast:false,motion:false,palette:"default"};
 let reading={...prefDefaults};
