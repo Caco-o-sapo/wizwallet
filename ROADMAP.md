@@ -12,9 +12,11 @@ Private pilot, fictional accounts only. A feature implemented in code is not nec
 ## Next
 - V0.6b: student-only school-mediated native Supabase recovery: authenticated admin issuance, identity confirmation, audit, rate limits and native redemption implemented in code; issuance remains disabled pending authorized school review of the 900-second native OTP expiry, prior token invalidation, session revocation and end-to-end tests. Never expose service-role keys or a public privileged password-reset endpoint.
 - V0.7: school-wide transaction history and filtered statistics, daily and category breakdowns, pagination, and current circulation; implemented, browser tests pending. Full reversal/reconciliation workflow remains a future task. Legacy demo retired; root redirects to the pilot.
-- V0.8: WizCard, private student ID with local QR, manual card lookup and compatible camera scanning for admin/cashier. Implemented; browser/scanner tests pending. Identification only, not payment authorization.
+- V0.8: WizCard, private student ID with local QR, manual card lookup and camera scanning for admin/cashier. Manual lookup validated in pilot; V0.8.1 replaces the mandatory native BarcodeDetector API with a locally bundled QR decoder, with camera permission/error guidance. Camera retest pending. Identification only, not payment authorization.
 - V0.9: PWA, mobile polish and accessibility.
 - V0.9.1: first-access onboarding: welcome, create profile, choose avatar, meet WizDollars, finish at wallet. Optional and replayable; no extra personal data, no photos, no public profiles.
+- V0.9.2: comprehensive UI/UX polish after onboarding: review all screens in light/dark modes and desktop/mobile, responsive navigation, typography, spacing, icons, feedback, loading/empty/error states, accessibility and consistency with the school-inspired visual identity.
+- V0.9.3: optional English vocabulary minigames, starting with a Wordle/Termo-style five-letter word puzzle with level-appropriate words, hints/definitions and feedback. No public leaderboard, paid mechanics or rewards tied to compulsive play. Decide whether to add other games after pilot feedback.
 - V1.0: school approval, privacy and safeguarding review, test role isolation and session revocation, verify public signup restrictions, compromised password protection, production readiness, deployment and launch.
 
 ## Decisions

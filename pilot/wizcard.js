@@ -60,27 +60,62 @@ function stopWizScan(){
 }
 $("wizScanClose").onclick=$("wizScanCancel").onclick=()=>$("wizScanDialog").close();
 $("wizScanDialog").addEventListener("close",stopWizScan);
+
+let decoderPromise=null;
+function loadWizDecoder(){
+ if(typeof window.jsQR==="function")return Promise.resolve(window.jsQR);
+ if(decoderPromise)return decoderPromise;
+ decoderPromise=new Promise((resolve,reject)=>{
+ const script=document.createElement("script");script.src=new URL("vendor/jsQR.js",document.baseURI).href;
+ script.onload=()=>{if(typeof window.jsQR==="function")resolve(window.jsQR);else{script.remove();reject(Error("QR decoder unavailable"));}};
+ script.onerror=()=>{script.remove();reject(Error("QR decoder unavailable"));};document.head.append(script);
+ }).catch(e=>{decoderPromise=null;throw e;});
+ return decoderPromise;
+}
+function cameraMessage(e){
+ switch(e?.name){
+ case "NotAllowedError":case "PermissionDeniedError":return "Camera permission was denied. Allow camera access in your browser's site settings and try again.";
+ case "NotFoundError":case "DevicesNotFoundError":return "No camera was detected. Connect a camera or use the card ID.";
+ case "NotReadableError":case "TrackStartError":return "The camera is unavailable or being used by another app. Close the other app and try again.";
+ case "OverconstrainedError":return "The selected camera is unavailable. Try another device or use the card ID.";
+ case "SecurityError":return "Camera access is blocked by browser security settings. Use the card ID.";
+ default:return "Unable to start the camera or QR reader. Try again or use the manual card ID.";
+ }
+}
 async function startWizScan(input){
- if(busy||!cardStaff())return;
- if(!("BarcodeDetector" in window)||!navigator.mediaDevices?.getUserMedia){say("Camera QR scanning is not supported here. Use the card ID or a QR reader.","warning");input.focus();return;}
- const gen=++scanGeneration,who=profile;$("wizScanFeedback").textContent="Requesting camera access…";$("wizScanDialog").showModal();
+ if(busy||!cardStaff()||$("wizScanDialog").open)return;
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){say("Camera access requires a supported browser and a secure HTTPS page. Use the card ID instead.","warning");input.focus();return;}
+ const gen=++scanGeneration,who=profile,dialog=$("wizScanDialog"),video=$("wizScanVideo"),feedback=$("wizScanFeedback");
+ const live=()=>gen===scanGeneration&&profile===who&&dialog.open;
+ feedback.textContent="Allow camera access when your browser asks.";dialog.showModal();
  try{
- const formats=await BarcodeDetector.getSupportedFormats();if(!formats.includes("qr_code"))throw Error("Unsupported QR");
- if(gen!==scanGeneration||!$("wizScanDialog").open)return;
  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
- if(gen!==scanGeneration||profile!==who||!$("wizScanDialog").open){stream.getTracks().forEach(t=>t.stop());return;}
- scanStream=stream;const video=$("wizScanVideo");video.srcObject=stream;await video.play();
- const detector=new BarcodeDetector({formats:["qr_code"]});$("wizScanFeedback").textContent="Hold the QR code inside the camera view.";
+ if(!live()){stream.getTracks().forEach(t=>t.stop());return;}
+ scanStream=stream;video.srcObject=stream;video.muted=true;video.playsInline=true;await video.play();
+ if(!live())return;
+ feedback.textContent="Loading QR reader…";
+ const decode=await loadWizDecoder();
+ if(!live())return;
+ const frame=document.createElement("canvas"),ctx=frame.getContext("2d",{willReadFrequently:true});
+ if(!ctx)throw Error("Canvas unavailable");
+ feedback.textContent="Hold the QR code inside the camera view.";
+ for(const track of stream.getVideoTracks())track.addEventListener("ended",()=>{if(live()){stopWizScan();feedback.textContent="Camera disconnected. Close this window and try again."; }},{once:true});
  async function tick(){
- if(gen!==scanGeneration||profile!==who||!$("wizScanDialog").open)return;
+ if(!live())return;
  try{
- const results=await detector.detect(video);
- if(gen!==scanGeneration||profile!==who||!$("wizScanDialog").open)return;
- const code=results.map(r=>normalizeCard(r.rawValue)).find(Boolean);
- if(code){input.value=prettyCard(code);stopWizScan();$("wizScanDialog").close();await lookupWizCard(code);return;}
- if(results.length)$("wizScanFeedback").textContent="That QR is not a WizCard.";
- }catch{if(gen===scanGeneration)$("wizScanFeedback").textContent="Unable to read QR. Try the manual ID.";}
- if(gen===scanGeneration)setTimeout(tick,200);
+ if(video.readyState>=2&&video.videoWidth&&video.videoHeight){
+ const scale=Math.min(1,800/Math.max(video.videoWidth,video.videoHeight));
+ const w=Math.max(1,Math.round(video.videoWidth*scale)),h=Math.max(1,Math.round(video.videoHeight*scale));
+ if(frame.width!==w||frame.height!==h){frame.width=w;frame.height=h;}
+ ctx.drawImage(video,0,0,w,h);
+ const image=ctx.getImageData(0,0,w,h),result=decode(image.data,w,h,{inversionAttempts:"attemptBoth"});
+ if(!live())return;
+ const code=result&&normalizeCard(result.data);
+ if(code){input.value=prettyCard(code);stopWizScan();dialog.close();await lookupWizCard(code);return;}
+ feedback.textContent=result?"That QR is not a WizCard.":"Hold the QR code inside the camera view.";
+ }
+ }catch{if(live()){stopWizScan();feedback.textContent="The QR reader stopped. Close and retry, or enter the manual ID."; }return;}
+ if(live())setTimeout(tick,220);
  }tick();
- }catch{if(gen===scanGeneration){stopWizScan();$("wizScanFeedback").textContent="Camera unavailable. Use manual code instead.";}}
+ }catch(e){if(live()){stopWizScan();feedback.textContent=cameraMessage(e);}}
 }
