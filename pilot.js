@@ -18,7 +18,7 @@ async function api(path,method="GET",body,token=session?.access_token){
  if(!r.ok){const e=new Error("Request unsuccessful");e.status=r.status;try{e.detail=(await r.json()).message;}catch{}throw e;}
  return r.status===204?null:await r.json();
 }
-function clear(){resetSupport();resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;setLocale(true);selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
+function clear(){resetSupport();resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;setLocale(true);help();if($("staffGuideDialog").open)$("staffGuideDialog").close();selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
 function handle(e){if(e.status===401){clear();say(tr("Session expired or sign-in unsuccessful. Please sign in again."),"error");}else say(tr("Unable to complete the request. Check your connection or contact school staff."),"error");}
 const PT_PREF="wizwallet-pt-help";
 try{portuguese=localStorage.getItem(PT_PREF)==="on";}catch{}
@@ -115,7 +115,7 @@ async function loadHistory(id,label){
  if(version!==historyVersion||profile!==who)return;
  $("history").replaceChildren();
  for(const t of rows){const line=el("div",undefined,"row transaction"),detail=el("div",undefined,"detail");
- detail.append(el("strong",tr(t.category)),el("div",new Date(t.created_at).toLocaleDateString("en-GB",{timeZone:"America/Sao_Paulo"}),"muted"));
+ detail.append(el("strong",tr(t.category)),el("div",new Date(t.created_at).toLocaleDateString(staffPortuguese?"pt-BR":"en-GB",{timeZone:"America/Sao_Paulo"}),"muted"));
  if(t.note)detail.append(el("div",t.note,"muted"));if(t.reversal_of)detail.append(el("small","Correction of "+t.reversal_of.slice(0,8),"muted"));
  line.append(detail,el("strong",(t.amount>0?"+":"−")+money(Math.abs(t.amount)),t.amount>0?"positive value":"debit-text value"));$("history").append(line);}
  if(!rows.length)$("history").append(el("p",tr("No transactions yet."),"muted"));
@@ -148,7 +148,7 @@ function actionForm(b,purchase){
  e.preventDefault();if(busy||!profile||selectedId!==b.id)return;
  const n=Number(amount.value),category=purchase?"School store purchase":reason.value,details=note.value.trim();
  if(!Number.isSafeInteger(n)||n<1||n>1000000||(["Other","Paper conversion"].includes(category)&&!details)){say(tr("Check the amount and required notes."),"error");return;}
- if(purchase&&n>Number(b.balance)){say(tr("The student does not have enough WizDollars."),"error","Insufficient balance");return;}
+ if(purchase&&n>Number(b.balance)){say(tr("The student does not have enough WizDollars."),"error",tr("Insufficient balance"));return;}
  const payload={p_student:b.id,p_amount:purchase?-n:n,p_category:category,p_note:details};
  const signature=JSON.stringify(payload);
  if(pending&&pending.signature!==signature){say(tr("A previous request is unresolved. Retry the same details before recording a different transaction."),"warning");return;}
@@ -160,7 +160,7 @@ function actionForm(b,purchase){
  try{await api("/rest/v1/rpc/wiz_post_transaction","POST",{...payload,p_request:pending.id});}
  catch(err){
  if(err.status===401){handle(err);return;}
- if(err.status===400&&err.detail==="Insufficient balance"){pending=null;say(tr("The student does not have enough WizDollars. No amount was deducted."),"error","Insufficient balance");return;}
+ if(err.status===400&&err.detail==="Insufficient balance"){pending=null;say(tr("The student does not have enough WizDollars. No amount was deducted."),"error",tr("Insufficient balance"));return;}
  if([400,403,404,422].includes(err.status)){pending=null;say(tr("The transaction was rejected. Check the details and your permissions."),"error");return;}
  say(tr("The server response was not confirmed. Retry the same details to avoid a duplicate."),"warning","Transaction status uncertain");return;
  }
@@ -184,26 +184,26 @@ function showPage(page){
  for(const [name,id] of Object.entries(tabs)){$(id).hidden=!allowed.includes(name);$(id).setAttribute("aria-pressed",String(name===page));}
  $("walletTabLabel").textContent=student?"My wallet":tr("Wallet management");
  $("staffNavLabel").textContent=tr(admin?"ADMINISTRATION":student?"STUDENT AREA":staff?"TEACHER TOOLS":"SCHOOL STORE");
- $("dashboard").dataset.role=profile?.role??"";$("staffGuideCard").hidden=!profile||student;
+ $("dashboard").dataset.role=profile?.role??"";$("staffGuideCard").hidden=!profile||student;const guideTitle=$("staffGuideCard").querySelector("h2"),guideDesc=$("staffGuideCard").querySelector("p");guideTitle.textContent=profile?.role==="teacher"?"Como registrar recompensas":"Como registrar uma compra";guideDesc.textContent=profile?.role==="teacher"?"Aprenda a recompensar um aluno ou grupo.":"Encontre o aluno, informe o valor e confirme. Veja o exemplo antes de começar.";
  if(student)$("studentHistoryHost").append($("historyPanel"));else $("walletPage").append($("historyPanel"));
  if(page==="settings"&&profile){renderSettings();$("adminSupportShortcut").hidden=!admin;}
  renderMobileNav(page);
 }
 function resetCodes(){
- generatedCodes=[];inviteRows=[];inviteSelection.clear();$("inviteHistory").replaceChildren();$("codeMetrics").replaceChildren();$("codeSearch").value="";$("codeStatus").value="all";$("codeRoleFilter").value="all";$("showArchived").checked=false;$("batchFilter").replaceChildren(new Option("All batches","all"));$("codeList").replaceChildren();$("codeOutput").hidden=true;$("adminNav").hidden=true;
+ generatedCodes=[];inviteRows=[];inviteSelection.clear();$("inviteHistory").replaceChildren();$("codeMetrics").replaceChildren();$("codeSearch").value="";$("codeStatus").value="all";$("codeRoleFilter").value="all";$("showArchived").checked=false;$("batchFilter").replaceChildren(new Option(tr("All batches"),"all"));$("codeList").replaceChildren();$("codeOutput").hidden=true;$("adminNav").hidden=true;
  $("codeRole").value="student";$("codeCount").value="1";showPage("wallet");
 }
 $("walletTab").onclick=async()=>{if(busy)return;showPage("wallet");if(pending)return;busy=true;try{await load();}catch(e){handle(e);}finally{busy=false;}};
 $("codesTab").onclick=()=>{if(!busy&&profile?.role==="admin"){showPage("codes");refreshInvites();}};
 async function copyCodeText(value){
- try{await navigator.clipboard.writeText(value);say("Access code(s) copied. Share privately.","success");}
- catch{say("Clipboard unavailable. Select and copy the displayed code manually.","warning");}
+ try{await navigator.clipboard.writeText(value);say(tr("Access code(s) copied. Share privately."),"success");}
+ catch{say(tr("Clipboard unavailable. Select and copy the displayed code manually."),"warning");}
 }
 $("copyCodes").onclick=()=>{if(profile?.role==="admin"&&generatedCodes.length)copyCodeText(generatedCodes.map(x=>x.code).join("\n"));};
 function renderCodes(){
  $("codeList").replaceChildren();$("codeOutput").hidden=!generatedCodes.length;
  for(const item of generatedCodes){
- const row=el("div",undefined,"code-row"),detail=el("div",undefined,"code-detail"),code=el("code",item.code),label=el("small",item.role+" · Valid for 30 days from generation","muted"),button=el("button",tr("Copy"),"quiet");
+ const row=el("div",undefined,"code-row"),detail=el("div",undefined,"code-detail"),code=el("code",item.code),label=el("small",(staffPortuguese?({student:"Aluno",teacher:"Professor",cashier:"Secretaria"}[item.role]??item.role)+" · Válido por 30 dias a partir da emissão":item.role+" · Valid for 30 days from generation"),"muted"),button=el("button",tr("Copy"),"quiet");
  button.type="button";button.onclick=()=>{if(profile?.role==="admin")copyCodeText(item.code);};
  detail.append(code,label);row.append(detail,button);$("codeList").append(row);
  }
@@ -211,24 +211,24 @@ function renderCodes(){
 $("codesForm").onsubmit=async event=>{
  event.preventDefault();if(busy||profile?.role!=="admin")return;
  const count=Number($("codeCount").value),role=$("codeRole").value;
- if(!Number.isInteger(count)||count<1||count>50||!["student","teacher","cashier"].includes(role)){say("Choose a valid account type and a quantity between 1 and 50.","error");return;}
- const who=profile;busy=true;$("generateCodes").disabled=true;say("Generating access codes…");
+ if(!Number.isInteger(count)||count<1||count>50||!["student","teacher","cashier"].includes(role)){say(tr("Choose a valid account type and a quantity between 1 and 50."),"error");return;}
+ const who=profile;busy=true;$("generateCodes").disabled=true;say(tr("Generating access codes…"));
  try{
  const result=await api("/rest/v1/rpc/wiz_make_invites","POST",{p_count:count,p_role:role});
  if(profile!==who)return;
  if(!Array.isArray(result)||result.length!==count||!result.every(x=>typeof x==="string"&&/^[a-f0-9]{32}$/.test(x)))throw new Error("Unexpected response");
  generatedCodes.push(...result.map(code=>({code,role})));renderCodes();
- say(count+" access code(s) generated. Save them securely.","success","Access codes ready");try{await loadInvites();}catch{say("Codes generated, but history could not be refreshed. Save your codes and use Refresh.","warning");}
- }catch(err){if(err.status===401)handle(err);else say("Generation was not confirmed. Do not distribute codes from an uncertain request.","error");}
+ say(count+(staffPortuguese?" código(s) gerado(s). Guarde em local seguro.":" access code(s) generated. Save them securely."),"success","Access codes ready");try{await loadInvites();}catch{say(tr("Codes generated, but history could not be refreshed. Save your codes and use Refresh."),"warning");}
+ }catch(err){if(err.status===401)handle(err);else say(tr("Generation was not confirmed. Do not distribute codes from an uncertain request."),"error");}
  finally{busy=false;$("generateCodes").disabled=false;}
 };
 
 
 let inviteRows=[],inviteSelection=new Set();
 const roles={student:"Student",teacher:"Teacher",cashier:"Reception"};
-const dateText=v=>v?new Date(v).toLocaleString("en-GB",{timeZone:"America/Sao_Paulo",dateStyle:"short",timeStyle:"short"}):"—";
+const dateText=v=>v?new Date(v).toLocaleString(staffPortuguese?"pt-BR":"en-GB",{timeZone:"America/Sao_Paulo",dateStyle:"short",timeStyle:"short"}):"—";
 function syncGenerate(){
- const n=Number($("codeCount").value);$("generateCodes").textContent="Generate "+(Number.isInteger(n)&&n>=1&&n<=50?n:"")+" code"+(n===1?"":"s");
+ const n=Number($("codeCount").value);$("generateCodes").textContent=(staffPortuguese?"Gerar ":"Generate ")+(Number.isInteger(n)&&n>=1&&n<=50?n:"")+(staffPortuguese?" código":" code")+(n===1?"":"s");
  for(const b of $("roleCards").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.role===$("codeRole").value));
  for(const b of $("codeQuick").querySelectorAll("button"))b.setAttribute("aria-pressed",String(Number(b.textContent)===n));
 }
@@ -241,7 +241,7 @@ async function loadInvites(){
  if(profile!==who||who?.role!=="admin")return;
  if(!Array.isArray(rows))throw Error("Unexpected invitation history");
  inviteRows=rows;inviteSelection.clear();
- const previous=$("batchFilter").value; $("batchFilter").replaceChildren(new Option("All batches","all"));
+ const previous=$("batchFilter").value; $("batchFilter").replaceChildren(new Option(tr("All batches"),"all"));
  for(const id of [...new Set(rows.map(r=>r.batch_id))]){const batch=rows.filter(r=>r.batch_id===id);$("batchFilter").append(new Option(id.slice(0,8)+" · "+dateText(batch[0].created_at)+" ("+batch.length+")",id));}
  if([...$("batchFilter").options].some(o=>o.value===previous))$("batchFilter").value=previous;
  drawInvites();
@@ -257,52 +257,52 @@ function visibleInvites(){
 }
 function syncSelection(){
  const selectable=visibleInvites().filter(r=>!r.archived_at),n=inviteSelection.size;
- $("archiveSelected").disabled=!n||busy;$("archiveSelected").textContent="Archive selected ("+n+")";
+ $("archiveSelected").disabled=!n||busy;$("archiveSelected").textContent=(staffPortuguese?"Arquivar selecionados (":"Archive selected (")+n+")";
  $("selectAllCodes").checked=selectable.length>0&&selectable.every(r=>inviteSelection.has(r.id));$("selectAllCodes").indeterminate=n>0&&!$("selectAllCodes").checked;
 }
 function drawInvites(){
  const active=inviteRows.filter(r=>!r.archived_at),metrics=$("codeMetrics");metrics.replaceChildren();
  for(const [label,n,kind] of [["Total",active.length,"total"],["Available",active.filter(r=>r.status==="available").length,"available"],["Used",active.filter(r=>r.status==="used").length,"used"],["Expired / revoked",active.filter(r=>["expired","revoked"].includes(r.status)).length,"expired"]]){
- const card=el("div",undefined,"code-stat "+kind);card.append(el("span",label,"muted"),el("strong",String(n),"metric"));metrics.append(card);}
- $("codeTotal").textContent=inviteRows.length+" records";
+ const card=el("div",undefined,"code-stat "+kind);card.append(el("span",tr(label),"muted"),el("strong",String(n),"metric"));metrics.append(card);}
+ $("codeTotal").textContent=inviteRows.length+(staffPortuguese?" registros":" records");
  const visible=visibleInvites(),host=$("inviteHistory");host.replaceChildren();
  for(const r of visible){
  const row=el("article",undefined,"invite-row"),check=el("input");check.type="checkbox";check.checked=inviteSelection.has(r.id);check.disabled=!!r.archived_at;check.setAttribute("aria-label","Select code "+(r.hint??r.id.slice(0,8)));check.onchange=()=>{if(check.checked)inviteSelection.add(r.id);else inviteSelection.delete(r.id);syncSelection();};
- const main=el("div",undefined,"invite-main"),title=el("div",undefined,"invite-title");title.append(el("strong",r.hint?"•••• "+r.hint:"ID "+r.id.slice(0,8)),el("span",r.status,"invite-badge "+r.status));if(r.archived_at)title.append(el("span",tr("Archived"),"invite-badge archived"));
- main.append(title,el("p",(roles[r.role]??r.role)+" · Batch "+r.batch_id.slice(0,8),"muted"));
+ const main=el("div",undefined,"invite-main"),title=el("div",undefined,"invite-title");title.append(el("strong",r.hint?"•••• "+r.hint:"ID "+r.id.slice(0,8)),el("span",tr(r.status[0].toUpperCase()+r.status.slice(1)),"invite-badge "+r.status));if(r.archived_at)title.append(el("span",tr("Archived"),"invite-badge archived"));
+ main.append(title,el("p",tr(roles[r.role]??r.role)+(staffPortuguese?" · Lote ":" · Batch ")+r.batch_id.slice(0,8),"muted"));
  const dates=el("div",undefined,"invite-dates");
- dates.append(el("span","Created: "+dateText(r.created_at)),el("span","Expires: "+dateText(r.expires_at)),el("span","Created by: "+(r.created_by??"—")));
- if(r.status==="used")dates.append(el("span","Used by: "+(r.used_by??"—")),el("span","Used at: "+dateText(r.used_at)));
- if(r.revoked_at)dates.append(el("span","Revoked: "+dateText(r.revoked_at)),el("span","Revoked by: "+(r.revoked_by??"—")));
- if(r.archived_at)dates.append(el("span","Archived: "+dateText(r.archived_at)));
+ dates.append(el("span",(staffPortuguese?"Criado em: ":"Created: ")+dateText(r.created_at)),el("span",(staffPortuguese?"Expira em: ":"Expires: ")+dateText(r.expires_at)),el("span",(staffPortuguese?"Criado por: ":"Created by: ")+(r.created_by??"—")));
+ if(r.status==="used")dates.append(el("span",(staffPortuguese?"Usado por: ":"Used by: ")+(r.used_by??"—")),el("span",(staffPortuguese?"Usado em: ":"Used at: ")+dateText(r.used_at)));
+ if(r.revoked_at)dates.append(el("span",(staffPortuguese?"Revogado em: ":"Revoked: ")+dateText(r.revoked_at)),el("span",(staffPortuguese?"Revogado por: ":"Revoked by: ")+(r.revoked_by??"—")));
+ if(r.archived_at)dates.append(el("span",(staffPortuguese?"Arquivado em: ":"Archived: ")+dateText(r.archived_at)));
  main.append(dates);row.append(check,main);
  const actions=el("div",undefined,"invite-actions");
- if(r.recoverable){const b=el("button","View code","quiet");b.type="button";b.onclick=()=>revealInvite(r);actions.append(b);}
- else if(r.status==="available"&&!r.archived_at){actions.append(el("small","Legacy code · not recoverable","muted"));}
- if(!r.archived_at){const a=el("button","Archive","quiet archive-one");a.type="button";a.onclick=()=>archiveInvites([r.id]);actions.append(a);}
+ if(r.recoverable){const b=el("button",tr("View code"),"quiet");b.type="button";b.onclick=()=>revealInvite(r);actions.append(b);}
+ else if(r.status==="available"&&!r.archived_at){actions.append(el("small",tr("Legacy code · not recoverable"),"muted"));}
+ if(!r.archived_at){const a=el("button",tr("Archive"),"quiet archive-one");a.type="button";a.onclick=()=>archiveInvites([r.id]);actions.append(a);}
  row.append(actions);
  host.append(row);
  }
- if(!visible.length)host.append(el("p","No invitations match your filters.","muted"));
- $("inviteCount").textContent=visible.length+" shown · "+inviteRows.filter(r=>r.archived_at).length+" archived";syncSelection();
+ if(!visible.length)host.append(el("p",tr("No invitations match your filters."),"muted"));
+ $("inviteCount").textContent=visible.length+(staffPortuguese?" exibidos · ":" shown · ")+inviteRows.filter(r=>r.archived_at).length+(staffPortuguese?" arquivados":" archived");syncSelection();
 }
 for(const id of ["codeSearch","codeStatus","codeRoleFilter","batchFilter","showArchived"])$(id).addEventListener(id==="codeSearch"?"input":"change",()=>{inviteSelection.clear();drawInvites();});
 $("selectAllCodes").onchange=()=>{inviteSelection=new Set($("selectAllCodes").checked?visibleInvites().filter(r=>!r.archived_at).map(r=>r.id):[]);drawInvites();};
 $("archiveSelected").onclick=()=>archiveInvites([...inviteSelection]);
 async function archiveInvites(ids){
  if(busy||profile?.role!=="admin"||!ids.length)return;
- if(ids.length>500){say("Select no more than 500 codes at a time.","warning");return;}
+ if(ids.length>500){say(tr("Select no more than 500 codes at a time."),"warning");return;}
  busy=true;const dialog=$("reviewDialog"),details=$("reviewDetails"),button=$("reviewConfirm");
- $("reviewTitle").textContent="Archive invitations";$("reviewIntro").textContent="Remove these invitations from the active list.";
- $("reviewDialog").querySelector("form > p:last-of-type").textContent="Unused valid codes will be revoked. Used accounts and audit history will remain intact.";
- details.replaceChildren(el("dt","Selected codes"),el("dd",String(ids.length)));
- button.textContent="Archive codes";button.className="primary purchase-button";
+ $("reviewTitle").textContent=tr("Archive invitations");$("reviewIntro").textContent=tr("Remove these invitations from the active list.");
+ $("reviewDialog").querySelector("form > p:last-of-type").textContent=tr("Unused valid codes will be revoked. Used accounts and audit history will remain intact.");
+ details.replaceChildren(el("dt",tr("Selected codes")),el("dd",String(ids.length)));
+ button.textContent=tr("Archive codes");button.className="primary purchase-button";
  try{
  const ok=await new Promise(resolve=>{dialog.returnValue="cancel";dialog.addEventListener("close",()=>resolve(dialog.returnValue==="confirm"),{once:true});dialog.showModal();});
  if(!ok)return;
  const n=await api("/rest/v1/rpc/wiz_archive_invites","POST",{p_ids:ids});generatedCodes=[];renderCodes();
- try{await loadInvites();say(n+" invitation(s) archived.","success","Invitations updated");}
- catch{say("Archive confirmed; history refresh failed. Use Refresh.","warning");}
+ try{await loadInvites();say(n+(staffPortuguese?" convite(s) arquivado(s).":" invitation(s) archived."),"success","Invitations updated");}
+ catch{say(tr("Archive confirmed; history refresh failed. Use Refresh."),"warning");}
  }catch(e){handle(e);}finally{busy=false;syncSelection();}
 }
 
@@ -325,7 +325,7 @@ async function checkEnrollment(){
  }catch{if(check!==enrollCheck)return;enrollReady=false;}
  if(check!==enrollCheck)return;
  $("enrollAvailability").hidden=enrollReady;
- $("enrollAvailability").textContent=enrollReady?"":"Registration is not available yet. Please contact your school.";
+ $("enrollAvailability").textContent=enrollReady?"":tr("Registration is not available yet. Please contact your school.");
  $("submitEnroll").disabled=!enrollReady;
 }
 $("openEnroll").onclick=()=>{if(busy)return;say();showAuth("enroll");checkEnrollment();};
@@ -334,12 +334,12 @@ $("showEnrollPassword").onchange=()=>{const type=$("showEnrollPassword").checked
 $("enrollForm").onsubmit=async e=>{
  e.preventDefault();if(busy||!enrollReady||profile)return;
  const code=$("enrollCode").value.trim().toLowerCase(),name=$("enrollName").value.trim(),username=$("enrollUser").value.trim().toLowerCase(),password=$("enrollPassword").value;
- if(!/^[a-f0-9]{32}$/.test(code)||!name||name.length>80||!/^[a-z0-9_]{3,32}$/.test(username)||password.length<10||new TextEncoder().encode(password).length>72||password!==$("enrollAgain").value){say("Check your access code, username and matching passwords (at least 10 characters).","error","Check your details");return;}
- busy=true;$("submitEnroll").disabled=true;say("Creating your account…");
+ if(!/^[a-f0-9]{32}$/.test(code)||!name||name.length>80||!/^[a-z0-9_]{3,32}$/.test(username)||password.length<10||new TextEncoder().encode(password).length>72||password!==$("enrollAgain").value){say(tr("Check your access code, username and matching passwords (at least 10 characters)."),"error","Check your details");return;}
+ busy=true;$("submitEnroll").disabled=true;say(tr("Creating your account…"));
  try{
  const result=await api("/functions/v1/wiz-enroll","POST",{code,name,username,password},null);
  if(result?.ok!==true)throw Error("Unconfirmed registration");
- showAuth("login");$("username").value=username;say("Your account is ready. Sign in with your username and password.","success","Welcome to WizWallet!");
+ showAuth("login");$("username").value=username;say(tr("Your account is ready. Sign in with your username and password."),"success","Welcome to WizWallet!");
  }catch(err){
  $("enrollPassword").value="";$("enrollAgain").value="";
  say(err.status===400?"Registration was rejected. Check your code and username or contact your school.":"Registration could not be confirmed. Try logging in first before using another invitation.","error");

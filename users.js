@@ -9,7 +9,7 @@ function resetUsers(){
 }
 function selectedUser(){return userRows.find(r=>r.id===userSelected);}
 function metric(label,value,kind){
- const box=el("div",undefined,"code-stat "+kind);box.append(el("span",label,"muted"),el("strong",String(value),"metric"));return box;
+ const box=el("div",undefined,"code-stat "+kind);box.append(el("span",tr(label),"muted"),el("strong",String(value),"metric"));return box;
 }
 function drawUserMetrics(){
  const active=userRows.filter(u=>u.active),students=userRows.filter(u=>u.role==="student"),staff=userRows.filter(u=>u.role!=="student");
@@ -24,10 +24,10 @@ function drawUserDirectory(){
  for(const u of rows){
  const b=el("button",undefined,"user-choice");b.type="button";b.setAttribute("aria-pressed",String(userSelected===u.id));
  const avatar=el("span",u.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name"),meta=el("span",undefined,"user-choice-meta");
- name.append(el("strong",u.display_name),el("small","@"+u.username,"muted"));meta.append(el("span",userRoleLabels[u.role]??u.role,"muted"),el("span",u.active?"Active":"Inactive","invite-badge "+(u.active?"available":"expired")));b.append(avatar,name,meta);
+ name.append(el("strong",u.display_name),el("small","@"+u.username,"muted"));meta.append(el("span",tr(userRoleLabels[u.role]??u.role),"muted"),el("span",tr(u.active?"Active":"Inactive"),"invite-badge "+(u.active?"available":"expired")));b.append(avatar,name,meta);
  b.onclick=()=>{if(busy)return;userSelected=u.id;drawUserDirectory();drawUserDetails();mobileReveal($("userDetails"));};host.append(b);
  }
- if(!rows.length)host.append(el("p","No matching accounts.","muted"));
+ if(!rows.length)host.append(el("p",tr("No matching accounts."),"muted"));
 }
 async function fetchUsers(){
  const who=profile;const rows=await api("/rest/v1/rpc/wiz_list_users","POST",{});
@@ -46,28 +46,28 @@ for(const id of ["userSearch","userRoleFilter","userStatusFilter"])$(id).addEven
 function drawUserDetails(){
  const host=$("userDetails"),u=selectedUser(),version=++userDetailVersion;
  host.replaceChildren();
- if(!u){const panel=el("section",undefined,"panel");panel.append(el("h2","Account details"),el("p","Select a user from the directory.","sub"));host.append(panel);return;}
+ if(!u){const panel=el("section",undefined,"panel");panel.append(el("h2",tr("Account details")),el("p",tr("Select a user from the directory."),"sub"));host.append(panel);return;}
  const panel=el("section",undefined,"panel user-profile"),banner=el("div",undefined,"user-profile-banner"),avatar=el("span",u.display_name.slice(0,1).toUpperCase(),"user-large-avatar"),identity=el("div",undefined,"user-identity");
- identity.append(el("span",userRoleLabels[u.role]??u.role,"hero-label"),el("h2",u.display_name),el("p","@"+u.username,"muted"));banner.append(avatar,identity);panel.append(banner);
+ identity.append(el("span",tr(userRoleLabels[u.role]??u.role),"hero-label"),el("h2",u.display_name),el("p","@"+u.username,"muted"));banner.append(avatar,identity);panel.append(banner);
  const facts=el("div",undefined,"user-facts");
  for(const [key,value] of [["Status",u.active?"Active":"Inactive"],["Created",dateText(u.created_at)],["Wallet balance",u.role==="student"?money(u.balance):"Not applicable"]]){
- const fact=el("div");fact.append(el("span",key,"muted"),el("strong",value));facts.append(fact);
+ const fact=el("div");fact.append(el("span",tr(key),"muted"),el("strong",tr(value)));facts.append(fact);
  }panel.append(facts);
- const form=el("form",undefined,"form spaced"),name=field(form,"Display name",el("input"));name.value=u.display_name;name.maxLength=80;name.required=true;
- const save=el("button","Save display name","primary");save.type="submit";form.append(save);
+ const form=el("form",undefined,"form spaced"),name=field(form,tr("Display name"),el("input"));name.value=u.display_name;name.maxLength=80;name.required=true;
+ const save=el("button",tr("Save display name"),"primary");save.type="submit";form.append(save);
  const protectedOther=u.role==="admin"&&u.id!==profile.id;
  name.disabled=protectedOther;save.disabled=protectedOther;
- form.onsubmit=async e=>{e.preventDefault();const n=name.value.trim();if(!n||n.length>80){say("Enter a valid display name.","error");return;}if(n===u.display_name){say("No changes to save.");return;}await updateUser(u,n,u.active);};
+ form.onsubmit=async e=>{e.preventDefault();const n=name.value.trim();if(!n||n.length>80){say(tr("Enter a valid display name."),"error");return;}if(n===u.display_name){say(tr("No changes to save."));return;}await updateUser(u,n,u.active);};
  panel.append(form);
  const controls=el("div",undefined,"user-account-controls spaced");
- if(u.role==="admin")controls.append(el("p","Administrator account protected. Its role and access status cannot be changed here.","muted"));
+ if(u.role==="admin")controls.append(el("p",tr("Administrator account protected. Its role and access status cannot be changed here."),"muted"));
  else{
- const toggle=el("button",u.active?"Deactivate account":"Reactivate account",u.active?"quiet user-danger":"quiet");toggle.type="button";toggle.onclick=()=>updateUser(u,u.display_name,!u.active);controls.append(toggle,el("p","Deactivation blocks WizWallet access without deleting the wallet or history.","muted"));
+ const toggle=el("button",tr(u.active?"Deactivate account":"Reactivate account"),u.active?"quiet user-danger":"quiet");toggle.type="button";toggle.onclick=()=>updateUser(u,u.display_name,!u.active);controls.append(toggle,el("p",tr("Deactivation blocks WizWallet access without deleting the wallet or history."),"muted"));
  }
  panel.append(controls);host.append(panel);if(u.role==="student")appendRecoveryPanel(host,u,version);
  const history=el("section",undefined,"panel spaced"),activity=el("div",undefined,"spaced");
- history.append(el("h2",u.role==="student"?"Wallet history":"Transactions recorded"),el("p","Latest 100 transactions","muted"),activity);activity.append(el("p","Loading…","muted"));
- const auditPanel=el("section",undefined,"panel spaced"),audit=el("div",undefined,"spaced");auditPanel.append(el("h2","Account changes"),el("p","Latest 100 changes","muted"),audit);audit.append(el("p","Loading…","muted"));host.append(history,auditPanel);
+ history.append(el("h2",tr(u.role==="student"?"Wallet history":"Transactions recorded")),el("p",tr("Latest 100 transactions"),"muted"),activity);activity.append(el("p",tr("Loading…"),"muted"));
+ const auditPanel=el("section",undefined,"panel spaced"),audit=el("div",undefined,"spaced");auditPanel.append(el("h2",tr("Account changes")),el("p",tr("Latest 100 changes"),"muted"),audit);audit.append(el("p",tr("Loading…"),"muted"));host.append(history,auditPanel);
  loadUserHistory(u,version,activity,audit);
 }
 async function loadUserHistory(u,version,activity,audit){
@@ -78,37 +78,37 @@ async function loadUserHistory(u,version,activity,audit){
  activity.replaceChildren();audit.replaceChildren();
  for(const t of data.transactions??[]){
  const row=el("div",undefined,"row transaction"),left=el("div",undefined,"detail");
- left.append(el("strong",t.category),el("div",dateText(t.created_at)+" · "+(u.role==="student"?"By @"+t.actor:"For @"+t.student),"muted"));if(t.note)left.append(el("div",t.note,"muted"));row.append(left,el("strong",(t.amount>0?"+":"−")+money(Math.abs(t.amount)),t.amount>0?"positive value":"debit-text value"));activity.append(row);
+ left.append(el("strong",tr(t.category)),el("div",dateText(t.created_at)+" · "+(u.role==="student"?(staffPortuguese?"Por @":"By @")+t.actor:(staffPortuguese?"Para @":"For @")+t.student),"muted"));if(t.note)left.append(el("div",t.note,"muted"));row.append(left,el("strong",(t.amount>0?"+":"−")+money(Math.abs(t.amount)),t.amount>0?"positive value":"debit-text value"));activity.append(row);
  }
- if(!activity.childElementCount)activity.append(el("p","No transactions yet.","muted"));
+ if(!activity.childElementCount)activity.append(el("p",tr("No transactions yet."),"muted"));
  for(const a of data.audit??[]){
  const row=el("div",undefined,"transaction");const lines=[];
  if(a.old_name!==a.new_name)lines.push("Name: "+a.old_name+" → "+a.new_name);
  if(a.old_active!==a.new_active)lines.push(a.new_active?"Account reactivated":"Account deactivated");
  row.append(el("strong",lines.join(" · ")||"Account updated"),el("div",dateText(a.created_at)+" · @"+a.actor,"muted"));audit.append(row);
  }
- if(!audit.childElementCount)audit.append(el("p","No recorded changes yet.","muted"));
- }catch(e){if(version!==userDetailVersion||profile!==who)return;activity.replaceChildren(el("p","Unable to load history. Refresh to retry.","muted"));audit.replaceChildren(el("p","Unable to load changes.","muted"));if(e.status===401)handle(e);}
+ if(!audit.childElementCount)audit.append(el("p",tr("No recorded changes yet."),"muted"));
+ }catch(e){if(version!==userDetailVersion||profile!==who)return;activity.replaceChildren(el("p",tr("Unable to load history. Refresh to retry."),"muted"));audit.replaceChildren(el("p",tr("Unable to load changes."),"muted"));if(e.status===401)handle(e);}
 }
 async function updateUser(u,name,active){
  if(busy||profile?.role!=="admin"||userSelected!==u.id)return;
- if(pending){say("Resolve the pending wallet transaction before changing accounts.","warning");return;}
+ if(pending){say(tr("Resolve the pending wallet transaction before changing accounts."),"warning");return;}
  if(u.role==="admin"&&(u.id!==profile.id||active!==u.active))return;
  busy=true;const dialog=$("reviewDialog"),details=$("reviewDetails"),button=$("reviewConfirm");
  const statusChanged=active!==u.active;
- $("reviewTitle").textContent=statusChanged?(active?"Reactivate account":"Deactivate account"):"Update display name";
- $("reviewIntro").textContent="Review this account change.";
- $("reviewDialog").querySelector("form > p:last-of-type").textContent="Wallet balances and transaction history will not change.";
- details.replaceChildren(el("dt","Account"),el("dd","@"+u.username),el("dt","Display name"),el("dd",name),el("dt","Status"),el("dd",active?"Active":"Inactive"));
- button.textContent="Confirm change";button.className="primary "+(!active?"purchase-button":"");
+ $("reviewTitle").textContent=tr(statusChanged?(active?"Reactivate account":"Deactivate account"):"Update display name");
+ $("reviewIntro").textContent=tr("Review this account change.");
+ $("reviewDialog").querySelector("form > p:last-of-type").textContent=tr("Wallet balances and transaction history will not change.");
+ details.replaceChildren(el("dt",tr("Account")),el("dd","@"+u.username),el("dt",tr("Display name")),el("dd",name),el("dt",tr("Status")),el("dd",tr(active?"Active":"Inactive")));
+ button.textContent=tr("Confirm change");button.className="primary "+(!active?"purchase-button":"");
  try{
  const ok=await new Promise(resolve=>{dialog.returnValue="cancel";dialog.addEventListener("close",()=>resolve(dialog.returnValue==="confirm"),{once:true});dialog.showModal();});
  if(!ok)return;
  const result=await api("/rest/v1/rpc/wiz_update_user","POST",{p_id:u.id,p_name:name,p_active:active,p_expected_name:u.display_name,p_expected_active:u.active});
  if(result!==true)throw Error("Unconfirmed update");
- if(profile.id===u.id){profile.display_name=name;$("greeting").textContent="Hello, "+name+"!";}
- try{await fetchUsers();say("Account updated successfully.","success");}
- catch{say("Update confirmed. Refresh the user list to see the changes.","warning");}
- }catch(e){if(e.status===401)handle(e);else say("Unable to confirm the update. Refresh the account before trying again.","error");}
+ if(profile.id===u.id){profile.display_name=name;$("greeting").textContent=(staffPortuguese?"Olá, ":"Hello, ")+name+"!";}
+ try{await fetchUsers();say(tr("Account updated successfully."),"success");}
+ catch{say(tr("Update confirmed. Refresh the user list to see the changes."),"warning");}
+ }catch(e){if(e.status===401)handle(e);else say(tr("Unable to confirm the update. Refresh the account before trying again."),"error");}
  finally{busy=false;}
 }
