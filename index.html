@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142e4b"><meta name="description" content="WizWallet interface prototype">
+<title>WizWallet — Your progress pays off.</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="#wallet"><span class="logo" aria-hidden="true">W<span>$</span></span><span>WizWallet<small>YOUR PROGRESS PAYS OFF.</small></span></a>
+<div class="preview"><span class="eyebrow">PREVIEW AS</span><label class="sr-only" for="role">Demo role</label><select id="role"><option value="student">Student</option><option value="teacher">Teacher</option><option value="cashier">Reception / Cashier</option><option value="admin">Administrator</option></select></div>
+<nav id="nav" aria-label="Main navigation"></nav>
+<div class="sidefoot"><span class="dot"></span> V0.1 · Interface preview</div>
+</aside>
+<div class="workspace">
+<header class="topbar"><span id="crumb">Student area</span><div class="actions"><button id="help" class="quiet" aria-pressed="false">PT <span class="hide-small">Help</span></button><button id="theme" class="quiet" aria-label="Toggle dark mode" aria-pressed="false">☾</button><button id="reset" class="quiet">Reset <span class="hide-small">demo</span></button></div></header>
+<main id="main" tabindex="-1">
+<div class="notice"><strong>Demo mode</strong><span>Fictional data only. No real accounts or transactions.</span></div>
+<div id="view"></div>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<footer>WizWallet · School rewards only · Interface prototype</footer>
+</div>
+</div>
+</body></html>
