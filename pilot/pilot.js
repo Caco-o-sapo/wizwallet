@@ -18,7 +18,7 @@ async function api(path,method="GET",body,token=session?.access_token){
  if(!r.ok){const e=new Error("Request unsuccessful");e.status=r.status;try{e.detail=(await r.json()).message;}catch{}throw e;}
  return r.status===204?null:await r.json();
 }
-function clear(){resetCodes();session=null;profile=null;selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
+function clear(){resetUsers();resetCodes();session=null;profile=null;selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
 function handle(e){if(e.status===401){clear();say("Session expired or sign-in unsuccessful. Please sign in again.","error");}else say("Unable to complete the request. Check your connection or contact school staff.","error");}
 function help(){document.querySelectorAll(".pt").forEach(e=>e.hidden=!portuguese);}
 $("help").onclick=()=>{portuguese=!portuguese;$("help").setAttribute("aria-pressed",String(portuguese));help();};
@@ -162,15 +162,15 @@ $("refresh").onclick=async()=>{if(busy||!profile)return;if(pending){say("Retry t
 
 let generatedCodes=[];
 function showPage(page){
- const codes=page==="codes"&&profile?.role==="admin";
- $("walletPage").hidden=codes;$("codesPage").hidden=!codes;
- $("walletTab").setAttribute("aria-pressed",String(!codes));$("codesTab").setAttribute("aria-pressed",String(codes));
+ const admin=profile?.role==="admin",codes=page==="codes"&&admin,users=page==="users"&&admin;
+ $("walletPage").hidden=codes||users;$("codesPage").hidden=!codes;$("usersPage").hidden=!users;
+ $("walletTab").setAttribute("aria-pressed",String(!codes&&!users));$("codesTab").setAttribute("aria-pressed",String(codes));$("usersTab").setAttribute("aria-pressed",String(users));
 }
 function resetCodes(){
  generatedCodes=[];inviteRows=[];inviteSelection.clear();$("inviteHistory").replaceChildren();$("codeMetrics").replaceChildren();$("codeSearch").value="";$("codeStatus").value="all";$("codeRoleFilter").value="all";$("showArchived").checked=false;$("batchFilter").replaceChildren(new Option("All batches","all"));$("codeList").replaceChildren();$("codeOutput").hidden=true;$("adminNav").hidden=true;
  $("codeRole").value="student";$("codeCount").value="1";showPage("wallet");
 }
-$("walletTab").onclick=()=>{if(!busy)showPage("wallet");};
+$("walletTab").onclick=async()=>{if(busy)return;showPage("wallet");if(pending)return;busy=true;try{await load();}catch(e){handle(e);}finally{busy=false;}};
 $("codesTab").onclick=()=>{if(!busy&&profile?.role==="admin"){showPage("codes");refreshInvites();}};
 async function copyCodeText(value){
  try{await navigator.clipboard.writeText(value);say("Access code(s) copied. Share privately.","success");}
