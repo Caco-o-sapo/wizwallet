@@ -81,3 +81,11 @@ function staffForm(balances){
  };$("staff").append(section);
 }
 $("refresh").onclick=async()=>{if(busy||!profile)return;busy=true;try{await load();say("Updated.");}catch(e){handle(e);}finally{busy=false;}};
+
+// Store only the visual preference, never credentials or session tokens.
+const themeMedia=matchMedia("(prefers-color-scheme: dark)");
+let themePref=null;
+try{const saved=localStorage.getItem("wizwallet-theme");if(["light","dark"].includes(saved))themePref=saved;}catch{}
+function applyTheme(){const dark=(themePref??(themeMedia.matches?"dark":"light"))==="dark";document.documentElement.dataset.theme=dark?"dark":"light";$("theme").setAttribute("aria-pressed",String(dark));$("theme").setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");$("theme").textContent=dark?"☀":"☾";}
+$("theme").onclick=()=>{themePref=document.documentElement.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("wizwallet-theme",themePref);}catch{}applyTheme();};
+themeMedia.addEventListener("change",applyTheme);applyTheme();
