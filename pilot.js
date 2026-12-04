@@ -3,11 +3,11 @@
 const url="https://jpnhqzsnhrcimzyocwgh.supabase.co", key="sb_publishable_sdcYtpD3N-SjJlVtXv1RGA_RS0O2XPo";
 const $=id=>document.getElementById(id);
 let session=null,profile=null,portuguese=false,busy=false,selectedId=null,searchTerm="",pending=null,historyVersion=0;
-const money=n=>"W$ "+Number(n).toLocaleString("en-US");
+const money=n=>"W$ "+Number(n).toLocaleString(staffPortuguese?"pt-BR":"en-US");
 function say(message="",kind="info",title=""){
  const box=$("status");box.hidden=!message;box.dataset.kind=kind;
- $("statusTitle").textContent=title||({success:"Success",error:"Action unsuccessful",warning:"Attention",info:"Status"}[kind]);
- $("statusMessage").textContent=message;
+ $("statusTitle").textContent=tr(title||({success:"Success",error:"Action unsuccessful",warning:"Attention",info:"Status"}[kind]));
+ $("statusMessage").textContent=tr(message);
 }
 $("dismissStatus").onclick=()=>say();
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
@@ -18,26 +18,26 @@ async function api(path,method="GET",body,token=session?.access_token){
  if(!r.ok){const e=new Error("Request unsuccessful");e.status=r.status;try{e.detail=(await r.json()).message;}catch{}throw e;}
  return r.status===204?null:await r.json();
 }
-function clear(){resetSupport();resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
-function handle(e){if(e.status===401){clear();say("Session expired or sign-in unsuccessful. Please sign in again.","error");}else say("Unable to complete the request. Check your connection or contact school staff.","error");}
+function clear(){resetSupport();resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;setLocale(true);selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
+function handle(e){if(e.status===401){clear();say(tr("Session expired or sign-in unsuccessful. Please sign in again."),"error");}else say(tr("Unable to complete the request. Check your connection or contact school staff."),"error");}
 const PT_PREF="wizwallet-pt-help";
 try{portuguese=localStorage.getItem(PT_PREF)==="on";}catch{}
 function ptGuide(message,tag="p",style="pt-guide"){
- const node=el(tag,message,("pt "+style).trim());node.lang="pt-BR";node.hidden=!portuguese;return node;
+ const node=el(tag,message,("pt "+style).trim());node.lang="pt-BR";node.hidden=staffPortuguese||!portuguese;return node;
 }
 function help(){
- document.querySelectorAll(".pt").forEach(e=>{e.hidden=!portuguese;e.lang="pt-BR";});
+ document.querySelectorAll(".pt").forEach(e=>{e.hidden=staffPortuguese||!portuguese;e.lang="pt-BR";});
  document.documentElement.dataset.ptHelp=portuguese?"on":"off";
  $("help").setAttribute("aria-pressed",String(portuguese));
- $("help").textContent=portuguese?"PT Help ✓":"PT Help";
+ $("help").textContent=staffPortuguese?"Português":portuguese?"PT Help ✓":"PT Help";$("help").hidden=staffPortuguese;
  $("help").title=portuguese?"Desativar ajuda em português":"Ativar ajuda em português";
  $("settingsHelp").setAttribute("aria-pressed",String(portuguese));
- $("settingsHelp").textContent=portuguese?"PT Help: On":"PT Help: Off";
+ $("settingsHelp").textContent=portuguese?"PT Help: On":"PT Help: Off";$("settingsHelp").hidden=staffPortuguese;
 }
 $("help").onclick=()=>{portuguese=!portuguese;try{localStorage.setItem(PT_PREF,portuguese?"on":"off");}catch{}help();};
 help();
 $("loginForm").onsubmit=async e=>{
- e.preventDefault();if(busy)return;busy=true;const b=e.target.querySelector("button");b.disabled=true;say("Signing in...");
+ e.preventDefault();if(busy)return;busy=true;const b=e.target.querySelector("button");b.disabled=true;say(tr("Signing in..."));
  const username=$("username").value.trim().toLowerCase(),password=$("password").value;
  $("password").value="";
  try{
@@ -47,12 +47,12 @@ $("loginForm").onsubmit=async e=>{
  if(!await activateSession())return;
  if($("keepSession").checked)rememberTabSession();else forgetTabSession();
  await load();say("");
- }catch(err){clear();say("Sign-in unsuccessful. Check your username and password, or ask the school.","error");}
+ }catch(err){clear();say(tr("Sign-in unsuccessful. Check your username and password, or ask the school."),"error");}
  finally{busy=false;b.disabled=false;}
  if(profile?.role==="student"&&!profile.onboarding_seen_at)maybeOnboard();
 };
 async function signOut(){const token=session?.access_token;clear();if(token){try{await api("/auth/v1/logout?scope=local","POST",undefined,token);}catch{}}}
-$("logout").onclick=async()=>{if(busy)return;await signOut();say("Signed out.","success");};
+$("logout").onclick=async()=>{if(busy)return;await signOut();say(tr("Signed out."),"success");};
 async function load(){
  const current=profile;if(!current)return;
  const balances=await api("/rest/v1/wiz_balances?select=id,display_name,username,balance&order=display_name.asc");
@@ -71,25 +71,25 @@ async function load(){
  help();
 }
 function fold(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
-function field(form,title,input,pt){const l=el("label",title,"field");if(pt)l.append(ptGuide(pt,"small",""));l.append(input);form.append(l);return input;}
+function field(form,title,input,pt){const l=el("label",tr(title),"field");if(pt)l.append(ptGuide(pt,"small",""));l.append(input);form.append(l);return input;}
 function renderDirectory(balances){
  const section=el("section",undefined,"panel student-picker"),heading=el("div",undefined,"row");
- heading.append(el("h2","Select a student"),el("span",balances.length+" students","tag"));section.append(heading,ptGuide("Selecione um aluno para consultar a carteira ou registrar uma movimentação, conforme seu cargo."));
+ heading.append(el("h2",tr("Select a student")),el("span",balances.length+(staffPortuguese?" alunos":" students"),"tag"));section.append(heading,ptGuide("Selecione um aluno para consultar a carteira ou registrar uma movimentação, conforme seu cargo."));
  if(["admin","cashier"].includes(profile.role))appendCardLookup(section);
- const search=el("input");Object.assign(search,{type:"search",placeholder:"Search name or username…",value:searchTerm,autocomplete:"off"});
- const f=el("div",undefined,"spaced");field(f,"Find a student",search,"Busque pelo nome ou usuário");section.append(f);
+ const search=el("input");Object.assign(search,{type:"search",placeholder:tr("Search name or username…"),value:searchTerm,autocomplete:"off"});
+ const f=el("div",undefined,"spaced");field(f,tr("Find a student"),search,"Busque pelo nome ou usuário");section.append(f);
  const results=el("div",undefined,"student-results spaced");section.append(results);
  const count=el("p","","muted spaced");count.setAttribute("aria-live","polite");section.append(count);
  function draw(){
  results.replaceChildren();const found=balances.filter(b=>fold(b.display_name+" "+b.username).includes(fold(search.value.trim())));
- count.textContent=found.length+" of "+balances.length+" students";
- if(!found.length)results.append(el("p","No matching students.","muted"));
+ count.textContent=found.length+(staffPortuguese?" de ":" of ")+balances.length+(staffPortuguese?" alunos":" students");
+ if(!found.length)results.append(el("p",tr("No matching students."),"muted"));
  for(const b of found){
  const button=el("button",undefined,"student-option");button.type="button";button.setAttribute("aria-pressed",String(selectedId===b.id));
  const avatar=el("span",b.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name");
  name.append(el("strong",b.display_name),el("small","@"+b.username,"muted"));
  button.append(avatar,name,el("strong",money(b.balance),"student-money"));
- button.onclick=async()=>{if(busy)return;if(pending&&pending.payload.p_student!==b.id){say("Resolve the pending transaction before switching students.","warning");return;}selectedId=b.id;draw();try{const task=showSelected(balances);mobileReveal($("staff"));await task;}catch(e){handle(e);}};
+ button.onclick=async()=>{if(busy)return;if(pending&&pending.payload.p_student!==b.id){say(tr("Resolve the pending transaction before switching students."),"warning");return;}selectedId=b.id;draw();try{const task=showSelected(balances);mobileReveal($("staff"));await task;}catch(e){handle(e);}};
  results.append(button);
  }
  }
@@ -98,9 +98,9 @@ function renderDirectory(balances){
 async function showSelected(balances){
  const b=balances.find(x=>x.id===selectedId);
  $("staff").replaceChildren();
- if(!b){$("staff").append(el("p","Select a student above to manage their wallet.","panel muted"));$("historyContext").textContent="Select a student to view their transactions."; $("history").replaceChildren();historyVersion++;return;}
- const summary=el("section",undefined,"panel selection-summary"),identity=el("div");identity.append(el("span","SELECTED STUDENT","eyebrow"),el("h2",b.display_name),el("p","@"+b.username,"muted"));
- const balance=el("div",undefined,"selected-balance");balance.append(el("span","Available balance","muted"),el("div",money(b.balance),"metric"));
+ if(!b){$("staff").append(el("p",tr("Select a student above to manage their wallet."),"panel muted"));$("historyContext").textContent=tr("Select a student to view their transactions."); $("history").replaceChildren();historyVersion++;return;}
+ const summary=el("section",undefined,"panel selection-summary"),identity=el("div");identity.append(el("span",tr("SELECTED STUDENT"),"eyebrow"),el("h2",b.display_name),el("p","@"+b.username,"muted"));
+ const balance=el("div",undefined,"selected-balance");balance.append(el("span",tr("Available balance"),"muted"),el("div",money(b.balance),"metric"));
  summary.append(identity,balance);$("staff").append(summary);
  const actions=el("div",undefined,"action-grid spaced");
  if(["teacher","admin"].includes(profile.role))actions.append(actionForm(b,false));
@@ -109,69 +109,69 @@ async function showSelected(balances){
 }
 async function loadHistory(id,label){
  const version=++historyVersion,who=profile;
- $("historyContext").textContent=label+" · Latest 100 transactions";
- $("history").replaceChildren(el("p","Loading…","muted"));
+ $("historyContext").textContent=label+" · "+tr("Latest 100 transactions");
+ $("history").replaceChildren(el("p",tr("Loading…"),"muted"));
  const rows=await api("/rest/v1/wiz_transactions?select=student_id,amount,category,note,created_at,reversal_of&student_id=eq."+encodeURIComponent(id)+"&order=created_at.desc&limit=100");
  if(version!==historyVersion||profile!==who)return;
  $("history").replaceChildren();
  for(const t of rows){const line=el("div",undefined,"row transaction"),detail=el("div",undefined,"detail");
- detail.append(el("strong",t.category),el("div",new Date(t.created_at).toLocaleDateString("en-GB",{timeZone:"America/Sao_Paulo"}),"muted"));
+ detail.append(el("strong",tr(t.category)),el("div",new Date(t.created_at).toLocaleDateString("en-GB",{timeZone:"America/Sao_Paulo"}),"muted"));
  if(t.note)detail.append(el("div",t.note,"muted"));if(t.reversal_of)detail.append(el("small","Correction of "+t.reversal_of.slice(0,8),"muted"));
  line.append(detail,el("strong",(t.amount>0?"+":"−")+money(Math.abs(t.amount)),t.amount>0?"positive value":"debit-text value"));$("history").append(line);}
- if(!rows.length)$("history").append(el("p","No transactions yet.","muted"));
+ if(!rows.length)$("history").append(el("p",tr("No transactions yet."),"muted"));
 }
 function review(b,payload,purchase){
- $("reviewDialog").querySelector("form > p:last-of-type").textContent="Review the student and amount before confirming.";
+ $("reviewDialog").querySelector("form > p:last-of-type").textContent=tr("Review the student and amount before confirming.");
  const dialog=$("reviewDialog"),details=$("reviewDetails"),button=$("reviewConfirm");
- $("reviewTitle").textContent=purchase?"Confirm purchase":"Confirm reward";
- $("reviewIntro").textContent=purchase?"WizDollars will be deducted from this wallet.":"WizDollars will be added to this wallet.";
+ $("reviewTitle").textContent=tr(purchase?"Confirm purchase":"Confirm reward");
+ $("reviewIntro").textContent=tr(purchase?"WizDollars will be deducted from this wallet.":"WizDollars will be added to this wallet.");
  details.replaceChildren();
- for(const [k,v] of [["Student",b.display_name+" (@"+b.username+")"],["Category",payload.p_category],["Amount",(purchase?"−":"+")+money(Math.abs(payload.p_amount))],["Current balance",money(b.balance)],["Expected balance",money(Number(b.balance)+payload.p_amount)],["Notes",payload.p_note||"—"]]){
- details.append(el("dt",k),el("dd",v));}
- button.textContent=purchase?"Confirm purchase":"Confirm reward";button.className="primary "+(purchase?"purchase-button":"reward-button");
+ for(const [k,v] of [["Student",b.display_name+" (@"+b.username+")"],["Category",tr(payload.p_category)],["Amount",(purchase?"−":"+")+money(Math.abs(payload.p_amount))],["Current balance",money(b.balance)],["Expected balance",money(Number(b.balance)+payload.p_amount)],["Notes",payload.p_note||"—"]]){
+ details.append(el("dt",tr(k)),el("dd",v));}
+ button.textContent=tr(purchase?"Confirm purchase":"Confirm reward");button.className="primary "+(purchase?"purchase-button":"reward-button");
  return new Promise(resolve=>{dialog.returnValue="cancel";dialog.addEventListener("close",()=>resolve(dialog.returnValue==="confirm"),{once:true});dialog.showModal();});
 }
 function actionForm(b,purchase){
  const section=el("section",undefined,"panel action-card "+(purchase?"purchase-card":"reward-card")),form=el("form",undefined,"form spaced");
- section.append(el("h2",purchase?"− Register purchase":"+ Give WizDollars"),el("p",purchase?"Physical school store":"Reward learning activities","muted"),ptGuide(purchase?"Registre uma compra na lojinha. Informe o valor e a descrição; confira antes de confirmar.":"Adicione pontos por atividades. Escolha categoria, valor e observações; confira antes de confirmar."),form);
+ section.append(el("h2",tr(purchase?"− Register purchase":"+ Give WizDollars")),el("p",tr(purchase?"Physical school store":"Reward learning activities"),"muted"),ptGuide(purchase?"Registre uma compra na lojinha. Informe o valor e a descrição; confira antes de confirmar.":"Adicione pontos por atividades. Escolha categoria, valor e observações; confira antes de confirmar."),form);
  let reason=null;
- if(!purchase){reason=field(form,"Reward category",el("select"),"Categoria da recompensa");const cats=["Homework","Revision","Book completed","Benchmark","Other"];if(profile.role==="admin")cats.push("Paper conversion");for(const c of cats)reason.append(el("option",c));}
+ if(!purchase){reason=field(form,tr("Reward category"),el("select"),"Categoria da recompensa");const cats=["Homework","Revision","Book completed","Benchmark","Other"];if(profile.role==="admin")cats.push("Paper conversion");for(const c of cats)reason.append(Object.assign(el("option",tr(c)),{value:c}));}
  const amount=field(form,purchase?"Purchase amount (W$)":"Reward amount (W$)",el("input"),"Valor em WizDollars");Object.assign(amount,{type:"number",min:"1",max:"1000000",step:"1",required:true,inputMode:"numeric"});
  if(!purchase){const quick=el("div",undefined,"shortcuts");for(const n of [5,10,20,50,100]){const q=el("button",String(n),"quiet");q.type="button";q.onclick=()=>{amount.value=String(n);preview();};quick.append(q);}form.append(quick);}
  const note=field(form,purchase?"Item / description":"Notes (required for Other or Paper conversion)",el("input"),"Descrição / observações");note.maxLength=200;
  const previewBox=el("div",undefined,"balance-preview"),previewValue=el("strong","—"),error=el("p","","inline-error");error.setAttribute("aria-live","polite");
- previewBox.append(el("span",purchase?"Remaining balance":"New balance","muted"),previewValue,error);form.append(previewBox);
- const button=el("button",purchase?"Review purchase":"Review reward","primary "+(purchase?"purchase-button":"reward-button"));form.append(button);
- function preview(){const n=Number(amount.value),valid=Number.isSafeInteger(n)&&n>0&&n<=1000000;const low=purchase&&valid&&n>Number(b.balance);previewValue.textContent=valid?money(Number(b.balance)+(purchase?-n:n)):"—";error.textContent=low?"Insufficient balance.":"";button.disabled=!valid||low;}
+ previewBox.append(el("span",tr(purchase?"Remaining balance":"New balance"),"muted"),previewValue,error);form.append(previewBox);
+ const button=el("button",tr(purchase?"Review purchase":"Review reward"),"primary "+(purchase?"purchase-button":"reward-button"));form.append(button);
+ function preview(){const n=Number(amount.value),valid=Number.isSafeInteger(n)&&n>0&&n<=1000000;const low=purchase&&valid&&n>Number(b.balance);previewValue.textContent=valid?money(Number(b.balance)+(purchase?-n:n)):"—";error.textContent=low?tr("Insufficient balance."):"";button.disabled=!valid||low;}
  amount.oninput=preview;preview();
  form.onsubmit=async e=>{
  e.preventDefault();if(busy||!profile||selectedId!==b.id)return;
  const n=Number(amount.value),category=purchase?"School store purchase":reason.value,details=note.value.trim();
- if(!Number.isSafeInteger(n)||n<1||n>1000000||(["Other","Paper conversion"].includes(category)&&!details)){say("Check the amount and required notes.","error");return;}
- if(purchase&&n>Number(b.balance)){say("The student does not have enough WizDollars.","error","Insufficient balance");return;}
+ if(!Number.isSafeInteger(n)||n<1||n>1000000||(["Other","Paper conversion"].includes(category)&&!details)){say(tr("Check the amount and required notes."),"error");return;}
+ if(purchase&&n>Number(b.balance)){say(tr("The student does not have enough WizDollars."),"error","Insufficient balance");return;}
  const payload={p_student:b.id,p_amount:purchase?-n:n,p_category:category,p_note:details};
  const signature=JSON.stringify(payload);
- if(pending&&pending.signature!==signature){say("A previous request is unresolved. Retry the same details before recording a different transaction.","warning");return;}
+ if(pending&&pending.signature!==signature){say(tr("A previous request is unresolved. Retry the same details before recording a different transaction."),"warning");return;}
  busy=true;button.disabled=true;
  try{
  if(!await review(b,payload,purchase))return;
  if(!pending)pending={signature,payload,id:crypto.randomUUID()};
- say("Recording transaction…");
+ say(tr("Recording transaction…"));
  try{await api("/rest/v1/rpc/wiz_post_transaction","POST",{...payload,p_request:pending.id});}
  catch(err){
  if(err.status===401){handle(err);return;}
- if(err.status===400&&err.detail==="Insufficient balance"){pending=null;say("The student does not have enough WizDollars. No amount was deducted.","error","Insufficient balance");return;}
- if([400,403,404,422].includes(err.status)){pending=null;say("The transaction was rejected. Check the details and your permissions.","error");return;}
- say("The server response was not confirmed. Retry the same details to avoid a duplicate.","warning","Transaction status uncertain");return;
+ if(err.status===400&&err.detail==="Insufficient balance"){pending=null;say(tr("The student does not have enough WizDollars. No amount was deducted."),"error","Insufficient balance");return;}
+ if([400,403,404,422].includes(err.status)){pending=null;say(tr("The transaction was rejected. Check the details and your permissions."),"error");return;}
+ say(tr("The server response was not confirmed. Retry the same details to avoid a duplicate."),"warning","Transaction status uncertain");return;
  }
  pending=null;amount.value="";note.value="";
- try{await load();say((purchase?"Purchase of ":"Reward of ")+money(n)+" recorded for "+b.display_name+".","success","Transaction successful");}
- catch(err){say("The transaction was recorded, but the balance could not be refreshed. Use Refresh before another transaction.","warning","Transaction recorded");$("staff").replaceChildren();}
+ try{await load();say(staffPortuguese?(purchase?"Compra de ":"Recompensa de ")+money(n)+" registrada para "+b.display_name+".":(purchase?"Purchase of ":"Reward of ")+money(n)+" recorded for "+b.display_name+".","success","Transaction successful");}
+ catch(err){say(tr("The transaction was recorded, but the balance could not be refreshed. Use Refresh before another transaction."),"warning","Transaction recorded");$("staff").replaceChildren();}
  }finally{busy=false;preview();}
  };
  return section;
 }
-$("refresh").onclick=async()=>{if(busy||!profile)return;if(pending){say("Retry the pending transaction before refreshing.","warning");return;}busy=true;try{await load();say("Balances and transactions updated.","success");}catch(e){handle(e);}finally{busy=false;}};
+$("refresh").onclick=async()=>{if(busy||!profile)return;if(pending){say(tr("Retry the pending transaction before refreshing."),"warning");return;}busy=true;try{await load();say(tr("Balances and transactions updated."),"success");}catch(e){handle(e);}finally{busy=false;}};
 
 let generatedCodes=[];
 function showPage(page){
@@ -182,9 +182,9 @@ function showPage(page){
  for(const [name,id] of Object.entries(map))$(id).hidden=name!==page;
  const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",card:"studentCardTab",settings:"settingsTab",play:"playTab",support:"supportTab"};
  for(const [name,id] of Object.entries(tabs)){$(id).hidden=!allowed.includes(name);$(id).setAttribute("aria-pressed",String(name===page));}
- $("walletTabLabel").textContent=student?"My wallet":"Wallet management";
- $("staffNavLabel").textContent=admin?"ADMINISTRATION":student?"STUDENT AREA":staff?"TEACHER TOOLS":"SCHOOL STORE";
- $("dashboard").dataset.role=profile?.role??"";
+ $("walletTabLabel").textContent=student?"My wallet":tr("Wallet management");
+ $("staffNavLabel").textContent=tr(admin?"ADMINISTRATION":student?"STUDENT AREA":staff?"TEACHER TOOLS":"SCHOOL STORE");
+ $("dashboard").dataset.role=profile?.role??"";$("staffGuideCard").hidden=!profile||student;
  if(student)$("studentHistoryHost").append($("historyPanel"));else $("walletPage").append($("historyPanel"));
  if(page==="settings"&&profile){renderSettings();$("adminSupportShortcut").hidden=!admin;}
  renderMobileNav(page);
@@ -203,7 +203,7 @@ $("copyCodes").onclick=()=>{if(profile?.role==="admin"&&generatedCodes.length)co
 function renderCodes(){
  $("codeList").replaceChildren();$("codeOutput").hidden=!generatedCodes.length;
  for(const item of generatedCodes){
- const row=el("div",undefined,"code-row"),detail=el("div",undefined,"code-detail"),code=el("code",item.code),label=el("small",item.role+" · Valid for 30 days from generation","muted"),button=el("button","Copy","quiet");
+ const row=el("div",undefined,"code-row"),detail=el("div",undefined,"code-detail"),code=el("code",item.code),label=el("small",item.role+" · Valid for 30 days from generation","muted"),button=el("button",tr("Copy"),"quiet");
  button.type="button";button.onclick=()=>{if(profile?.role==="admin")copyCodeText(item.code);};
  detail.append(code,label);row.append(detail,button);$("codeList").append(row);
  }
@@ -268,7 +268,7 @@ function drawInvites(){
  const visible=visibleInvites(),host=$("inviteHistory");host.replaceChildren();
  for(const r of visible){
  const row=el("article",undefined,"invite-row"),check=el("input");check.type="checkbox";check.checked=inviteSelection.has(r.id);check.disabled=!!r.archived_at;check.setAttribute("aria-label","Select code "+(r.hint??r.id.slice(0,8)));check.onchange=()=>{if(check.checked)inviteSelection.add(r.id);else inviteSelection.delete(r.id);syncSelection();};
- const main=el("div",undefined,"invite-main"),title=el("div",undefined,"invite-title");title.append(el("strong",r.hint?"•••• "+r.hint:"ID "+r.id.slice(0,8)),el("span",r.status,"invite-badge "+r.status));if(r.archived_at)title.append(el("span","Archived","invite-badge archived"));
+ const main=el("div",undefined,"invite-main"),title=el("div",undefined,"invite-title");title.append(el("strong",r.hint?"•••• "+r.hint:"ID "+r.id.slice(0,8)),el("span",r.status,"invite-badge "+r.status));if(r.archived_at)title.append(el("span",tr("Archived"),"invite-badge archived"));
  main.append(title,el("p",(roles[r.role]??r.role)+" · Batch "+r.batch_id.slice(0,8),"muted"));
  const dates=el("div",undefined,"invite-dates");
  dates.append(el("span","Created: "+dateText(r.created_at)),el("span","Expires: "+dateText(r.expires_at)),el("span","Created by: "+(r.created_by??"—")));
@@ -317,7 +317,7 @@ function showAuth(mode){
 }
 async function checkEnrollment(){
  const check=++enrollCheck;enrollReady=false;$("submitEnroll").disabled=true;
- $("enrollAvailability").hidden=false;$("enrollAvailability").textContent="Checking registration availability…";
+ $("enrollAvailability").hidden=false;$("enrollAvailability").textContent=tr("Checking registration availability…");
  try{
  const response=await api("/functions/v1/wiz-enroll","GET",undefined,null);
  if(check!==enrollCheck)return;

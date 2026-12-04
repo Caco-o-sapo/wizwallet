@@ -5,15 +5,15 @@ function resetReports(){
  resetReversal();
  reportPage=1;reportTotal=0;reportFilters=null;$("reportsFilter").reset();
  for(const id of ["reportGlobal","reportMetrics","reportDaily","reportCategories","reportRows"])$(id).replaceChildren();
- $("reportCount").textContent="—";$("reportPageLabel").textContent="Page 1";$("reportPrev").disabled=true;$("reportNext").disabled=true;$("reportFilterLabel").textContent="All dates · All transactions";
+ $("reportCount").textContent="—";$("reportPageLabel").textContent=tr("Page 1");$("reportPrev").disabled=true;$("reportNext").disabled=true;$("reportFilterLabel").textContent=tr("All dates · All transactions");
 }
 function readReportFilters(){
  const from=$("reportFrom").value||null,to=$("reportTo").value||null;
- if(from&&to&&from>to){say("The start date must not be after the end date.","warning");return null;}
+ if(from&&to&&from>to){say(tr("The start date must not be after the end date."),"warning");return null;}
  return {p_from:from,p_to:to,p_category:$("reportCategory").value,p_direction:$("reportDirection").value,p_search:$("reportSearch").value.trim()};
 }
 function reportMetric(name,value,style,detail){
- const box=el("div",undefined,"code-stat "+style);box.append(el("span",name,"muted"),el("strong",String(value),"metric"));if(detail)box.append(el("small",detail,"muted"));return box;
+ const box=el("div",undefined,"code-stat "+style);box.append(el("span",tr(name),"muted"),el("strong",String(value),"metric"));if(detail)box.append(el("small",tr(detail),"muted"));return box;
 }
 function reportBar(value,max,kind){
  const track=el("div",undefined,"report-track"),bar=el("div",undefined,"report-bar "+kind);
@@ -21,7 +21,7 @@ function reportBar(value,max,kind){
 }
 function renderDaily(items){
  const host=$("reportDaily");host.replaceChildren();
- if(!items.length){host.append(el("p","No matching activity.","muted"));return;}
+ if(!items.length){host.append(el("p",tr("No matching activity."),"muted"));return;}
  const max=Math.max(1,...items.flatMap(d=>[Number(d.credited),Number(d.debited)]));
  for(const d of items){
  const row=el("div",undefined,"report-day"),label=el("div",d.day.split("-").reverse().join("/"),"muted"),bars=el("div",undefined,"report-day-bars");
@@ -31,10 +31,10 @@ function renderDaily(items){
  }
 }
 function renderCategories(items){
- const host=$("reportCategories");host.replaceChildren();if(!items.length){host.append(el("p","No matching categories.","muted"));return;}
+ const host=$("reportCategories");host.replaceChildren();if(!items.length){host.append(el("p",tr("No matching categories."),"muted"));return;}
  const max=Math.max(1,...items.map(d=>Number(d.credited)+Number(d.debited)));
  for(const c of items){
- const row=el("div",undefined,"report-category"),head=el("div",undefined,"row");head.append(el("strong",c.category),el("span",money(Number(c.credited)+Number(c.debited))));row.append(head,reportBar(Number(c.credited)+Number(c.debited),max,"category"),el("small",c.count+" transaction(s) · +"+money(c.credited)+" / −"+money(c.debited),"muted"));host.append(row);
+ const row=el("div",undefined,"report-category"),head=el("div",undefined,"row");head.append(el("strong",tr(c.category)),el("span",money(Number(c.credited)+Number(c.debited))));row.append(head,reportBar(Number(c.credited)+Number(c.debited),max,"category"),el("small",c.count+" transaction(s) · +"+money(c.credited)+" / −"+money(c.debited),"muted"));host.append(row);
  }
 }
 function renderReport(data,filters,page){
@@ -46,10 +46,10 @@ function renderReport(data,filters,page){
  const host=$("reportRows");host.replaceChildren();
  for(const r of data.rows??[]){
  const row=el("article",undefined,"report-entry"),left=el("div",undefined,"report-entry-main"),header=el("div",undefined,"row report-entry-heading"),right=el("div",undefined,"report-entry-side");
- header.append(el("strong",r.category),el("span",r.amount>0?"Credit":"Debit","invite-badge "+(r.amount>0?"available":"revoked")));left.append(header,el("p",r.student_name+" (@"+r.student_username+")","report-student"),el("p","By "+r.actor_name+" (@"+r.actor_username+")","muted"));if(r.note)left.append(el("p",r.note,"muted"));if(r.batch_id)left.append(el("small","Batch "+r.batch_id.slice(0,8),"muted"));if(r.reversed)left.append(el("span","Reversed","reversal-marker"));if(r.reversal_of)left.append(el("small","Corrects transaction "+r.reversal_of.slice(0,8),"muted"));left.append(el("small","ID "+r.id.slice(0,8),"muted"));
- right.append(el("strong",(r.amount>0?"+":"−")+money(Math.abs(r.amount)),r.amount>0?"report-credit":"report-debit"),el("small",dateText(r.created_at),"muted"));if(!r.reversal_of&&!r.reversed&&r.student_active){const undo=el("button","Reverse","quiet reversal-button");undo.type="button";undo.onclick=()=>openReversal(r);right.append(undo);}row.append(left,right);host.append(row);
+ header.append(el("strong",tr(r.category)),el("span",tr(r.amount>0?"Credit":"Debit"),"invite-badge "+(r.amount>0?"available":"revoked")));left.append(header,el("p",r.student_name+" (@"+r.student_username+")","report-student"),el("p","By "+r.actor_name+" (@"+r.actor_username+")","muted"));if(r.note)left.append(el("p",r.note,"muted"));if(r.batch_id)left.append(el("small","Batch "+r.batch_id.slice(0,8),"muted"));if(r.reversed)left.append(el("span",tr("Reversed"),"reversal-marker"));if(r.reversal_of)left.append(el("small","Corrects transaction "+r.reversal_of.slice(0,8),"muted"));left.append(el("small","ID "+r.id.slice(0,8),"muted"));
+ right.append(el("strong",(r.amount>0?"+":"−")+money(Math.abs(r.amount)),r.amount>0?"report-credit":"report-debit"),el("small",dateText(r.created_at),"muted"));if(!r.reversal_of&&!r.reversed&&r.student_active){const undo=el("button",tr("Reverse"),"quiet reversal-button");undo.type="button";undo.onclick=()=>openReversal(r);right.append(undo);}row.append(left,right);host.append(row);
  }
- if(!host.childElementCount)host.append(el("p","No matching transactions.","muted"));
+ if(!host.childElementCount)host.append(el("p",tr("No matching transactions."),"muted"));
  const pages=Math.max(1,Math.ceil(reportTotal/25));$("reportCount").textContent=reportTotal+" records";$("reportPageLabel").textContent="Page "+page+" of "+pages;$("reportPrev").disabled=page<=1;$("reportNext").disabled=page>=pages;
 }
 async function fetchReport(page=1,filters=reportFilters??reportDefaults()){
@@ -78,10 +78,10 @@ function resetReversal(){
 function signedPoints(n){return (n>0?"+":"−")+money(Math.abs(n));}
 function openReversal(row){
  if(busy||profile?.role!=="admin"||!row.student_active||row.reversed||row.reversal_of||!row.id)return;
- if(pending||typeof batchPending!=="undefined"&&batchPending){say("Resolve the pending transaction before making a correction.","warning");return;}
+ if(pending||typeof batchPending!=="undefined"&&batchPending){say(tr("Resolve the pending transaction before making a correction."),"warning");return;}
  reversalTarget=row;
  $("reverseOriginal").textContent=signedPoints(row.amount);$("reverseAmount").textContent=signedPoints(-row.amount);
- $("reverseStudent").textContent=row.student_name+" (@"+row.student_username+")";$("reverseCategory").textContent=row.category;$("reverseDate").textContent=dateText(row.created_at);
+ $("reverseStudent").textContent=row.student_name+" (@"+row.student_username+")";$("reverseCategory").textContent=tr(row.category);$("reverseDate").textContent=dateText(row.created_at);
  $("reverseReason").value=reversalRetry?.original===row.id?reversalRetry.reason:"";$("reverseFeedback").textContent="";
  $("reversalDialog").showModal();$("reverseReason").focus();
 }
@@ -92,21 +92,21 @@ $("reversalDialog").addEventListener("close",()=>{reversalTarget=null;$("reverse
 $("reversalForm").onsubmit=async e=>{
  e.preventDefault();if(busy||profile?.role!=="admin"||!reversalTarget)return;
  const original=reversalTarget.id,reason=$("reverseReason").value.trim();
- if(reason.length<3||reason.length>200){$("reverseFeedback").textContent="Enter a reason between 3 and 200 characters.";return;}
+ if(reason.length<3||reason.length>200){$("reverseFeedback").textContent=tr("Enter a reason between 3 and 200 characters.");return;}
  const request=reversalRetry?.original===original&&reversalRetry.reason===reason?reversalRetry.request:crypto.randomUUID();
  reversalRetry={original,reason,request};busy=true;const who=profile;let completed=false;
  for(const id of ["confirmReversal","cancelReversal","closeReversal","reverseReason"])$(id).disabled=true;
- $("reverseFeedback").textContent="Confirming correction…";
+ $("reverseFeedback").textContent=tr("Confirming correction…");
  try{
  const result=await api("/rest/v1/rpc/wiz_reverse_transaction","POST",{p_original:original,p_reason:reason,p_request:request});
  if(typeof result!=="string"||profile!==who)throw Error("Correction not confirmed");
  reversalRetry=null;completed=true;$("reversalDialog").close();
- try{await load();say("Reversal recorded. The original entry has been preserved.","success");}catch{say("Reversal recorded, but the wallet could not be refreshed. Reload the report.","warning");}
+ try{await load();say(tr("Reversal recorded. The original entry has been preserved."),"success");}catch{say(tr("Reversal recorded, but the wallet could not be refreshed. Reload the report."),"warning");}
  }catch(err){
  if(err.status===401){handle(err);}
  else if(profile===who&&$("reversalDialog").open){
  const explanations={"Already reversed":"This entry has already been reversed. Close and refresh the report.","Insufficient balance for reversal":"This correction would make the wallet negative. No change was made.","Student unavailable":"This account is inactive or unavailable. No change was made.","Not authorized":"Your account is not authorized to reverse transactions."};
- $("reverseFeedback").textContent=explanations[err.detail]??"Unable to confirm the correction. You may retry with the same reason, or refresh the report to check its status.";
+ $("reverseFeedback").textContent=tr(explanations[err.detail]??"Unable to confirm the correction. You may retry with the same reason, or refresh the report to check its status.");
  }
  }finally{busy=false;for(const id of ["confirmReversal","cancelReversal","closeReversal","reverseReason"])$(id).disabled=false;}
  if(completed&&profile===who)await fetchReport(reportPage);

@@ -15,15 +15,15 @@ function scheduleTabExpiry(){
 async function expireTab(){
  if(!tabDeadline||Date.now()<tabDeadline)return;
  if(busy){tabTimer=setTimeout(expireTab,1000);return;}
- await signOut();say("Your saved tab session expired. Sign in again.","info");
+ await signOut();say(tr("Your saved tab session expired. Sign in again."),"info");
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)expireTab();});
 async function activateSession(){
  if(!session?.access_token||!session?.user?.id)throw Error("Invalid session");
  const rows=await api("/rest/v1/wiz_profiles?select=id,username,display_name,role,active,avatar,onboarding_seen_at&id=eq."+encodeURIComponent(session.user.id));
  profile=rows[0];
- if(!profile?.active||!["student","teacher","cashier","admin"].includes(profile.role)){await signOut();say("This account is not enabled for WizWallet.","error");return false;}
- $("greeting").textContent="Hello, "+profile.display_name+"!";$("roleLabel").textContent=profile.role==="cashier"?"Reception":profile.role[0].toUpperCase()+profile.role.slice(1);
+ if(!profile?.active||!["student","teacher","cashier","admin"].includes(profile.role)){await signOut();say(tr("This account is not enabled for WizWallet."),"error");return false;}
+ setLocale(profile.role!=="student");help();$("greeting").textContent=(staffPortuguese?"Olá, ":"Hello, ")+profile.display_name+"!";$("roleLabel").textContent=tr(profile.role==="cashier"?"Reception":profile.role[0].toUpperCase()+profile.role.slice(1));
  renderOwnAvatar();$("openWizCard").hidden=profile.role!=="student";$("replayOnboarding").hidden=profile.role!=="student";
  $("login").hidden=true;$("dashboard").hidden=false;$("adminNav").hidden=false;showPage("wallet");return true;
 }
@@ -32,14 +32,14 @@ async function restoreTab(){
  if(!saved)return;
  const expiry=getExpiry(saved.token??"");
  if(typeof saved.token!=="string"||!Number.isFinite(saved.deadline)||saved.deadline<=Date.now()||expiry<=Date.now()||saved.deadline>expiry||saved.deadline>Date.now()+TAB_MAX){forgetTabSession();return;}
- busy=true;$("loginForm").querySelector('button[type="submit"]').disabled=true;$("openEnroll").disabled=true;say("Restoring your private tab session…");
+ busy=true;$("loginForm").querySelector('button[type="submit"]').disabled=true;$("openEnroll").disabled=true;say(tr("Restoring your private tab session…"));
  try{
  const user=await api("/auth/v1/user","GET",undefined,saved.token);
  if(!user?.id)throw Error("Session invalid");
  session={access_token:saved.token,user};tabDeadline=saved.deadline;scheduleTabExpiry();
  if(!await activateSession())return;
  await load();say();
- }catch{clear();say("Your session could not be restored. Sign in again.","info");}
+ }catch{clear();say(tr("Your session could not be restored. Sign in again."),"info");}
  finally{busy=false;$("loginForm").querySelector('button[type="submit"]').disabled=false;$("openEnroll").disabled=false;}
  if(profile?.role==="student"&&!profile.onboarding_seen_at)maybeOnboard();
 }
@@ -50,10 +50,10 @@ function renderSettings(){
  const a=avatars.find(x=>x[0]===profile?.avatar);
  $("settingsAvatar").textContent=a?a[1]:(profile.display_name.slice(0,1).toUpperCase()||"W$");$("settingsAvatar").style.background=a?a[3]:"#dbeafe";
  $("settingsName").textContent=profile.display_name;$("settingsUsername").textContent="@"+profile.username;
- $("sessionInfo").textContent=tabDeadline?"This tab is remembered for up to 30 minutes. Sign out on shared devices.":"This session is not remembered after reloading.";
+ $("sessionInfo").textContent=tr(tabDeadline?"This tab is remembered for up to 30 minutes. Sign out on shared devices.":"This session is not remembered after reloading.");
  $("forgetSession").hidden=!tabDeadline;
 }
-$("forgetSession").onclick=()=>{forgetTabSession();renderSettings();say("This tab will no longer remember your session.","success");};
+$("forgetSession").onclick=()=>{forgetTabSession();renderSettings();say(tr("This tab will no longer remember your session."),"success");};
 $("settingsTab").onclick=()=>{if(!busy&&profile)showPage("settings");};
 $("studentHistoryTab").onclick=async()=>{if(busy||profile?.role!=="student")return;showPage("history");busy=true;try{await loadHistory(profile.id,"Your wallet");}catch(e){handle(e);}finally{busy=false;}};
 $("studentCardTab").onclick=()=>{if(!busy&&profile?.role==="student")showPage("card");};

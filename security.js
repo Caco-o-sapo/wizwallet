@@ -20,15 +20,15 @@ $("closeForgot").onclick=$("forgotBack").onclick=()=>{if(!recoveryWorking)$("for
 function securityMessage(text){$("securityFeedback").textContent=text;}
 $("passwordChangeForm").onsubmit=async e=>{
  e.preventDefault();if(busy||securityWorking||!profile||!session?.access_token)return;
- if(pending||batchPending){securityMessage("Resolve your pending transaction before changing your password.");return;}
+ if(pending||batchPending){securityMessage(tr("Resolve your pending transaction before changing your password."));return;}
  const who=profile,username=who.username,old=$("oldPassword").value,newPassword=$("newPassword").value;
- if(newPassword.length<10||new TextEncoder().encode(newPassword).length>72||newPassword!==$("confirmNewPassword").value||newPassword===old){securityMessage("Choose a different password of at least 10 characters (maximum 72 bytes) and confirm it.");return;}
- securityWorking=true;busy=true;$("savePassword").disabled=true;securityMessage("Checking your current password…");let fresh=null;let attempted=false;
+ if(newPassword.length<10||new TextEncoder().encode(newPassword).length>72||newPassword!==$("confirmNewPassword").value||newPassword===old){securityMessage(tr("Choose a different password of at least 10 characters (maximum 72 bytes) and confirm it."));return;}
+ securityWorking=true;busy=true;$("savePassword").disabled=true;securityMessage(tr("Checking your current password…"));let fresh=null;let attempted=false;
  try{
  fresh=await api("/auth/v1/token?grant_type=password","POST",{email:username+"@wizwallet.example.com",password:old},null);
  $("oldPassword").value="";
  if(profile!==who||fresh?.user?.id!==who.id||!fresh?.access_token)throw Error("Reauthentication failed");
- securityMessage("Updating your password…");attempted=true;
+ securityMessage(tr("Updating your password…"));attempted=true;
  const result=await api("/auth/v1/user","PUT",{password:newPassword},fresh.access_token);
  if(result?.id!==who.id)throw Error("Password update not confirmed");
  let revoked=true;try{await api("/auth/v1/logout?scope=global","POST",undefined,fresh.access_token);}catch{revoked=false;}
@@ -37,10 +37,10 @@ $("passwordChangeForm").onsubmit=async e=>{
  }catch(err){
  if(attempted){
  try{if(fresh?.access_token)await api("/auth/v1/logout?scope=local","POST",undefined,fresh.access_token);}catch{}
- clear();$("username").value=username;say("The change was not confirmed. Try signing in with your new password first. If needed, contact your school.","warning");
+ clear();$("username").value=username;say(tr("The change was not confirmed. Try signing in with your new password first. If needed, contact your school."),"warning");
  }else{
  try{if(fresh?.access_token)await api("/auth/v1/logout?scope=local","POST",undefined,fresh.access_token);}catch{}
- $("oldPassword").value="";$("newPassword").value="";$("confirmNewPassword").value="";securityMessage("Unable to confirm your current password. Check it and try again.");
+ $("oldPassword").value="";$("newPassword").value="";$("confirmNewPassword").value="";securityMessage(tr("Unable to confirm your current password. Check it and try again."));
  }
  }finally{securityWorking=false;busy=false;$("savePassword").disabled=false;}
 };

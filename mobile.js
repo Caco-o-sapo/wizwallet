@@ -24,7 +24,7 @@ function mobileNavigate(name){
 }
 function mobileNavButton(name,menu=false){
  const [id,label]=mobileTabs[name],button=el("button",undefined,menu?"mobile-menu-option":"mobile-nav-option");button.type="button";
- button.append(iconCopy(id),el("span",label,"mobile-nav-text"));
+ button.append(iconCopy(id),el("span",tr(label),"mobile-nav-text"));
  if(mobilePage===name)button.setAttribute("aria-current","page");
  button.onclick=()=>mobileNavigate(name);
  return button;
@@ -38,7 +38,7 @@ function renderMobileNav(page){
  for(const name of list){
  if(name!=="more"){nav.append(mobileNavButton(name));continue;}
  const button=el("button",undefined,"mobile-nav-option");button.type="button";button.setAttribute("aria-haspopup","dialog");button.setAttribute("aria-controls","mobileMenu");
- const icon=el("span","•••","nav-icon mobile-more-icon");icon.setAttribute("aria-hidden","true");button.append(icon,el("span","More","mobile-nav-text"));
+ const icon=el("span","•••","nav-icon mobile-more-icon");icon.setAttribute("aria-hidden","true");button.append(icon,el("span",tr("More"),"mobile-nav-text"));
  if(moreTabs.includes(page))button.setAttribute("aria-current","page");
  button.onclick=()=>{if(busy||profile?.role!=="admin"||$("mobileMenu").open)return;$("mobileMenuItems").replaceChildren(...moreTabs.filter(name=>!$(mobileTabs[name][0]).hidden).map(name=>mobileNavButton(name,true)));$("mobileMenu").showModal();};
  nav.append(button);

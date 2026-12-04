@@ -35,23 +35,23 @@ $("openWizCard").onclick=openWizCard;$("wizCardClose").onclick=()=>$("wizCardDia
 $("wizCardDialog").addEventListener("close",()=>{wizCardValue="";$("wizCardQr").replaceChildren();$("wizCardCode").textContent="";$("wizCardCopy").disabled=true;});
 $("wizCardCopy").onclick=async()=>{if(!wizCardValue||!$("wizCardDialog").open)return;try{await navigator.clipboard.writeText(prettyCard(wizCardValue));$("wizCardFeedback").textContent="Card ID copied.";}catch{$("wizCardFeedback").textContent="Select and copy the ID manually.";}};
 function appendCardLookup(section){
- const box=el("section",undefined,"wizcard-lookup spaced"),title=el("div",undefined,"row");title.append(el("h3","Find by WizCard"),el("small","SCHOOL STORE","eyebrow"));box.append(title);
- const form=el("form",undefined,"wizcard-lookup-form spaced"),input=el("input");Object.assign(input,{type:"text",placeholder:"Scan or enter card ID",autocomplete:"off",spellcheck:false,maxLength:80});input.setAttribute("aria-label","WizCard ID");const find=el("button","Find student","primary");find.type="submit";const scan=el("button","Scan QR","quiet");scan.type="button";form.append(input,find,scan);box.append(form,el("p","Scan with a compatible camera or QR reader, or enter the printed ID. Confirm the student's identity before recording a purchase.","muted"));box.append(ptGuide("Escaneie o QR ou digite o código do cartão. Confirme a identidade do aluno antes de registrar a compra."));section.append(box);
+ const box=el("section",undefined,"wizcard-lookup spaced"),title=el("div",undefined,"row");title.append(el("h3",tr("Find by WizCard")),el("small",tr("SCHOOL STORE"),"eyebrow"));box.append(title);
+ const form=el("form",undefined,"wizcard-lookup-form spaced"),input=el("input");Object.assign(input,{type:"text",placeholder:tr("Scan or enter card ID"),autocomplete:"off",spellcheck:false,maxLength:80});input.setAttribute("aria-label","WizCard ID");const find=el("button",tr("Find student"),"primary");find.type="submit";const scan=el("button",tr("Scan QR"),"quiet");scan.type="button";form.append(input,find,scan);box.append(form,el("p",tr("Scan with a compatible camera or QR reader, or enter the printed ID. Confirm the student's identity before recording a purchase."),"muted"));box.append(ptGuide("Escaneie o QR ou digite o código do cartão. Confirme a identidade do aluno antes de registrar a compra."));section.append(box);
  form.onsubmit=e=>{e.preventDefault();lookupWizCard(input.value);};
  scan.onclick=()=>startWizScan(input);
 }
 async function lookupWizCard(raw){
  if(busy||!cardStaff())return;
- if(pending||batchPending){say("Resolve the pending transaction first.","warning");return;}
- const code=normalizeCard(raw);if(!code){say("Enter a valid WizCard ID.","error");return;}
+ if(pending||batchPending){say(tr("Resolve the pending transaction first."),"warning");return;}
+ const code=normalizeCard(raw);if(!code){say(tr("Enter a valid WizCard ID."),"error");return;}
  busy=true;const who=profile;
  try{
  const id=await api("/rest/v1/rpc/wiz_find_card","POST",{p_code:code});
  if(profile!==who)return;
- if(typeof id!=="string"||!/^[a-f0-9-]{36}$/i.test(id)){say("No active student found for this card.","warning");return;}
+ if(typeof id!=="string"||!/^[a-f0-9-]{36}$/i.test(id)){say(tr("No active student found for this card."),"warning");return;}
  selectedId=id;searchTerm="";showPage("wallet");await load();
- if(selectedId===id){say("Student located. Confirm their identity before recording a purchase.","success");$("staff").scrollIntoView({behavior:"smooth",block:"start"});}
- else say("The student's wallet is no longer available.","warning");
+ if(selectedId===id){say(tr("Student located. Confirm their identity before recording a purchase."),"success");$("staff").scrollIntoView({behavior:"smooth",block:"start"});}
+ else say(tr("The student's wallet is no longer available."),"warning");
  }catch(e){handle(e);}finally{busy=false;}
 }
 function stopWizScan(){
@@ -84,22 +84,22 @@ function cameraMessage(e){
 }
 async function startWizScan(input){
  if(busy||!cardStaff()||$("wizScanDialog").open)return;
- if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){say("Camera access requires a supported browser and a secure HTTPS page. Use the card ID instead.","warning");input.focus();return;}
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){say(tr("Camera access requires a supported browser and a secure HTTPS page. Use the card ID instead."),"warning");input.focus();return;}
  const gen=++scanGeneration,who=profile,dialog=$("wizScanDialog"),video=$("wizScanVideo"),feedback=$("wizScanFeedback");
  const live=()=>gen===scanGeneration&&profile===who&&dialog.open;
- feedback.textContent="Allow camera access when your browser asks.";dialog.showModal();
+ feedback.textContent=tr("Allow camera access when your browser asks.");dialog.showModal();
  try{
  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
  if(!live()){stream.getTracks().forEach(t=>t.stop());return;}
  scanStream=stream;video.srcObject=stream;video.muted=true;video.playsInline=true;await video.play();
  if(!live())return;
- feedback.textContent="Loading QR reader…";
+ feedback.textContent=tr("Loading QR reader…");
  const decode=await loadWizDecoder();
  if(!live())return;
  const frame=document.createElement("canvas"),ctx=frame.getContext("2d",{willReadFrequently:true});
  if(!ctx)throw Error("Canvas unavailable");
- feedback.textContent="Hold the QR code inside the camera view.";
- for(const track of stream.getVideoTracks())track.addEventListener("ended",()=>{if(live()){stopWizScan();feedback.textContent="Camera disconnected. Close this window and try again."; }},{once:true});
+ feedback.textContent=tr("Hold the QR code inside the camera view.");
+ for(const track of stream.getVideoTracks())track.addEventListener("ended",()=>{if(live()){stopWizScan();feedback.textContent=tr("Camera disconnected. Close this window and try again."); }},{once:true});
  async function tick(){
  if(!live())return;
  try{
@@ -114,7 +114,7 @@ async function startWizScan(input){
  if(code){input.value=prettyCard(code);stopWizScan();dialog.close();await lookupWizCard(code);return;}
  feedback.textContent=result?"That QR is not a WizCard.":"Hold the QR code inside the camera view.";
  }
- }catch{if(live()){stopWizScan();feedback.textContent="The QR reader stopped. Close and retry, or enter the manual ID."; }return;}
+ }catch{if(live()){stopWizScan();feedback.textContent=tr("The QR reader stopped. Close and retry, or enter the manual ID."); }return;}
  if(live())setTimeout(tick,220);
  }tick();
  }catch(e){if(live()){stopWizScan();feedback.textContent=cameraMessage(e);}}
