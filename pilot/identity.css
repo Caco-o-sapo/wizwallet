@@ -15,3 +15,15 @@ body{font-size:14px;background:var(--bg)}.pilot{width:min(1320px,100%);max-width
 @media(max-width:360px){.wallet-art{display:none}.login-hero>p{max-width:100%}.hero-person .welcome-mark{display:none}}
 
 .auth-divider{display:flex;align-items:center;gap:12px;margin:24px 0 12px;color:var(--muted);font-size:12px}.auth-divider:before,.auth-divider:after{content:"";flex:1;border-top:1px solid var(--line)}.auth-switch{width:100%;min-height:44px;color:var(--cyan)}#enrollView .form{gap:13px;margin-top:18px}#enrollView .notice{margin-top:16px}#enrollView .check input{width:18px}#enrollView .check{font-size:13px}
+
+/* Status feedback: keep semantic text and border colors in both themes. */
+:root{--alert-success:#08764d;--alert-error:#b42336;--alert-warning:#855900;--alert-info:#075d80}
+:root[data-theme=dark]{--alert-success:#6cdda7;--alert-error:#ff9ca9;--alert-warning:#f2d074;--alert-info:#9bdcff}
+.pilot #status{color:var(--ink)}
+.pilot #status[data-kind=success]{--alert-accent:var(--alert-success)}
+.pilot #status[data-kind=error]{--alert-accent:var(--alert-error)}
+.pilot #status[data-kind=warning]{--alert-accent:var(--alert-warning)}
+.pilot #status[data-kind=info]{--alert-accent:var(--alert-info)}
+.pilot #status[data-kind]{border-left-color:var(--alert-accent,var(--cyan))}
+.pilot #status #statusTitle{display:block;color:var(--alert-accent,var(--ink));font-weight:750}
+.pilot #status #statusMessage{color:var(--ink);font-weight:500}
