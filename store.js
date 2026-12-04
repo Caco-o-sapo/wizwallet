@@ -1,0 +1,79 @@
+"use strict";
+const storeCategories={stationery:["Stationery","Papelaria"],accessories:["Accessories","Acessórios"],toys:["Toys","Brinquedos"],other:["Other","Outros"]};
+const storeIcons={notebook:["Caderno","M6 3h14v18H6z M3 7h6 M3 12h6 M3 17h6 M12 8h4 M12 12h4"],pencil:["Lápis","M4 16L16 4l4 4L8 20l-5 1z M13 7l4 4"],bottle:["Garrafa","M9 3h6v5l3 4v8H6v-8l3-4z M9 6h6 M6 14h12"],keychain:["Chaveiro","M15 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12 M10 13l-7 7 3 1 2-2 2 1 3-4"],gift:["Presente","M3 8h18v5H3z M5 13h14v8H5z M12 8v13 M12 8C2 8 7 0 12 8 M12 8c10 0 5-8 0 0"],toy:["Brinquedo","M8 8h8l4 5 1 5-3 2-4-4h-4l-4 4-3-2 1-5z M8 10v5 M5.5 12.5h5 M16 12h.1 M18 14h.1"],bag:["Bolsa","M4 8h16l1 13H3z M8 8V6a4 4 0 0 1 8 0v2"],star:["Estrela","M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"]};
+const storeReasons={restock:"Reposição",count:"Conferência física",damage:"Avaria / perda",manual_sale:"Venda manual já registrada",other:"Outro ajuste"};
+let storeRows=[],storeFilter="all",storePageNumber=1,storeVersion=0,storeDraftId=null;
+const storeStaff=()=>["admin","cashier"].includes(profile?.role);
+const storeAllowed=()=>storeStaff()||profile?.role==="student";
+function storeText(en,pt){return storeStaff()?pt:en;}
+function storeButton(label,fn,cls="quiet"){const b=el("button",label,cls);b.type="button";b.onclick=fn;return b;}
+function storeIcon(key){const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),path=document.createElementNS(ns,"path");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");path.setAttribute("d",(storeIcons[key]??storeIcons.gift)[1]);path.setAttribute("fill","none");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","1.5");path.setAttribute("stroke-linejoin","round");path.setAttribute("stroke-linecap","round");svg.append(path);return svg;}
+function resetStore(){storeVersion++;storeRows=[];storeFilter="all";storePageNumber=1;storeDraftId=null;$("storeSearch").value="";$("storeGrid").replaceChildren();$("storeMetrics").replaceChildren();$("storeFilters").replaceChildren();$("storeFeedback").textContent="";$("storeDialogBody").replaceChildren();$("storeDialogFeedback").textContent="";$("storePager").hidden=true;if($("storeDialog").open)$("storeDialog").close();}
+function renderStore(){
+ if(!storeAllowed())return;
+ const staff=storeStaff(),q=fold($("storeSearch").value.trim()),host=$("storeGrid");
+ $("storeSubtitle").textContent=storeText("Find your next reward at the physical school store.","Gerencie os produtos e as quantidades da lojinha.");
+ $("storeHeading").textContent=storeText("Explore the store","Produtos da lojinha");
+ $("storeSearchLabel").textContent=storeText("Find a product","Buscar produto");
+ $("storeRefresh").textContent=storeText("Refresh","Atualizar");$("storeNew").hidden=!staff;
+ $("storeNotice").textContent=storeText("Browse only. Purchases happen in person; items are not reserved.","Ajustes de estoque ainda não alteram o saldo dos alunos. Compras manuais e baixa de estoque são operações separadas.");
+ const metrics=$("storeMetrics");metrics.replaceChildren();
+ for(const [label,value] of (staff?[["Produtos",storeRows.length],["Unidades em estoque",storeRows.reduce((n,p)=>n+p.stock,0)],["Esgotados",storeRows.filter(p=>p.stock===0).length]]:[["Available products",storeRows.filter(p=>p.stock>0).length],["Products",storeRows.length]])){const card=el("div",undefined,"panel store-metric");card.append(el("small",label),el("strong",String(value)));metrics.append(card);}
+ const filters=$("storeFilters");filters.replaceChildren();for(const [key,label] of [["all",storeText("All","Todos")],...Object.entries(storeCategories).map(([k,v])=>[k,v[staff?1:0]]),...(staff?[["hidden","Ocultos"]]:[])]){const b=storeButton(label,()=>{if(busy)return;storeFilter=key;storePageNumber=1;renderStore();});b.setAttribute("aria-pressed",String(storeFilter===key));filters.append(b);}
+ const found=storeRows.filter(p=>(storeFilter==="all"||storeFilter==="hidden"&&!p.visible||p.category===storeFilter)&&fold(p.name_pt+" "+p.name_en).includes(q));
+ const pages=Math.max(1,Math.ceil(found.length/12));storePageNumber=Math.min(Math.max(1,storePageNumber),pages);
+ host.replaceChildren();
+ if(!found.length){const empty=el("div",undefined,"panel store-empty");empty.append(createWally("rest"),el("p",storeRows.length?storeText("No matching products.","Nenhum produto encontrado."):storeText("The store is getting ready. Check back later!","Ainda não há produtos. Cadastre o primeiro item.")));host.append(empty);}
+ for(const p of found.slice((storePageNumber-1)*12,storePageNumber*12)){const card=el("article",undefined,"panel store-product"),art=el("div",undefined,"store-product-art");art.dataset.category=p.category;art.append(storeIcon(p.icon));const body=el("div",undefined,"store-product-body");body.append(el("small",storeCategories[p.category][staff?1:0],"muted"),el("h3",staff?p.name_pt:p.name_en),el("strong",money(p.price),"store-price"),el("p",p.stock===0?storeText("Out of stock","Esgotado"):p.stock+" "+storeText("available","em estoque"),"muted"));if(staff){body.append(el("small",p.visible?"Visível na vitrine":"Oculto dos alunos","muted"));const actions=el("div",undefined,"store-product-actions");actions.append(storeButton("Editar",()=>openStoreEdit(p)),storeButton("Estoque",()=>openStoreStock(p)),storeButton("Histórico",()=>openStoreHistory(p)));body.append(actions);}else body.append(ptGuide(p.name_pt+" · "+p.stock+" em estoque"));card.append(art,body);host.append(card);}
+ $("storePager").hidden=pages<=1;$("storePageNo").textContent=storeText("Page ","Página ")+storePageNumber+storeText(" of "," de ")+pages;$("storePrev").disabled=storePageNumber<=1;$("storeNext").disabled=storePageNumber>=pages;
+ help();
+}
+async function loadStore(){
+ if(busy||!storeAllowed())return;
+ const who=profile,version=++storeVersion;busy=true;$("storeRefresh").disabled=true;$("storeFeedback").textContent=storeText("Loading products…","Carregando produtos…");
+ try{const rows=await api("/rest/v1/rpc/wiz_store_catalog","POST",{});if(profile!==who||version!==storeVersion)return;if(!Array.isArray(rows))throw Error("Catalog response");storeRows=rows;renderStore();$("storeFeedback").textContent="";}
+ catch(e){if(e.status===401)handle(e);else if(profile===who)$("storeFeedback").textContent=storeText("Unable to load the store. Refresh to retry.","Não foi possível carregar. Atualize para tentar novamente.");}
+ finally{busy=false;$("storeRefresh").disabled=false;}
+}
+function openStore(){if(busy||!storeAllowed())return;showPage("store");renderStore();loadStore();}
+$("storeTab").onclick=openStore;$("storeRefresh").onclick=loadStore;
+$("storeSearch").oninput=()=>{storePageNumber=1;renderStore();};
+$("storePrev").onclick=()=>{if(!busy){storePageNumber--;renderStore();}};$("storeNext").onclick=()=>{if(!busy){storePageNumber++;renderStore();}};
+function storeField(host,label,input){const l=el("label",label,"field");l.append(input);host.append(l);return input;}
+function storeInput(type,value,props={}){const n=el("input");Object.assign(n,{type,value,...props});return n;}
+function storeSelect(entries,value){const s=el("select");for(const [k,v] of entries)s.add(new Option(v,k));s.value=value;return s;}
+function storeDialog(title){if(busy||!storeStaff()||document.querySelector("dialog[open]"))return null;$("storeDialogTitle").textContent=title;$("storeDialogFeedback").textContent="";const body=$("storeDialogBody");body.replaceChildren();$("storeDialog").showModal();return body;}
+$("storeClose").onclick=()=>{if(!busy)$("storeDialog").close();};$("storeDialog").addEventListener("cancel",e=>{if(busy)e.preventDefault();});$("storeDialog").addEventListener("close",()=>{$("storeDialogBody").replaceChildren();$("storeDialogFeedback").textContent="";storeDraftId=null;});
+async function storeMutation(rpc,payload,button){
+ if(busy||!storeStaff()||!$("storeDialog").open)return;
+ const who=profile;busy=true;button.disabled=true;$("storeDialogFeedback").textContent="Salvando…";
+ try{const item=await api("/rest/v1/rpc/"+rpc,"POST",payload);if(profile!==who)return;if(!item?.id)throw Error("Unconfirmed");storeRows=[...storeRows.filter(p=>p.id!==item.id),item].sort((a,b)=>a.name_pt.localeCompare(b.name_pt,"pt-BR"));renderStore();$("storeDialog").close();say("Produto atualizado.","success");}
+ catch(e){if(e.status===401)handle(e);else if(profile===who)$("storeDialogFeedback").textContent=e.detail==="Product changed"?"O produto mudou desde a abertura. Feche e atualize a vitrine antes de repetir.":e.detail==="Invalid stock"?"A quantidade ficaria inválida. Confira o estoque.":"Não foi possível confirmar. Feche e atualize a vitrine para conferir antes de repetir.";}
+ finally{busy=false;button.disabled=false;}
+}
+function openStoreEdit(p=null){
+ const body=storeDialog(p?"Editar produto":"Cadastrar produto");if(!body)return;storeDraftId=p?.id??crypto.randomUUID();const form=el("form",undefined,"form");
+ const pt=storeField(form,"Nome em português",storeInput("text",p?.name_pt??"",{required:true,maxLength:80}));
+ const en=storeField(form,"Nome em inglês",storeInput("text",p?.name_en??"",{required:true,maxLength:80}));
+ const category=storeField(form,"Categoria",storeSelect(Object.entries(storeCategories).map(([k,v])=>[k,v[1]]),p?.category??"stationery"));
+ const icon=storeField(form,"Ícone",storeSelect(Object.entries(storeIcons).map(([k,v])=>[k,v[0]]),p?.icon??"notebook"));
+ const price=storeField(form,"Preço em W$",storeInput("number",String(p?.price??""),{required:true,min:1,max:1000000,step:1}));
+ const visible=storeInput("checkbox","",{checked:p?.visible??true}),label=el("label",undefined,"check");label.append(visible,el("span","Mostrar na vitrine dos alunos"));form.append(label);
+ if(!p)form.append(el("p","O produto começa com estoque zero. Use Estoque para registrar a quantidade inicial.","muted"));
+ const save=el("button","Salvar produto","primary");save.type="submit";form.append(save);body.append(form);
+ form.onsubmit=e=>{e.preventDefault();if(!pt.value.trim()||!en.value.trim())return;storeMutation("wiz_store_save",{p_id:storeDraftId,p_revision:p?.revision??0,p_name_pt:pt.value.trim(),p_name_en:en.value.trim(),p_category:category.value,p_icon:icon.value,p_price:Number(price.value),p_visible:visible.checked},save);};
+}
+$("storeNew").onclick=()=>openStoreEdit();
+function openStoreStock(p){
+ const body=storeDialog("Estoque · "+p.name_pt);if(!body)return;body.append(el("p","Quantidade atual: "+p.stock,"store-price"),el("p","Ajuste apenas a quantidade física. Esta ação NÃO movimenta WizDollars.","muted"));const form=el("form",undefined,"form");
+ const delta=storeField(form,"Adicionar (+) ou retirar (−) unidades",storeInput("number","",{required:true,min:-1000000,max:1000000,step:1}));
+ const reason=storeField(form,"Motivo",storeSelect(Object.entries(storeReasons),"restock"));const preview=el("p","Novo estoque: "+p.stock,"muted");delta.oninput=()=>preview.textContent="Novo estoque: "+(p.stock+Number(delta.value));form.append(preview);
+ const save=el("button","Confirmar ajuste","primary");save.type="submit";form.append(save);body.append(form);
+ form.onsubmit=e=>{e.preventDefault();const n=Number(delta.value);if(!Number.isInteger(n)||!n||p.stock+n<0||p.stock+n>1000000||(reason.value==="restock"&&n<0)||(["damage","manual_sale"].includes(reason.value)&&n>0)){$("storeDialogFeedback").textContent="Confira a quantidade e o motivo.";return;}storeMutation("wiz_store_adjust",{p_id:p.id,p_revision:p.revision,p_delta:n,p_reason:reason.value},save);};
+}
+async function openStoreHistory(p){
+ const body=storeDialog("Histórico · "+p.name_pt);if(!body)return;const who=profile;busy=true;body.append(el("p","Carregando…","muted"));
+ try{const rows=await api("/rest/v1/rpc/wiz_store_history","POST",{p_id:p.id});if(profile!==who||!$("storeDialog").open)return;body.replaceChildren();if(!Array.isArray(rows)||!rows.length)body.append(el("p","Sem registros.","muted"));else{body.append(el("p","Últimas 30 alterações","muted"));for(const r of rows){const line=el("div",undefined,"store-history-row");line.append(el("strong",storeReasons[r.reason]??({create:"Cadastro",edit:"Edição"}[r.reason]??"Alteração")),el("p","Estoque: "+(r.previous_stock??"—")+" → "+r.new_stock+" · Preço: "+money(r.new_price),"muted"),el("small",new Date(r.created_at).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" · @"+r.actor,"muted"));body.append(line);}}}
+ catch(e){if(e.status===401)handle(e);else if(profile===who)body.replaceChildren(el("p","Não foi possível consultar o histórico."));}
+ finally{busy=false;}
+}

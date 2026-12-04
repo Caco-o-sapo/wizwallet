@@ -1,7 +1,7 @@
 "use strict";
 const mobileMedia=matchMedia("(max-width: 760px)");
 const mobileTabs={
- wallet:["walletTab","Wallet"],history:["studentHistoryTab","History"],card:["studentCardTab","WizCard"],batch:["batchTab","Rewards"],users:["usersTab","Users"],codes:["codesTab","Access codes"],reports:["reportsTab","Reports & history"],play:["playTab","Play"],support:["supportTab","Support"],settings:["settingsTab","Settings"]
+ wallet:["walletTab","Wallet"],history:["studentHistoryTab","History"],card:["studentCardTab","WizCard"],batch:["batchTab","Rewards"],users:["usersTab","Users"],codes:["codesTab","Access codes"],reports:["reportsTab","Reports & history"],play:["playTab","Play"],support:["supportTab","Support"],store:["storeTab","Store"],settings:["settingsTab","Settings"]
 };
 const moreTabs=["codes","reports","support","settings"];
 let mobilePage="wallet",mobileFocusPage=null;
@@ -34,7 +34,7 @@ function mobileNavButton(name,menu=false){
 function renderMobileNav(page){
  mobilePage=page;
  const nav=$("mobileNav"),role=profile?.role;
- const sets={student:["wallet","history","card","play","settings"],teacher:["wallet","batch","settings"],cashier:["wallet","settings"],admin:["wallet","batch","users","more"]};
+ const sets={student:["wallet","store","card","play","settings"],teacher:["wallet","batch","settings"],cashier:["wallet","store","settings"],admin:["wallet","store","batch","users","more"]};
  const list=sets[role];nav.replaceChildren();nav.hidden=!list;
  if(!list){$("mobileMenuItems").replaceChildren();return;}
  for(const name of list){

@@ -1,0 +1,7 @@
+# WizStore — fase 1
+
+A secretaria e o administrador acessam WizStore, cadastram o nome em português e inglês, categoria, ícone e preço. Todo produto inicia com quantidade zero; registre a quantidade física em Estoque. Use Editar para ocultar um item (não excluímos registros). Em Histórico, consulte as últimas 30 alterações.
+
+O aluno só consulta produtos visíveis. Não há compras online ou reservas. Nesta versão a compra na carteira e a baixa de estoque são separadas: após confirmar a compra manual, registre a saída em Estoque com motivo Venda manual já registrada. Confira os dois registros antes de repetir. A correção de uma compra não ajusta estoque nesta fase. Não use com alunos reais antes da aprovação de lançamento e dos testes de integração do checkout.
+
+Sem produtos pré-cadastrados, fotos externas ou dados reais de alunos. Preferimos ícones locais. Lista de desejos e baixa atômica ficam para versões seguintes. Academy segue simulação isolada. Aviso de testes privados permanece até a liberação autorizada.
