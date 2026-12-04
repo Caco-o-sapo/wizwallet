@@ -28,3 +28,6 @@
 .pilot .panel,.pilot .quiet,.pilot .primary,.pilot .student-option{transition:box-shadow .18s,border-color .18s,background .18s,transform .18s}.pilot #dashboard>section:not([hidden]){animation:wiz-appear .22s ease-out}.pilot .quiet:not(:disabled):active,.pilot .primary:not(:disabled):active{transform:translateY(1px)}.pilot .login-hero .art-coin{animation:wiz-float 4s ease-in-out 2}.pilot .login-hero .coin-two{animation-delay:.4s}
 @media(prefers-reduced-motion:reduce){.pilot *, .pilot *:before,.pilot *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 :root[data-motion=reduce] .pilot *,:root[data-motion=reduce] .pilot *:before,:root[data-motion=reduce] .pilot *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* The student card is a direct dialog action, not a separate page. */
+#dashboard[data-role=student] .student-overview{grid-template-columns:minmax(0,1fr)}

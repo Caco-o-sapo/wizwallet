@@ -61,7 +61,7 @@ async function load(){
  if(profile.role==="student"){
  const card=el("section",undefined,"panel balance"),b=balances.find(b=>b.id===profile.id);
  if(!b)throw new Error("Wallet unavailable");
- card.append(el("span","AVAILABLE BALANCE","eyebrow"),el("div",money(b.balance),"amount"),el("p","WizDollars · Spend at the physical school store.","muted"));const wiz=el("button","Show my WizCard","wizcard-wallet-button");wiz.type="button";wiz.onclick=()=>showPage("card");card.append(ptGuide("Saldo disponível em pontos da escola. Use na lojinha física. Show my WizCard = mostrar meu cartão."),wiz);$("wallet").append(card);appendStudentOverview($("wallet"));
+ card.append(el("span","AVAILABLE BALANCE","eyebrow"),el("div",money(b.balance),"amount"),el("p","WizDollars · Spend at the physical school store.","muted"));const wiz=el("button","Show my WizCard","wizcard-wallet-button");wiz.type="button";wiz.setAttribute("aria-haspopup","dialog");wiz.setAttribute("aria-controls","wizCardDialog");wiz.onclick=()=>openWizCard(wiz);card.append(ptGuide("Saldo disponível em pontos da escola. Use na lojinha física. Show my WizCard = mostrar meu cartão."),wiz);$("wallet").append(card);appendStudentOverview($("wallet"));
  await loadHistory(profile.id,"Your wallet");
  }else{
  if(!balances.some(b=>b.id===selectedId))selectedId=null;
@@ -176,12 +176,13 @@ $("refresh").onclick=async()=>{if(busy||!profile)return;if(pending){say(tr("Retr
 let generatedCodes=[];
 function showPage(page){
  const admin=profile?.role==="admin",student=profile?.role==="student",staff=admin||profile?.role==="teacher";
- const map={wallet:"walletPage",codes:"codesPage",users:"usersPage",batch:"batchPage",reports:"reportsPage",history:"studentHistoryPage",card:"studentCardPage",settings:"settingsPage",play:"playPage",support:"supportPage"};
- const allowed=["wallet","settings",...(student?["history","card","play"]:[]),...(staff?["batch"]:[]),...(admin?["codes","users","reports","support"]:[])];
+ const map={wallet:"walletPage",codes:"codesPage",users:"usersPage",batch:"batchPage",reports:"reportsPage",history:"studentHistoryPage",settings:"settingsPage",play:"playPage",support:"supportPage"};
+ const allowed=["wallet","settings",...(student?["history","play"]:[]),...(staff?["batch"]:[]),...(admin?["codes","users","reports","support"]:[])];
  if(!allowed.includes(page))page="wallet";
  for(const [name,id] of Object.entries(map))$(id).hidden=name!==page;
- const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",card:"studentCardTab",settings:"settingsTab",play:"playTab",support:"supportTab"};
+ const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",settings:"settingsTab",play:"playTab",support:"supportTab"};
  for(const [name,id] of Object.entries(tabs)){$(id).hidden=!allowed.includes(name);$(id).setAttribute("aria-pressed",String(name===page));}
+ $("studentCardTab").hidden=!student;
  $("walletTabLabel").textContent=student?"My wallet":tr("Wallet management");
  $("staffNavLabel").textContent=tr(admin?"ADMINISTRATION":student?"STUDENT AREA":staff?"TEACHER TOOLS":"SCHOOL STORE");
  $("dashboard").dataset.role=profile?.role??"";$("staffGuideCard").hidden=!profile||student;const guideTitle=$("staffGuideCard").querySelector("h2"),guideDesc=$("staffGuideCard").querySelector("p");guideTitle.textContent=profile?.role==="teacher"?"Como registrar recompensas":"Como registrar uma compra";guideDesc.textContent=profile?.role==="teacher"?"Aprenda a recompensar um aluno ou grupo.":"Encontre o aluno, informe o valor e confirme. Veja o exemplo antes de começar.";

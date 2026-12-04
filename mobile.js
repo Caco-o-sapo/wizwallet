@@ -12,11 +12,12 @@ function resetMobile(){
  if($("mobileMenu").open)$("mobileMenu").close();
 }
 function iconCopy(id){const icon=$(id)?.querySelector(".nav-icon")?.cloneNode(true);if(icon){icon.setAttribute("aria-hidden","true");return icon;}return el("span","•","nav-icon");}
-function mobileNavigate(name){
+function mobileNavigate(name,source){
  if(busy||!profile)return;
  const entry=mobileTabs[name],desktop=entry&&$(entry[0]);
  if(!desktop||desktop.hidden)return;
  if($("mobileMenu").open)$("mobileMenu").close();
+ if(name==="card"){openWizCard(source);return;}
  mobileFocusPage=name;
  desktop.click();
  if(mobilePage!==name)mobileFocusPage=null;
@@ -26,7 +27,8 @@ function mobileNavButton(name,menu=false){
  const [id,label]=mobileTabs[name],button=el("button",undefined,menu?"mobile-menu-option":"mobile-nav-option");button.type="button";
  button.append(iconCopy(id),el("span",tr(label),"mobile-nav-text"));
  if(mobilePage===name)button.setAttribute("aria-current","page");
- button.onclick=()=>mobileNavigate(name);
+ if(name==="card"){button.setAttribute("aria-haspopup","dialog");button.setAttribute("aria-controls","wizCardDialog");}
+ button.onclick=()=>mobileNavigate(name,button);
  return button;
 }
 function renderMobileNav(page){

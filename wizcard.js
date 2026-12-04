@@ -1,5 +1,5 @@
 "use strict";
-let wizCardValue="",scanStream=null,scanGeneration=0;
+let wizCardValue="",scanStream=null,scanGeneration=0,wizCardTrigger=null;
 const cardStaff=()=>["admin","cashier"].includes(profile?.role);
 function normalizeCard(raw){
  const s=String(raw).trim().toUpperCase().replace(/^WIZCARD:/,"").replace(/[\s-]/g,"");
@@ -7,7 +7,7 @@ function normalizeCard(raw){
 }
 function prettyCard(code){return code.match(/.{1,4}/g).join("-");}
 function resetWizCard(){
- stopWizScan();wizCardValue="";$("openWizCard").hidden=true;$("wizCardQr").replaceChildren();$("wizCardCode").textContent="";$("wizCardName").textContent="";$("wizCardAvatar").textContent="";$("wizCardFeedback").textContent="";$("wizCardCopy").disabled=true;
+ stopWizScan();wizCardValue="";wizCardTrigger=null;$("wizCardQr").replaceChildren();$("wizCardCode").textContent="";$("wizCardName").textContent="";$("wizCardAvatar").textContent="";$("wizCardFeedback").textContent="";$("wizCardCopy").disabled=true;
  for(const id of ["wizCardDialog","wizScanDialog"])if($(id).open)$(id).close();
 }
 function renderWizQr(code){
@@ -18,8 +18,9 @@ function renderWizQr(code){
  for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(qr.isDark(y,x))ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale);
  $("wizCardQr").replaceChildren(canvas);
 }
-async function openWizCard(){
- if(busy||profile?.role!=="student")return;
+async function openWizCard(trigger=null){
+ if(busy||profile?.role!=="student"||$("wizCardDialog").open)return;
+ wizCardTrigger=trigger instanceof HTMLElement?trigger:null;
  const who=profile;busy=true;wizCardValue="";$("wizCardQr").replaceChildren();$("wizCardCode").textContent="";$("wizCardCopy").disabled=true;
  const avatar=avatars.find(a=>a[0]===who.avatar);$("wizCardAvatar").textContent=avatar?avatar[1]:who.display_name.slice(0,1).toUpperCase();$("wizCardAvatar").style.background=avatar?avatar[3]:"#dbeafe";$("wizCardName").textContent=who.display_name;$("wizCardFeedback").textContent="Loading your card…";$("wizCardDialog").showModal();
  try{
@@ -31,8 +32,8 @@ async function openWizCard(){
  }catch(e){if(e.status===401)handle(e);else if($("wizCardDialog").open)$("wizCardFeedback").textContent="Unable to load your card. Close and try again.";}
  finally{busy=false;}
 }
-$("openWizCard").onclick=openWizCard;$("wizCardClose").onclick=()=>$("wizCardDialog").close();
-$("wizCardDialog").addEventListener("close",()=>{wizCardValue="";$("wizCardQr").replaceChildren();$("wizCardCode").textContent="";$("wizCardCopy").disabled=true;});
+$("wizCardClose").onclick=()=>$("wizCardDialog").close();
+$("wizCardDialog").addEventListener("close",()=>{wizCardValue="";$("wizCardQr").replaceChildren();$("wizCardCode").textContent="";$("wizCardName").textContent="";$("wizCardAvatar").textContent="";$("wizCardFeedback").textContent="";$("wizCardCopy").disabled=true;const trigger=wizCardTrigger;wizCardTrigger=null;if(profile?.role==="student"&&trigger?.isConnected&&trigger.getClientRects().length)trigger.focus({preventScroll:true});});
 $("wizCardCopy").onclick=async()=>{if(!wizCardValue||!$("wizCardDialog").open)return;try{await navigator.clipboard.writeText(prettyCard(wizCardValue));$("wizCardFeedback").textContent="Card ID copied.";}catch{$("wizCardFeedback").textContent="Select and copy the ID manually.";}};
 function appendCardLookup(section){
  const box=el("section",undefined,"wizcard-lookup spaced"),title=el("div",undefined,"row");title.append(el("h3",tr("Find by WizCard")),el("small",tr("SCHOOL STORE"),"eyebrow"));box.append(title);

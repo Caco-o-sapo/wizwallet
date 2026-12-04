@@ -24,7 +24,7 @@ async function activateSession(){
  profile=rows[0];
  if(!profile?.active||!["student","teacher","cashier","admin"].includes(profile.role)){await signOut();say(tr("This account is not enabled for WizWallet."),"error");return false;}
  setLocale(profile.role!=="student");help();syncAppearance();$("greeting").textContent=(staffPortuguese?"Olá, ":"Hello, ")+profile.display_name+"!";$("roleLabel").textContent=tr(profile.role==="cashier"?"Reception":profile.role[0].toUpperCase()+profile.role.slice(1));
- renderOwnAvatar();$("openWizCard").hidden=profile.role!=="student";$("replayOnboarding").hidden=profile.role!=="student";
+ renderOwnAvatar();$("replayOnboarding").hidden=profile.role!=="student";
  $("login").hidden=true;$("dashboard").hidden=false;$("adminNav").hidden=false;showPage("wallet");return true;
 }
 async function restoreTab(){
@@ -57,16 +57,15 @@ function renderSettings(){
 $("forgetSession").onclick=()=>{forgetTabSession();renderSettings();say(tr("This tab will no longer remember your session."),"success");};
 $("settingsTab").onclick=()=>{if(!busy&&profile)showPage("settings");};
 $("studentHistoryTab").onclick=async()=>{if(busy||profile?.role!=="student")return;showPage("history");busy=true;try{await loadHistory(profile.id,"Your wallet");}catch(e){handle(e);}finally{busy=false;}};
-$("studentCardTab").onclick=()=>{if(!busy&&profile?.role==="student")showPage("card");};
+$("studentCardTab").onclick=()=>openWizCard($("studentCardTab"));
 $("avatarButton").onclick=()=>{if(!busy&&profile)showPage("settings");};
 $("settingsHelp").onclick=()=>$("help").click();
 $("avatarDialog").addEventListener("close",()=>{if(profile&&!$("settingsPage").hidden)renderSettings();});
 $("onboardingDialog").addEventListener("close",()=>{if(profile&&!$("settingsPage").hidden)renderSettings();});
 function appendStudentOverview(host){
  const grid=el("div",undefined,"student-overview spaced");
- for(const [title,desc,label,page] of [["Your activity","See the rewards you've earned and what you've spent.","View history","history"],["Your school ID","Show your WizCard when you visit the school store.","My WizCard","card"]]){
- const card=el("section",undefined,"panel overview-tile"),button=el("button",label,"quiet");button.type="button";button.onclick=()=>{if(!busy)showPage(page);};card.append(el("h2",title),el("p",desc,"muted"),ptGuide(page==="history"?"Veja seu extrato de recompensas e compras.":"Acesse seu cartão de identificação para a lojinha."),button);grid.append(card);
- }
+ const activity=el("section",undefined,"panel overview-tile"),button=el("button","View history","quiet");button.type="button";button.onclick=()=>{if(!busy)$("studentHistoryTab").click();};
+ activity.append(el("h2","Your activity"),el("p","See the rewards you've earned and what you've spent.","muted"),ptGuide("Veja seu extrato de recompensas e compras."),button);grid.append(activity);
  const earn=el("section",undefined,"panel overview-tile overview-earn");earn.append(el("h2","Every step counts"),el("p","Homework, revision, completed books and benchmarks can earn school rewards.","muted"),ptGuide("Tarefas, revisões, livros concluídos e benchmarks podem render recompensas, conforme as regras da escola."));grid.append(earn);host.append(grid);
 }
 const prefDefaults={font:"system",size:"normal",spacing:"normal",contrast:false,motion:false,palette:"default"};
