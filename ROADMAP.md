@@ -11,7 +11,7 @@ Private pilot, fictional accounts only. A feature implemented in code is not nec
 
 ## Next
 - V0.6b: student-only school-mediated native Supabase recovery: authenticated admin issuance, identity confirmation, audit, rate limits and native redemption implemented in code; issuance remains disabled pending authorized school review of the 900-second native OTP expiry, prior token invalidation, session revocation and end-to-end tests. Never expose service-role keys or a public privileged password-reset endpoint.
-- V0.7: school-wide transaction history and statistics, filters and reconciliation.
+- V0.7: school-wide transaction history and filtered statistics, daily and category breakdowns, pagination, and current circulation; implemented, browser tests pending. Full reversal/reconciliation workflow remains a future task. Legacy demo retired; root redirects to the pilot.
 - V0.8: WizCard (non-monetary school rewards identifier).
 - V0.9: PWA, mobile polish and accessibility.
 - V0.9.1: first-access onboarding: welcome, create profile, choose avatar, meet WizDollars, finish at wallet. Optional and replayable; no extra personal data, no photos, no public profiles.

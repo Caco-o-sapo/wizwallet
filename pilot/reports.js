@@ -1,0 +1,68 @@
+"use strict";
+let reportPage=1,reportTotal=0,reportFilters=null;
+const reportDefaults=()=>({p_from:null,p_to:null,p_category:"all",p_direction:"all",p_search:""});
+function resetReports(){
+ reportPage=1;reportTotal=0;reportFilters=null;$("reportsFilter").reset();
+ for(const id of ["reportGlobal","reportMetrics","reportDaily","reportCategories","reportRows"])$(id).replaceChildren();
+ $("reportCount").textContent="—";$("reportPageLabel").textContent="Page 1";$("reportPrev").disabled=true;$("reportNext").disabled=true;$("reportFilterLabel").textContent="All dates · All transactions";
+}
+function readReportFilters(){
+ const from=$("reportFrom").value||null,to=$("reportTo").value||null;
+ if(from&&to&&from>to){say("The start date must not be after the end date.","warning");return null;}
+ return {p_from:from,p_to:to,p_category:$("reportCategory").value,p_direction:$("reportDirection").value,p_search:$("reportSearch").value.trim()};
+}
+function reportMetric(name,value,style,detail){
+ const box=el("div",undefined,"code-stat "+style);box.append(el("span",name,"muted"),el("strong",String(value),"metric"));if(detail)box.append(el("small",detail,"muted"));return box;
+}
+function reportBar(value,max,kind){
+ const track=el("div",undefined,"report-track"),bar=el("div",undefined,"report-bar "+kind);
+ bar.style.width=(max>0?Math.max(0,Math.min(100,100*value/max)):0)+"%";track.append(bar);return track;
+}
+function renderDaily(items){
+ const host=$("reportDaily");host.replaceChildren();
+ if(!items.length){host.append(el("p","No matching activity.","muted"));return;}
+ const max=Math.max(1,...items.flatMap(d=>[Number(d.credited),Number(d.debited)]));
+ for(const d of items){
+ const row=el("div",undefined,"report-day"),label=el("div",d.day.split("-").reverse().join("/"),"muted"),bars=el("div",undefined,"report-day-bars");
+ for(const [kind,value] of [["credit",d.credited],["debit",d.debited]]){
+ const line=el("div",undefined,"report-bar-line");line.append(reportBar(Number(value),max,kind),el("span",money(value),"muted"));bars.append(line);
+ }row.append(label,bars);host.append(row);
+ }
+}
+function renderCategories(items){
+ const host=$("reportCategories");host.replaceChildren();if(!items.length){host.append(el("p","No matching categories.","muted"));return;}
+ const max=Math.max(1,...items.map(d=>Number(d.credited)+Number(d.debited)));
+ for(const c of items){
+ const row=el("div",undefined,"report-category"),head=el("div",undefined,"row");head.append(el("strong",c.category),el("span",money(Number(c.credited)+Number(c.debited))));row.append(head,reportBar(Number(c.credited)+Number(c.debited),max,"category"),el("small",c.count+" transaction(s) · +"+money(c.credited)+" / −"+money(c.debited),"muted"));host.append(row);
+ }
+}
+function renderReport(data,filters,page){
+ const t=data.totals;reportTotal=Number(t.count);reportPage=page;reportFilters=filters;
+ $("reportGlobal").replaceChildren(reportMetric("WizDollars in circulation",money(data.circulation),"total","All balances, including inactive accounts"),reportMetric("Active students",data.active_students,"available","Current school total"));
+ $("reportMetrics").replaceChildren(reportMetric("Credited",money(t.credited),"available"),reportMetric("Debited",money(t.debited),"expired"),reportMetric("Store purchases",money(t.store_spent),"total"),reportMetric("Transactions",t.count,"total",t.students+" students · "+t.batches+" batches"));
+ const desc=[filters.p_from||filters.p_to?(filters.p_from||"Start")+" to "+(filters.p_to||"Today"):"All dates",filters.p_category==="all"?"All categories":filters.p_category,filters.p_direction==="all"?"All directions":filters.p_direction];if(filters.p_search)desc.push("Search: "+filters.p_search);$("reportFilterLabel").textContent=desc.join(" · ");
+ renderDaily(data.daily??[]);renderCategories(data.categories??[]);
+ const host=$("reportRows");host.replaceChildren();
+ for(const r of data.rows??[]){
+ const row=el("article",undefined,"report-entry"),left=el("div",undefined,"report-entry-main"),header=el("div",undefined,"row report-entry-heading"),right=el("div",undefined,"report-entry-side");
+ header.append(el("strong",r.category),el("span",r.amount>0?"Credit":"Debit","invite-badge "+(r.amount>0?"available":"revoked")));left.append(header,el("p",r.student_name+" (@"+r.student_username+")","report-student"),el("p","By "+r.actor_name+" (@"+r.actor_username+")","muted"));if(r.note)left.append(el("p",r.note,"muted"));if(r.batch_id)left.append(el("small","Batch "+r.batch_id.slice(0,8),"muted"));
+ right.append(el("strong",(r.amount>0?"+":"−")+money(Math.abs(r.amount)),r.amount>0?"report-credit":"report-debit"),el("small",dateText(r.created_at),"muted"));row.append(left,right);host.append(row);
+ }
+ if(!host.childElementCount)host.append(el("p","No matching transactions.","muted"));
+ const pages=Math.max(1,Math.ceil(reportTotal/25));$("reportCount").textContent=reportTotal+" records";$("reportPageLabel").textContent="Page "+page+" of "+pages;$("reportPrev").disabled=page<=1;$("reportNext").disabled=page>=pages;
+}
+async function fetchReport(page=1,filters=reportFilters??reportDefaults()){
+ if(busy||profile?.role!=="admin")return;
+ busy=true;const who=profile;
+ try{
+ const data=await api("/rest/v1/rpc/wiz_school_report","POST",{...filters,p_page:page});
+ if(profile!==who)return;if(!data?.totals||!Array.isArray(data.rows))throw Error("Invalid report");
+ const last=Math.max(1,Math.ceil(Number(data.totals.count)/25));if(page>last){const retry=await api("/rest/v1/rpc/wiz_school_report","POST",{...filters,p_page:last});if(profile===who)renderReport(retry,filters,last);}else renderReport(data,filters,page);
+ }catch(e){handle(e);}finally{busy=false;}
+}
+$("reportsTab").onclick=()=>{if(!busy&&profile?.role==="admin"){showPage("reports");fetchReport(reportPage);}};
+$("reportsRefresh").onclick=()=>fetchReport(reportPage);
+$("reportsFilter").onsubmit=e=>{e.preventDefault();const f=readReportFilters();if(f)fetchReport(1,f);};
+$("reportReset").onclick=()=>{if(busy)return;$("reportsFilter").reset();fetchReport(1,reportDefaults());};
+$("reportPrev").onclick=()=>{if(reportPage>1)fetchReport(reportPage-1);};
+$("reportNext").onclick=()=>{if(reportPage<Math.ceil(reportTotal/25))fetchReport(reportPage+1);};
