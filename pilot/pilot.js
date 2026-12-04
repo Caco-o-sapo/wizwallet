@@ -18,7 +18,7 @@ async function api(path,method="GET",body,token=session?.access_token){
  if(!r.ok){const e=new Error("Request unsuccessful");e.status=r.status;try{e.detail=(await r.json()).message;}catch{}throw e;}
  return r.status===204?null:await r.json();
 }
-function clear(){resetUsers();resetCodes();session=null;profile=null;selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
+function clear(){resetBatch();resetUsers();resetCodes();session=null;profile=null;selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
 function handle(e){if(e.status===401){clear();say("Session expired or sign-in unsuccessful. Please sign in again.","error");}else say("Unable to complete the request. Check your connection or contact school staff.","error");}
 function help(){document.querySelectorAll(".pt").forEach(e=>e.hidden=!portuguese);}
 $("help").onclick=()=>{portuguese=!portuguese;$("help").setAttribute("aria-pressed",String(portuguese));help();};
@@ -34,7 +34,7 @@ $("loginForm").onsubmit=async e=>{
  profile=rows[0];if(!profile?.active||!["student","teacher","cashier","admin"].includes(profile.role)){await signOut();say("This account is not enabled for WizWallet.","error");return;}
  $("greeting").textContent="Hello, "+profile.display_name+"!";
  $("roleLabel").textContent=profile.role[0].toUpperCase()+profile.role.slice(1);
- $("login").hidden=true;$("dashboard").hidden=false;$("adminNav").hidden=profile.role!=="admin";showPage("wallet");
+ $("login").hidden=true;$("dashboard").hidden=false;$("adminNav").hidden=!["admin","teacher"].includes(profile.role);showPage("wallet");
  await load();say("");
  }catch(err){clear();say("Sign-in unsuccessful. Check your username and password, or ask the school.","error");}
  finally{busy=false;b.disabled=false;}
@@ -162,9 +162,10 @@ $("refresh").onclick=async()=>{if(busy||!profile)return;if(pending){say("Retry t
 
 let generatedCodes=[];
 function showPage(page){
- const admin=profile?.role==="admin",codes=page==="codes"&&admin,users=page==="users"&&admin;
- $("walletPage").hidden=codes||users;$("codesPage").hidden=!codes;$("usersPage").hidden=!users;
- $("walletTab").setAttribute("aria-pressed",String(!codes&&!users));$("codesTab").setAttribute("aria-pressed",String(codes));$("usersTab").setAttribute("aria-pressed",String(users));
+ const admin=profile?.role==="admin",staff=admin||profile?.role==="teacher",codes=page==="codes"&&admin,users=page==="users"&&admin,batch=page==="batch"&&staff;
+ $("walletPage").hidden=codes||users||batch;$("codesPage").hidden=!codes;$("usersPage").hidden=!users;$("batchPage").hidden=!batch;
+ $("walletTab").setAttribute("aria-pressed",String(!codes&&!users&&!batch));$("codesTab").setAttribute("aria-pressed",String(codes));$("usersTab").setAttribute("aria-pressed",String(users));$("batchTab").setAttribute("aria-pressed",String(batch));
+ $("usersTab").hidden=!admin;$("codesTab").hidden=!admin;$("batchTab").hidden=!staff;$("staffNavLabel").textContent=admin?"ADMINISTRATION":"TEACHER TOOLS";
 }
 function resetCodes(){
  generatedCodes=[];inviteRows=[];inviteSelection.clear();$("inviteHistory").replaceChildren();$("codeMetrics").replaceChildren();$("codeSearch").value="";$("codeStatus").value="all";$("codeRoleFilter").value="all";$("showArchived").checked=false;$("batchFilter").replaceChildren(new Option("All batches","all"));$("codeList").replaceChildren();$("codeOutput").hidden=true;$("adminNav").hidden=true;
