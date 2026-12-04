@@ -111,12 +111,12 @@ async function loadHistory(id,label){
  const version=++historyVersion,who=profile;
  $("historyContext").textContent=label+" · Latest 100 transactions";
  $("history").replaceChildren(el("p","Loading…","muted"));
- const rows=await api("/rest/v1/wiz_transactions?select=student_id,amount,category,note,created_at&student_id=eq."+encodeURIComponent(id)+"&order=created_at.desc&limit=100");
+ const rows=await api("/rest/v1/wiz_transactions?select=student_id,amount,category,note,created_at,reversal_of&student_id=eq."+encodeURIComponent(id)+"&order=created_at.desc&limit=100");
  if(version!==historyVersion||profile!==who)return;
  $("history").replaceChildren();
  for(const t of rows){const line=el("div",undefined,"row transaction"),detail=el("div",undefined,"detail");
  detail.append(el("strong",t.category),el("div",new Date(t.created_at).toLocaleDateString("en-GB",{timeZone:"America/Sao_Paulo"}),"muted"));
- if(t.note)detail.append(el("div",t.note,"muted"));
+ if(t.note)detail.append(el("div",t.note,"muted"));if(t.reversal_of)detail.append(el("small","Correction of "+t.reversal_of.slice(0,8),"muted"));
  line.append(detail,el("strong",(t.amount>0?"+":"−")+money(Math.abs(t.amount)),t.amount>0?"positive value":"debit-text value"));$("history").append(line);}
  if(!rows.length)$("history").append(el("p","No transactions yet.","muted"));
 }

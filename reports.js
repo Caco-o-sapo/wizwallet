@@ -2,6 +2,7 @@
 let reportPage=1,reportTotal=0,reportFilters=null;
 const reportDefaults=()=>({p_from:null,p_to:null,p_category:"all",p_direction:"all",p_search:""});
 function resetReports(){
+ resetReversal();
  reportPage=1;reportTotal=0;reportFilters=null;$("reportsFilter").reset();
  for(const id of ["reportGlobal","reportMetrics","reportDaily","reportCategories","reportRows"])$(id).replaceChildren();
  $("reportCount").textContent="—";$("reportPageLabel").textContent="Page 1";$("reportPrev").disabled=true;$("reportNext").disabled=true;$("reportFilterLabel").textContent="All dates · All transactions";
@@ -39,14 +40,14 @@ function renderCategories(items){
 function renderReport(data,filters,page){
  const t=data.totals;reportTotal=Number(t.count);reportPage=page;reportFilters=filters;
  $("reportGlobal").replaceChildren(reportMetric("WizDollars in circulation",money(data.circulation),"total","All balances, including inactive accounts"),reportMetric("Active students",data.active_students,"available","Current school total"));
- $("reportMetrics").replaceChildren(reportMetric("Credited",money(t.credited),"available"),reportMetric("Debited",money(t.debited),"expired"),reportMetric("Store purchases",money(t.store_spent),"total"),reportMetric("Transactions",t.count,"total",t.students+" students · "+t.batches+" batches"));
+ $("reportMetrics").replaceChildren(reportMetric("Gross credits",money(t.credited),"available","Includes positive corrections"),reportMetric("Gross debits",money(t.debited),"expired","Includes negative corrections"),reportMetric("Gross store purchases",money(t.store_spent),"total","Before reversals"),reportMetric("Transactions",t.count,"total",t.students+" students · "+t.batches+" batches"),reportMetric("Reversals",t.reversals??0,"total","Net correction: "+money(t.reversal_net??0)));
  const desc=[filters.p_from||filters.p_to?(filters.p_from||"Start")+" to "+(filters.p_to||"Today"):"All dates",filters.p_category==="all"?"All categories":filters.p_category,filters.p_direction==="all"?"All directions":filters.p_direction];if(filters.p_search)desc.push("Search: "+filters.p_search);$("reportFilterLabel").textContent=desc.join(" · ");
  renderDaily(data.daily??[]);renderCategories(data.categories??[]);
  const host=$("reportRows");host.replaceChildren();
  for(const r of data.rows??[]){
  const row=el("article",undefined,"report-entry"),left=el("div",undefined,"report-entry-main"),header=el("div",undefined,"row report-entry-heading"),right=el("div",undefined,"report-entry-side");
- header.append(el("strong",r.category),el("span",r.amount>0?"Credit":"Debit","invite-badge "+(r.amount>0?"available":"revoked")));left.append(header,el("p",r.student_name+" (@"+r.student_username+")","report-student"),el("p","By "+r.actor_name+" (@"+r.actor_username+")","muted"));if(r.note)left.append(el("p",r.note,"muted"));if(r.batch_id)left.append(el("small","Batch "+r.batch_id.slice(0,8),"muted"));
- right.append(el("strong",(r.amount>0?"+":"−")+money(Math.abs(r.amount)),r.amount>0?"report-credit":"report-debit"),el("small",dateText(r.created_at),"muted"));row.append(left,right);host.append(row);
+ header.append(el("strong",r.category),el("span",r.amount>0?"Credit":"Debit","invite-badge "+(r.amount>0?"available":"revoked")));left.append(header,el("p",r.student_name+" (@"+r.student_username+")","report-student"),el("p","By "+r.actor_name+" (@"+r.actor_username+")","muted"));if(r.note)left.append(el("p",r.note,"muted"));if(r.batch_id)left.append(el("small","Batch "+r.batch_id.slice(0,8),"muted"));if(r.reversed)left.append(el("span","Reversed","reversal-marker"));if(r.reversal_of)left.append(el("small","Corrects transaction "+r.reversal_of.slice(0,8),"muted"));left.append(el("small","ID "+r.id.slice(0,8),"muted"));
+ right.append(el("strong",(r.amount>0?"+":"−")+money(Math.abs(r.amount)),r.amount>0?"report-credit":"report-debit"),el("small",dateText(r.created_at),"muted"));if(!r.reversal_of&&!r.reversed&&r.student_active){const undo=el("button","Reverse","quiet reversal-button");undo.type="button";undo.onclick=()=>openReversal(r);right.append(undo);}row.append(left,right);host.append(row);
  }
  if(!host.childElementCount)host.append(el("p","No matching transactions.","muted"));
  const pages=Math.max(1,Math.ceil(reportTotal/25));$("reportCount").textContent=reportTotal+" records";$("reportPageLabel").textContent="Page "+page+" of "+pages;$("reportPrev").disabled=page<=1;$("reportNext").disabled=page>=pages;
@@ -66,3 +67,47 @@ $("reportsFilter").onsubmit=e=>{e.preventDefault();const f=readReportFilters();i
 $("reportReset").onclick=()=>{if(busy)return;$("reportsFilter").reset();fetchReport(1,reportDefaults());};
 $("reportPrev").onclick=()=>{if(reportPage>1)fetchReport(reportPage-1);};
 $("reportNext").onclick=()=>{if(reportPage<Math.ceil(reportTotal/25))fetchReport(reportPage+1);};
+
+let reversalTarget=null,reversalRetry=null;
+function resetReversal(){
+ reversalTarget=null;reversalRetry=null;
+ if($("reversalDialog").open)$("reversalDialog").close();
+ $("reversalForm").reset();$("reverseFeedback").textContent="";
+ $("confirmReversal").disabled=false;
+}
+function signedPoints(n){return (n>0?"+":"−")+money(Math.abs(n));}
+function openReversal(row){
+ if(busy||profile?.role!=="admin"||!row.student_active||row.reversed||row.reversal_of||!row.id)return;
+ if(pending||typeof batchPending!=="undefined"&&batchPending){say("Resolve the pending transaction before making a correction.","warning");return;}
+ reversalTarget=row;
+ $("reverseOriginal").textContent=signedPoints(row.amount);$("reverseAmount").textContent=signedPoints(-row.amount);
+ $("reverseStudent").textContent=row.student_name+" (@"+row.student_username+")";$("reverseCategory").textContent=row.category;$("reverseDate").textContent=dateText(row.created_at);
+ $("reverseReason").value=reversalRetry?.original===row.id?reversalRetry.reason:"";$("reverseFeedback").textContent="";
+ $("reversalDialog").showModal();$("reverseReason").focus();
+}
+function dismissReversal(){if(!busy)$("reversalDialog").close();}
+$("closeReversal").onclick=dismissReversal;$("cancelReversal").onclick=dismissReversal;
+$("reversalDialog").addEventListener("cancel",e=>{if(busy)e.preventDefault();});
+$("reversalDialog").addEventListener("close",()=>{reversalTarget=null;$("reverseReason").value="";});
+$("reversalForm").onsubmit=async e=>{
+ e.preventDefault();if(busy||profile?.role!=="admin"||!reversalTarget)return;
+ const original=reversalTarget.id,reason=$("reverseReason").value.trim();
+ if(reason.length<3||reason.length>200){$("reverseFeedback").textContent="Enter a reason between 3 and 200 characters.";return;}
+ const request=reversalRetry?.original===original&&reversalRetry.reason===reason?reversalRetry.request:crypto.randomUUID();
+ reversalRetry={original,reason,request};busy=true;const who=profile;let completed=false;
+ for(const id of ["confirmReversal","cancelReversal","closeReversal","reverseReason"])$(id).disabled=true;
+ $("reverseFeedback").textContent="Confirming correction…";
+ try{
+ const result=await api("/rest/v1/rpc/wiz_reverse_transaction","POST",{p_original:original,p_reason:reason,p_request:request});
+ if(typeof result!=="string"||profile!==who)throw Error("Correction not confirmed");
+ reversalRetry=null;completed=true;$("reversalDialog").close();
+ try{await load();say("Reversal recorded. The original entry has been preserved.","success");}catch{say("Reversal recorded, but the wallet could not be refreshed. Reload the report.","warning");}
+ }catch(err){
+ if(err.status===401){handle(err);}
+ else if(profile===who&&$("reversalDialog").open){
+ const explanations={"Already reversed":"This entry has already been reversed. Close and refresh the report.","Insufficient balance for reversal":"This correction would make the wallet negative. No change was made.","Student unavailable":"This account is inactive or unavailable. No change was made.","Not authorized":"Your account is not authorized to reverse transactions."};
+ $("reverseFeedback").textContent=explanations[err.detail]??"Unable to confirm the correction. You may retry with the same reason, or refresh the report to check its status.";
+ }
+ }finally{busy=false;for(const id of ["confirmReversal","cancelReversal","closeReversal","reverseReason"])$(id).disabled=false;}
+ if(completed&&profile===who)await fetchReport(reportPage);
+};

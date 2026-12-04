@@ -5,3 +5,13 @@
 @media(max-width:1150px){.report-metrics,.report-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.report-charts{grid-template-columns:1fr}}
 @media(max-width:940px){#dashboard:has(#adminNav:not([hidden])) #reportsPage{margin-top:15px}}
 @media(max-width:650px){.reports-hero{padding:17px}.report-emblem{width:45px;height:45px;font-size:26px}.report-metrics,.report-global{gap:8px}.report-entry{padding:10px}.report-filter input,.report-filter select{min-width:0;width:100%}.report-entry-side{max-width:42%}.report-pagination button{font-size:12px}}
+
+.reversal-marker{justify-self:start;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px;font-size:12px;font-weight:700}
+.reversal-button{font-size:12px;justify-self:end;min-height:44px}
+.reversal-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.reversal-preview>div{display:grid;gap:5px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:13px}
+.reversal-preview strong{font-size:clamp(18px,4vw,26px);overflow-wrap:anywhere}
+.reversal-details{display:grid;grid-template-columns:minmax(85px,1fr) minmax(0,1.6fr);gap:8px}.reversal-details dd{margin:0;overflow-wrap:anywhere}.reversal-details dt{color:var(--muted)}
+.reversal-dialog textarea{width:100%;resize:vertical;min-height:78px}
+.reversal-dialog .review-buttons{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
+@media(max-width:760px){.reversal-button{width:100%;padding-inline:7px}.reversal-dialog .review-buttons{grid-template-columns:1fr 1.5fr}}

@@ -23,6 +23,10 @@ Private pilot, fictional accounts only. A feature implemented in code is not nec
 - V0.9.3.3: added W10 collection with 30 verified five-letter terms from the supplied Checking Sentences guide, with original translations, definitions and example sentences; 11 collections, 229 total word placements. No teacher guide distributed. Browser/deploy verification pending.
 - V0.9.3.4: replace WizWord collection dropdown with accessible radio-card categories, book-cover grids and difficulty cards; selected collection and word count shown before starting; preserve selections between rounds, reset on logout. Browser/device checks pending.
 - V0.9.3.5: PT Help persists as a non-sensitive browser preference, synchronized header/settings controls, Portuguese guidance across login, enrollment, wallet, account settings, WizCard, staff tools and WizWord feedback. English remains primary. Coverage is contextual guidance, not complete UI translation; browser checks pending.
+- V0.9.4a: administrator-only transaction reversals via a separate opposite ledger entry, mandatory reason visible to student, unique original link, active-student balance locking, idempotent retries, no negative balances, no reversal of reversals. Reports show reversal category, original references and gross credits/debits/purchases. Individual batch entries may be corrected; no bulk reversal. SQL rollback tests passed; browser checks pending. Password recovery issuance remains disabled pending review.
+- V0.9.5 (planned): support, backup and recovery procedures.
+- V0.9.6 (planned): security and privacy review, regression tests.
+- V1.0 RC (planned): school approval, fictional account verification and paper balance reconciliation.
 - Backlog: optional privacy-preserving bug report flow without student records or credentials.
 - V1.0: school approval, privacy and safeguarding review, test role isolation and session revocation, verify public signup restrictions, compromised password protection, production readiness, deployment and launch.
 
