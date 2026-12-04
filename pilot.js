@@ -81,9 +81,9 @@ async function load(){
  if(profile!==current)return;
  $("wallet").replaceChildren();$("staff").replaceChildren();
  if(profile.role==="student"){
- const card=el("section",undefined,"panel balance"),b=balances.find(b=>b.id===profile.id);
+ const card=el("section",undefined,"panel balance wally-balance"),b=balances.find(b=>b.id===profile.id);const copy=el("div",undefined,"wally-balance-copy");
  if(!b)throw new Error("Wallet unavailable");
- card.append(el("span","AVAILABLE BALANCE","eyebrow"),el("div",money(b.balance),"amount"),el("p","WizDollars · Spend at the physical school store.","muted"));const wiz=el("button","Show my WizCard","wizcard-wallet-button");wiz.type="button";wiz.setAttribute("aria-haspopup","dialog");wiz.setAttribute("aria-controls","wizCardDialog");wiz.onclick=()=>openWizCard(wiz);card.append(ptGuide("Saldo disponível em pontos da escola. Use na lojinha física. Show my WizCard = mostrar meu cartão."),wiz);$("wallet").append(card);appendStudentOverview($("wallet"));
+ copy.append(el("span","AVAILABLE BALANCE","eyebrow"),el("div",money(b.balance),"amount"),el("p","WizDollars · Spend at the physical school store.","muted"));const wiz=el("button","Show my WizCard","wizcard-wallet-button");wiz.type="button";wiz.setAttribute("aria-haspopup","dialog");wiz.setAttribute("aria-controls","wizCardDialog");wiz.onclick=()=>openWizCard(wiz);copy.append(ptGuide("Saldo disponível em pontos da escola. Use na lojinha física. Show my WizCard = mostrar meu cartão."),wiz);const art=el("div",undefined,"wally-balance-art");art.append(createWally("celebrate"));card.append(copy,art);$("wallet").append(card);appendStudentOverview($("wallet"));
  await loadHistory(profile.id,"Your wallet");
  }else{
  if(!balances.some(b=>b.id===selectedId))selectedId=null;
@@ -139,7 +139,7 @@ async function loadHistory(id,label){
  detail.append(el("strong",tr(t.category)),el("div",new Date(t.created_at).toLocaleDateString(staffPortuguese?"pt-BR":"en-GB",{timeZone:"America/Sao_Paulo"}),"muted"));
  if(t.note)detail.append(el("div",t.note,"muted"));if(t.reversal_of)detail.append(el("small","Correction of "+t.reversal_of.slice(0,8),"muted"));
  line.append(detail,el("strong",(t.amount>0?"+":"−")+money(Math.abs(t.amount)),t.amount>0?"positive value":"debit-text value"));$("history").append(line);}
- if(!rows.length)$("history").append(el("p",tr("No transactions yet."),"muted"));syncWalletHistory(1);
+ if(!rows.length){if(profile?.role==="student"){const empty=el("div",undefined,"wally-empty");const copy=el("div");copy.append(el("strong","No transactions yet."),el("p","Your learning journey starts here.","muted"),ptGuide("Suas recompensas e compras aparecerão aqui."));empty.append(createWally("encourage"),copy);$("history").append(empty);}else $("history").append(el("p",tr("No transactions yet."),"muted"));}syncWalletHistory(1);
 }
 function review(b,payload,purchase){
  $("reviewDialog").querySelector("form > p:last-of-type").textContent=tr("Review the student and amount before confirming.");

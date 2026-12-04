@@ -1,0 +1,45 @@
+/* Wally: decorative, responsive vector branding. */
+.wally-vector{display:block;width:100%;height:auto;max-width:100%;overflow:visible;pointer-events:none;font-family:system-ui,sans-serif;flex-shrink:0}
+.pilot .login-hero:before,.pilot .dashboard-hero:before{background:url("assets/wiz-pattern.svg") repeat;opacity:.14;pointer-events:none}
+.pilot .wallet-art.wally-login{height:auto;max-width:300px;width:100%;margin:12px auto 8px;position:relative;inset:auto;opacity:1}
+.wally-login .wally-vector{filter:drop-shadow(0 7px 5px #08162745)}
+.pilot .wally-balance{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,210px);align-items:center;gap:16px;position:relative;overflow:hidden}
+.wally-balance-copy{min-width:0;position:relative;z-index:1}
+.wally-balance-copy .amount{overflow-wrap:anywhere}
+.wally-balance-art{min-width:0;align-self:center;justify-self:end;width:100%;max-width:210px}
+.wally-balance-art .wally-vector{filter:drop-shadow(0 6px 4px #0b182c40)}
+.pilot .wally-play{width:clamp(120px,20vw,220px);flex:none;position:relative;align-self:center}
+.pilot .wally-play .wally-vector{filter:drop-shadow(0 5px 3px #102b4b33)}
+.wally-tour{width:142px;max-width:48%;max-height:110px}
+.wally-tour-small{width:112px;max-height:86px}
+.onboard-art:has(.wally-tour){gap:12px}
+.wally-empty{display:flex;align-items:center;gap:15px;padding:10px 0}
+.wally-empty .wally-vector{width:92px;max-width:27%}
+.wally-empty>div{min-width:0}
+.wally-result{width:88px;margin:0 0 6px auto}
+.word-result:has(.wally-result){display:flow-root}
+.word-result>.wally-result{float:right;margin-left:8px}
+.wizcard-preview{position:relative;isolation:isolate}
+.wizcard-preview::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:url("assets/wiz-pattern.svg") repeat;opacity:.12}
+.wally-academy.hero-art{display:block;width:clamp(100px,21vw,225px);flex:none;transform:none}
+:root[data-contrast=high] .pilot .login-hero:before,:root[data-contrast=high] .pilot .dashboard-hero:before,:root[data-contrast=high] .wizcard-preview::after{display:none}
+:root[data-palette]:not([data-palette=default]) .wally-vector{filter:grayscale(1)}
+@media(max-width:760px){
+ .pilot .wallet-art.wally-login{display:block;position:absolute;width:112px;height:auto;right:10px;left:auto;top:auto;bottom:12px;margin:0;opacity:1}
+ .pilot .login-hero h2,.pilot .login-hero>p,.pilot .login-hero .hero-footer{max-width:calc(100% - 104px)}
+ .pilot .wally-balance{grid-template-columns:minmax(0,1fr) minmax(72px,115px);gap:8px}
+ .pilot .wally-play{width:110px}
+ .wally-academy.hero-art{width:100px}
+ .wally-result{width:72px}
+}
+@media(max-width:440px){
+ .pilot .wallet-art.wally-login{display:none}
+ .pilot .login-hero h2,.pilot .login-hero>p,.pilot .login-hero .hero-footer{max-width:100%}
+ .pilot .wally-balance{grid-template-columns:minmax(0,1fr)}
+ .wally-balance-art{display:none}
+ .pilot .wally-play{width:82px}
+ .wally-academy.hero-art{display:none}
+}
+:root[data-text-size=larger] .pilot .wally-balance{grid-template-columns:minmax(0,1fr)}
+:root[data-text-size=larger] .wally-balance-art,:root[data-text-size=larger] .wally-play,:root[data-text-size=larger] .wally-login{display:none}
+:root[data-text-size=larger] .pilot .login-hero h2,:root[data-text-size=larger] .pilot .login-hero>p,:root[data-text-size=larger] .pilot .login-hero .hero-footer{max-width:100%}

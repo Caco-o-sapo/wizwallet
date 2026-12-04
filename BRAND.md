@@ -1,0 +1,12 @@
+# WizWallet — visual identity
+
+Wally is an original anthropomorphic blue wallet with a gold W$ coin, card, clasp, white gloves and blue shoes. Palette: navy #142E4B, ocean #087DA9, gold #EABF55, red #B82335, cloud #F4F7FB. Keep the same silhouette across appearances.
+
+## Reuse
+- wally.js: createWally(pose, sizeClass), or empty decorative host with data-wally="welcome". Poses: welcome, celebrate, thinking, guide, encourage, rest. All geometry is constant, SVG is inline; no third-party requests or images.
+- brand.css: responsive sizing, monochrome alternative for accessibility palettes.
+- assets/wiz-pattern.svg: repeat motif with coins, wallet and sparkles.
+
+Use art within existing space, not extra cards or navigation. Keep actual feedback in text and do not add animated distractions. Mascot is decorative (aria-hidden); never replace functional icons, avatars, balances, QR codes, warnings or instructions. Staff surfaces stay restrained. Do not recolor semantic credit/debit or puzzle statuses. Existing app logo and PWA icons are retained.
+
+Review browser/device layout, high contrast, font enlargement and small screens. No changes to accounts, auth, ledger, or school release requirements.

@@ -34,7 +34,7 @@ function renderWord(){
  for(const b of $("wordKeys").querySelectorAll("button")){const k=b.dataset.key,v=seen[k];b.className="word-key"+(v!==undefined?" "+wordLabels[v]:"")+(k.length>1?" word-key-wide":"");b.disabled=s.done;b.setAttribute("aria-label",k==="Backspace"?"Delete letter":k==="Enter"?"Submit guess":k+(v!==undefined?", "+wordLabels[v]:""));}
  $("wordKeys").hidden=s.done;$("wordActions").hidden=s.done;$("wordHintText").hidden=!s.hint||s.done;$("wordHintText").textContent=s.hint?s.entry[2]:"";$("wordHint").textContent=s.hint?"Hide hint":"Show hint";$("wordHint").setAttribute("aria-expanded",String(s.hint&&!s.done));
  $("wordResult").hidden=!s.done;
- if(s.done){const result=$("wordResult");result.replaceChildren(el("h3",s.won?"Well done!":"Here's the word"),el("strong",s.entry[0],"word-answer"),el("p",s.entry[1],"word-translation"),el("p",s.entry[2]),el("p",s.entry[3],"word-example"));const next=el("button","Choose another puzzle","quiet");next.type="button";next.onclick=()=>$("wordExit").click();result.append(next);}else $("wordResult").replaceChildren();
+ if(s.done){const result=$("wordResult");result.replaceChildren(createWally(s.won?"celebrate":"encourage","wally-result"),el("h3",s.won?"Well done!":"Here's the word"),el("strong",s.entry[0],"word-answer"),el("p",s.entry[1],"word-translation"),el("p",s.entry[2]),el("p",s.entry[3],"word-example"));const next=el("button","Choose another puzzle","quiet");next.type="button";next.onclick=()=>$("wordExit").click();result.append(next);}else $("wordResult").replaceChildren();
 }
 function wordInput(k){
  const s=wordState;if(busy||profile?.role!=="student"||!s||s.done||$("playPage").hidden||document.querySelector("dialog[open]"))return;

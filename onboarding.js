@@ -1,7 +1,7 @@
 "use strict";
 let tourStep=0,tourAvatar=null,tourWorking=false,tourBook=null;
 const tourSteps=[
- {k:"01 / GET STARTED",icon:"welcome",title:"Welcome to WizWallet!",desc:"Your English journey deserves to be celebrated. This is your school wallet for learning rewards.",pt:"Bem-vindo! Esta é a sua carteira de recompensas da escola."},
+ {k:"01 / GET STARTED",icon:"welcome",title:"Hi, I’m Wally!",desc:"Welcome to WizWallet, your school wallet for learning rewards. Let’s get you started!",pt:"Oi, eu sou o Wally! Bem-vindo à sua carteira de recompensas da escola."},
  {k:"02 / YOUR PROFILE",icon:"profile",title:"Make yourself at home.",desc:"Your profile belongs to you. Keep your password private and ask the school if you need help.",pt:"Seu perfil é individual. Nunca compartilhe sua senha."},
  {k:"03 / MAKE IT YOURS",icon:"avatar",title:"Choose your avatar.",desc:"Pick a character you like, or keep your current avatar. You can change it whenever you want.",pt:"Escolha um avatar, se quiser. Você poderá alterá-lo depois."},
  {k:"04 / MY BOOK",icon:"book",title:"Choose your current book.",desc:"Pick the book you are studying to personalize your wallet and suggest practice words. You can skip this or change it later.",pt:"Escolha seu livro para personalizar o site. Você pode deixar sem livro ou alterar depois."},
@@ -26,7 +26,7 @@ function renderTour(){
  $("onboardingProgress").replaceChildren(...tourSteps.map((_,i)=>el("span",undefined,i<=tourStep?"active":"")));
  $("onboardingTitle").textContent=s.title;$("onboardingDescription").textContent=s.desc;$("onboardingPT").textContent=s.pt;
  art.replaceChildren();extra.replaceChildren();art.dataset.scene=s.icon;
- if(s.icon==="welcome"){const wallet=el("div",undefined,"onboard-mini-wallet");wallet.append(el("small","WIZWALLET"),tourCoin(),el("strong","YOUR PROGRESS PAYS OFF."));art.append(wallet);}
+ if(s.icon==="welcome"){art.append(createWally("welcome","wally-tour"));}
  if(s.icon==="profile"){art.append(tourAvatarIcon());const identity=el("div",undefined,"onboard-identity");identity.append(el("strong",profile.display_name),el("small","@"+profile.username));extra.append(identity);}
  if(s.icon==="avatar"){
  art.append(tourAvatarIcon());
@@ -37,12 +37,12 @@ function renderTour(){
  }
  if(s.icon==="book"){const b=findBook(tourBook);const cover=el("span",b?.label??"Aa","profile-book-cover tour-book-cover");cover.dataset.book=b?.id??"none";art.append(cover);bookGrid(extra,tourBook,id=>{if(tourWorking)return;tourBook=id;renderTour();for(const button of extra.querySelectorAll("button[data-book]"))if(button.dataset.book===(id??"none")){button.focus();break;}});}
  if(s.icon==="rewards"){
- art.append(tourCoin(),el("span","+" ,"onboard-plus"),tourCoin());
+ art.append(createWally("celebrate","wally-tour"));
  const activities=el("div",undefined,"onboard-activities");
  for(const [icon,label] of [["✓","Homework"],["↻","Revision"],["▤","Book completed"],["★","Benchmark"]]){const row=el("div");row.append(el("span",icon),el("span",label));activities.append(row);}
  extra.append(activities,el("p","WizDollars are school reward points, not real money.","onboard-note"));
  }
- if(s.icon==="card"){const card=el("div",undefined,"onboard-mini-card");card.append(el("strong","WIZCARD"),tourAvatarIcon(),el("small","SCHOOL ID"));art.append(card);extra.append(el("p","Your card identifies your wallet. It cannot sign you in or authorize purchases.","onboard-note"));}
+ if(s.icon==="card"){const card=el("div",undefined,"onboard-mini-card");card.append(el("strong","WIZCARD"),tourAvatarIcon(),el("small","SCHOOL ID"));art.append(createWally("guide","wally-tour wally-tour-small"),card);extra.append(el("p","Your card identifies your wallet. It cannot sign you in or authorize purchases.","onboard-note"));}
  $("onboardingBack").disabled=tourStep===0||tourWorking;
  $("onboardingNext").textContent=tourStep===tourSteps.length-1?"Open my wallet":"Continue";
  $("onboardingNext").disabled=tourWorking;$("onboardingSkip").disabled=tourWorking;

@@ -21,7 +21,7 @@ function renderDaily(){
  $("dailyKeys").hidden=s.done;
  const result=$("dailyResult");result.hidden=!s.done;result.replaceChildren();
  $("dailyRankingEntry").hidden=!s.done;
- if(s.done){result.append(el("h3",s.won?"Well done!":"Here's today's word"),el("strong",s.answer[0],"word-answer"),el("p",s.answer[1],"word-translation"),el("p",s.answer[2]),el("p",s.answer[3],"word-example"),el("p",s.won?"Solved in "+s.rows.length+" of 6 tries.":"You used all six tries.","muted"));}
+ if(s.done){result.append(createWally(s.won?"celebrate":"encourage","wally-result"),el("h3",s.won?"Well done!":"Here's today's word"),el("strong",s.answer[0],"word-answer"),el("p",s.answer[1],"word-translation"),el("p",s.answer[2]),el("p",s.answer[3],"word-example"),el("p",s.won?"Solved in "+s.rows.length+" of 6 tries.":"You used all six tries.","muted"));}
 }
 async function openDaily(){
  if(busy||profile?.role!=="student")return;
