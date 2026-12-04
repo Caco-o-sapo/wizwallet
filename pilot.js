@@ -20,8 +20,22 @@ async function api(path,method="GET",body,token=session?.access_token){
 }
 function clear(){resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
 function handle(e){if(e.status===401){clear();say("Session expired or sign-in unsuccessful. Please sign in again.","error");}else say("Unable to complete the request. Check your connection or contact school staff.","error");}
-function help(){document.querySelectorAll(".pt").forEach(e=>e.hidden=!portuguese);}
-$("help").onclick=()=>{portuguese=!portuguese;$("help").setAttribute("aria-pressed",String(portuguese));help();};
+const PT_PREF="wizwallet-pt-help";
+try{portuguese=localStorage.getItem(PT_PREF)==="on";}catch{}
+function ptGuide(message,tag="p",style="pt-guide"){
+ const node=el(tag,message,("pt "+style).trim());node.lang="pt-BR";node.hidden=!portuguese;return node;
+}
+function help(){
+ document.querySelectorAll(".pt").forEach(e=>{e.hidden=!portuguese;e.lang="pt-BR";});
+ document.documentElement.dataset.ptHelp=portuguese?"on":"off";
+ $("help").setAttribute("aria-pressed",String(portuguese));
+ $("help").textContent=portuguese?"PT Help ✓":"PT Help";
+ $("help").title=portuguese?"Desativar ajuda em português":"Ativar ajuda em português";
+ $("settingsHelp").setAttribute("aria-pressed",String(portuguese));
+ $("settingsHelp").textContent=portuguese?"PT Help: On":"PT Help: Off";
+}
+$("help").onclick=()=>{portuguese=!portuguese;try{localStorage.setItem(PT_PREF,portuguese?"on":"off");}catch{}help();};
+help();
 $("loginForm").onsubmit=async e=>{
  e.preventDefault();if(busy)return;busy=true;const b=e.target.querySelector("button");b.disabled=true;say("Signing in...");
  const username=$("username").value.trim().toLowerCase(),password=$("password").value;
@@ -47,7 +61,7 @@ async function load(){
  if(profile.role==="student"){
  const card=el("section",undefined,"panel balance"),b=balances.find(b=>b.id===profile.id);
  if(!b)throw new Error("Wallet unavailable");
- card.append(el("span","AVAILABLE BALANCE","eyebrow"),el("div",money(b.balance),"amount"),el("p","WizDollars · Spend at the physical school store.","muted"));const wiz=el("button","Show my WizCard","wizcard-wallet-button");wiz.type="button";wiz.onclick=()=>showPage("card");card.append(wiz);$("wallet").append(card);appendStudentOverview($("wallet"));
+ card.append(el("span","AVAILABLE BALANCE","eyebrow"),el("div",money(b.balance),"amount"),el("p","WizDollars · Spend at the physical school store.","muted"));const wiz=el("button","Show my WizCard","wizcard-wallet-button");wiz.type="button";wiz.onclick=()=>showPage("card");card.append(ptGuide("Saldo disponível em pontos da escola. Use na lojinha física. Show my WizCard = mostrar meu cartão."),wiz);$("wallet").append(card);appendStudentOverview($("wallet"));
  await loadHistory(profile.id,"Your wallet");
  }else{
  if(!balances.some(b=>b.id===selectedId))selectedId=null;
@@ -57,10 +71,10 @@ async function load(){
  help();
 }
 function fold(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
-function field(form,title,input,pt){const l=el("label",title,"field");if(pt)l.append(el("small",pt,"pt"));l.append(input);form.append(l);return input;}
+function field(form,title,input,pt){const l=el("label",title,"field");if(pt)l.append(ptGuide(pt,"small",""));l.append(input);form.append(l);return input;}
 function renderDirectory(balances){
  const section=el("section",undefined,"panel student-picker"),heading=el("div",undefined,"row");
- heading.append(el("h2","Select a student"),el("span",balances.length+" students","tag"));section.append(heading);
+ heading.append(el("h2","Select a student"),el("span",balances.length+" students","tag"));section.append(heading,ptGuide("Selecione um aluno para consultar a carteira ou registrar uma movimentação, conforme seu cargo."));
  if(["admin","cashier"].includes(profile.role))appendCardLookup(section);
  const search=el("input");Object.assign(search,{type:"search",placeholder:"Search name or username…",value:searchTerm,autocomplete:"off"});
  const f=el("div",undefined,"spaced");field(f,"Find a student",search,"Busque pelo nome ou usuário");section.append(f);
@@ -119,7 +133,7 @@ function review(b,payload,purchase){
 }
 function actionForm(b,purchase){
  const section=el("section",undefined,"panel action-card "+(purchase?"purchase-card":"reward-card")),form=el("form",undefined,"form spaced");
- section.append(el("h2",purchase?"− Register purchase":"+ Give WizDollars"),el("p",purchase?"Physical school store":"Reward learning activities","muted"),form);
+ section.append(el("h2",purchase?"− Register purchase":"+ Give WizDollars"),el("p",purchase?"Physical school store":"Reward learning activities","muted"),ptGuide(purchase?"Registre uma compra na lojinha. Informe o valor e a descrição; confira antes de confirmar.":"Adicione pontos por atividades. Escolha categoria, valor e observações; confira antes de confirmar."),form);
  let reason=null;
  if(!purchase){reason=field(form,"Reward category",el("select"),"Categoria da recompensa");const cats=["Homework","Revision","Book completed","Benchmark","Other"];if(profile.role==="admin")cats.push("Paper conversion");for(const c of cats)reason.append(el("option",c));}
  const amount=field(form,purchase?"Purchase amount (W$)":"Reward amount (W$)",el("input"),"Valor em WizDollars");Object.assign(amount,{type:"number",min:"1",max:"1000000",step:"1",required:true,inputMode:"numeric"});

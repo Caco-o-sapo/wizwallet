@@ -64,9 +64,9 @@ $("onboardingDialog").addEventListener("close",()=>{if(profile&&!$("settingsPage
 function appendStudentOverview(host){
  const grid=el("div",undefined,"student-overview spaced");
  for(const [title,desc,label,page] of [["Your activity","See the rewards you've earned and what you've spent.","View history","history"],["Your school ID","Show your WizCard when you visit the school store.","My WizCard","card"]]){
- const card=el("section",undefined,"panel overview-tile"),button=el("button",label,"quiet");button.type="button";button.onclick=()=>{if(!busy)showPage(page);};card.append(el("h2",title),el("p",desc,"muted"),button);grid.append(card);
+ const card=el("section",undefined,"panel overview-tile"),button=el("button",label,"quiet");button.type="button";button.onclick=()=>{if(!busy)showPage(page);};card.append(el("h2",title),el("p",desc,"muted"),ptGuide(page==="history"?"Veja seu extrato de recompensas e compras.":"Acesse seu cartão de identificação para a lojinha."),button);grid.append(card);
  }
- const earn=el("section",undefined,"panel overview-tile overview-earn");earn.append(el("h2","Every step counts"),el("p","Homework, revision, completed books and benchmarks can earn school rewards.","muted"));grid.append(earn);host.append(grid);
+ const earn=el("section",undefined,"panel overview-tile overview-earn");earn.append(el("h2","Every step counts"),el("p","Homework, revision, completed books and benchmarks can earn school rewards.","muted"),ptGuide("Tarefas, revisões, livros concluídos e benchmarks podem render recompensas, conforme as regras da escola."));grid.append(earn);host.append(grid);
 }
 const prefDefaults={font:"system",size:"normal",spacing:"normal",contrast:false,motion:false};
 let reading={...prefDefaults};
