@@ -1,0 +1,88 @@
+"use strict";
+const TAB_KEY="wizwallet-tab-v1",PREF_KEY="wizwallet-reading-v1",TAB_MAX=30*60*1000;
+let tabDeadline=0,tabTimer=null;
+function forgetTabSession(){try{sessionStorage.removeItem(TAB_KEY);}catch{}tabDeadline=0;clearTimeout(tabTimer);tabTimer=null;}
+function getExpiry(token){try{const body=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return Number(JSON.parse(atob(body.padEnd(Math.ceil(body.length/4)*4,"="))).exp)*1000;}catch{return 0;}}
+function rememberTabSession(){
+ const token=session?.access_token,expiry=getExpiry(token??""),deadline=Math.min(expiry,Date.now()+TAB_MAX);
+ if(!token||!Number.isFinite(deadline)||deadline<=Date.now())return;
+ try{sessionStorage.setItem(TAB_KEY,JSON.stringify({token,deadline}));tabDeadline=deadline;scheduleTabExpiry();}catch{say("This browser cannot remember the session. Sign in again after reloading.","warning");}
+}
+function scheduleTabExpiry(){
+ clearTimeout(tabTimer);if(!tabDeadline)return;
+ tabTimer=setTimeout(expireTab,Math.max(0,tabDeadline-Date.now()));
+}
+async function expireTab(){
+ if(!tabDeadline||Date.now()<tabDeadline)return;
+ if(busy){tabTimer=setTimeout(expireTab,1000);return;}
+ await signOut();say("Your saved tab session expired. Sign in again.","info");
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)expireTab();});
+async function activateSession(){
+ if(!session?.access_token||!session?.user?.id)throw Error("Invalid session");
+ const rows=await api("/rest/v1/wiz_profiles?select=id,username,display_name,role,active,avatar,onboarding_seen_at&id=eq."+encodeURIComponent(session.user.id));
+ profile=rows[0];
+ if(!profile?.active||!["student","teacher","cashier","admin"].includes(profile.role)){await signOut();say("This account is not enabled for WizWallet.","error");return false;}
+ $("greeting").textContent="Hello, "+profile.display_name+"!";$("roleLabel").textContent=profile.role==="cashier"?"Reception":profile.role[0].toUpperCase()+profile.role.slice(1);
+ renderOwnAvatar();$("openWizCard").hidden=profile.role!=="student";$("replayOnboarding").hidden=profile.role!=="student";
+ $("login").hidden=true;$("dashboard").hidden=false;$("adminNav").hidden=false;showPage("wallet");return true;
+}
+async function restoreTab(){
+ let saved;try{saved=JSON.parse(sessionStorage.getItem(TAB_KEY)||"null");}catch{forgetTabSession();return;}
+ if(!saved)return;
+ const expiry=getExpiry(saved.token??"");
+ if(typeof saved.token!=="string"||!Number.isFinite(saved.deadline)||saved.deadline<=Date.now()||expiry<=Date.now()||saved.deadline>expiry||saved.deadline>Date.now()+TAB_MAX){forgetTabSession();return;}
+ busy=true;$("loginForm").querySelector('button[type="submit"]').disabled=true;$("openEnroll").disabled=true;say("Restoring your private tab session…");
+ try{
+ const user=await api("/auth/v1/user","GET",undefined,saved.token);
+ if(!user?.id)throw Error("Session invalid");
+ session={access_token:saved.token,user};tabDeadline=saved.deadline;scheduleTabExpiry();
+ if(!await activateSession())return;
+ await load();say();
+ }catch{clear();say("Your session could not be restored. Sign in again.","info");}
+ finally{busy=false;$("loginForm").querySelector('button[type="submit"]').disabled=false;$("openEnroll").disabled=false;}
+ if(profile?.role==="student"&&!profile.onboarding_seen_at)maybeOnboard();
+}
+function resetPolish(){
+ $("settingsName").textContent="";$("settingsUsername").textContent="";$("settingsAvatar").textContent="W$";$("settingsAvatar").style.background="";$("sessionInfo").textContent="";$("forgetSession").hidden=true;$("keepSession").checked=false;
+}
+function renderSettings(){
+ const a=avatars.find(x=>x[0]===profile?.avatar);
+ $("settingsAvatar").textContent=a?a[1]:(profile.display_name.slice(0,1).toUpperCase()||"W$");$("settingsAvatar").style.background=a?a[3]:"#dbeafe";
+ $("settingsName").textContent=profile.display_name;$("settingsUsername").textContent="@"+profile.username;
+ $("sessionInfo").textContent=tabDeadline?"This tab is remembered for up to 30 minutes. Sign out on shared devices.":"This session is not remembered after reloading.";
+ $("forgetSession").hidden=!tabDeadline;
+}
+$("forgetSession").onclick=()=>{forgetTabSession();renderSettings();say("This tab will no longer remember your session.","success");};
+$("settingsTab").onclick=()=>{if(!busy&&profile)showPage("settings");};
+$("studentHistoryTab").onclick=async()=>{if(busy||profile?.role!=="student")return;showPage("history");busy=true;try{await loadHistory(profile.id,"Your wallet");}catch(e){handle(e);}finally{busy=false;}};
+$("studentCardTab").onclick=()=>{if(!busy&&profile?.role==="student")showPage("card");};
+$("avatarButton").onclick=()=>{if(!busy&&profile)showPage("settings");};
+$("settingsHelp").onclick=()=>$("help").click();
+$("avatarDialog").addEventListener("close",()=>{if(profile&&!$("settingsPage").hidden)renderSettings();});
+$("onboardingDialog").addEventListener("close",()=>{if(profile&&!$("settingsPage").hidden)renderSettings();});
+function appendStudentOverview(host){
+ const grid=el("div",undefined,"student-overview spaced");
+ for(const [title,desc,label,page] of [["Your activity","See the rewards you've earned and what you've spent.","View history","history"],["Your school ID","Show your WizCard when you visit the school store.","My WizCard","card"]]){
+ const card=el("section",undefined,"panel overview-tile"),button=el("button",label,"quiet");button.type="button";button.onclick=()=>{if(!busy)showPage(page);};card.append(el("h2",title),el("p",desc,"muted"),button);grid.append(card);
+ }
+ const earn=el("section",undefined,"panel overview-tile overview-earn");earn.append(el("h2","Every step counts"),el("p","Homework, revision, completed books and benchmarks can earn school rewards.","muted"));grid.append(earn);host.append(grid);
+}
+const prefDefaults={font:"system",size:"normal",spacing:"normal",contrast:false,motion:false};
+let reading={...prefDefaults};
+try{const saved=JSON.parse(localStorage.getItem(PREF_KEY)||"null");if(saved){for(const [key,values] of [["font",["system","verdana","arial"]],["size",["normal","large","larger"]],["spacing",["normal","roomy"]]])if(values.includes(saved[key]))reading[key]=saved[key];reading.contrast=saved.contrast===true;reading.motion=saved.motion===true;}}catch{}
+function applyReading(){
+ const root=document.documentElement;root.dataset.font=reading.font;root.dataset.textSize=reading.size;root.dataset.spacing=reading.spacing;root.dataset.contrast=reading.contrast?"high":"normal";root.dataset.motion=reading.motion?"reduce":"normal";
+ $("fontChoice").value=reading.font;$("textChoice").value=reading.size;$("spacingChoice").value=reading.spacing;$("contrastChoice").checked=reading.contrast;$("motionChoice").checked=reading.motion;
+ try{localStorage.setItem(PREF_KEY,JSON.stringify(reading));}catch{}
+}
+for(const [id,k] of [["fontChoice","font"],["textChoice","size"],["spacingChoice","spacing"]])$(id).onchange=()=>{reading[k]=$(id).value;applyReading();};
+for(const [id,k] of [["contrastChoice","contrast"],["motionChoice","motion"]])$(id).onchange=()=>{reading[k]=$(id).checked;applyReading();};
+$("themeChoice").value=themePref??"system";
+$("themeChoice").onchange=()=>{themePref=$("themeChoice").value==="system"?null:$("themeChoice").value;try{if(themePref)localStorage.setItem("wizwallet-theme",themePref);else localStorage.removeItem("wizwallet-theme");}catch{}applyTheme();};
+$("theme").addEventListener("click",()=>$("themeChoice").value=themePref??"system");
+$("resetAppearance").onclick=()=>{reading={...prefDefaults};themePref=null;try{localStorage.removeItem("wizwallet-theme");}catch{}$("themeChoice").value="system";applyTheme();applyReading();};
+applyReading();
+const navPaths={walletTab:"M3 7h18v13H3z M3 7V4h14v3 M17 13h4",studentHistoryTab:"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",studentCardTab:"M3 5h18v14H3z M7 9h4v4H7z M14 10h4 M14 14h4",batchTab:"M4 6h16 M4 12h16 M4 18h10 M18 15v6 M15 18h6",usersTab:"M15 7a3 3 0 1 0-6 0 3 3 0 1 0 6 0 M5 20v-2a7 7 0 0 1 14 0v2",codesTab:"M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z M12 7v10",reportsTab:"M4 20V4 M4 20h16 M8 16v-5 M12 16V7 M16 16v-8 M20 16v-3",settingsTab:"M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2"};
+for(const [id,path] of Object.entries(navPaths)){const host=$(id).querySelector(".nav-icon"),ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),p=document.createElementNS(ns,"path");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");p.setAttribute("d",path);p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.8");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");svg.append(p);host.replaceChildren(svg);}
+window.addEventListener("DOMContentLoaded",restoreTab,{once:true});
