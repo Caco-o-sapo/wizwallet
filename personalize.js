@@ -44,7 +44,7 @@ async function revealInvite(r){
  try{
  const code=await api("/rest/v1/rpc/wiz_reveal_invite","POST",{p_id:r.id});
  if(profile!==who)return;
- if(typeof code!=="string"||!/^[a-f0-9]{32}$/.test(code))throw Error("Invalid response");
+ if(typeof code!=="string"||!normalizeInvite(code))throw Error("Invalid response");
  $("revealedCode").textContent=code;$("revealFeedback").textContent="";say();$("revealDialog").showModal();
  }catch(e){if(e.status===401)handle(e);else say(tr("This invitation can no longer be viewed. Refresh the list."),"error");}
  finally{busy=false;}

@@ -189,9 +189,22 @@ function showPage(page){
  if(page==="settings"&&profile){renderSettings();$("adminSupportShortcut").hidden=!admin;}
  renderMobileNav(page);
 }
+// Friendly codes encode to the existing enrollment protocol; the server still validates the hashed invitation.
+const inviteWords=["LUA","SOL","MAR","CUP","BOOK","STAR","FROG","BLUE","WAVE","LEAF","RAIN","MOON","TREE","BIRD","FISH","CAKE","SNOW","PARK","ROSE","MINT","LIME","PEAR","PLUM","WIND","BOAT","BELL","DESK","KITE","SAND","GOLD","BEAN","POND"],inviteAlphabet="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+function normalizeInvite(raw){
+ if(typeof raw!=="string")return "";
+ const compact=raw.trim().replace(/[\s-]/g,"").toUpperCase();
+ if(/^[A-F0-9]{32}$/.test(compact))return compact.toLowerCase();
+ if(!compact.startsWith("WIZ")||compact.length<18||compact.length>19)return "";
+ const tail=compact.slice(-12),word=compact.slice(3,-12),w=inviteWords.indexOf(word);
+ if(w<0||[...tail].some(x=>!inviteAlphabet.includes(x)))return "";
+ const byte=n=>n.toString(16).padStart(2,"0");
+ return "a7c901"+byte(w)+[...tail].map(x=>byte(inviteAlphabet.indexOf(x))).join("");
+}
+
 function resetCodes(){
  generatedCodes=[];inviteRows=[];inviteSelection.clear();$("inviteHistory").replaceChildren();$("codeMetrics").replaceChildren();$("codeSearch").value="";$("codeStatus").value="all";$("codeRoleFilter").value="all";$("showArchived").checked=false;$("batchFilter").replaceChildren(new Option(tr("All batches"),"all"));$("codeList").replaceChildren();$("codeOutput").hidden=true;$("adminNav").hidden=true;
- $("codeRole").value="student";$("codeCount").value="1";showPage("wallet");
+ $("codeRole").value="student";$("codeCount").value="1";document.querySelector('input[name="inviteMode"][value="single"]').checked=true;document.querySelector('input[name="inviteDays"][value="1"]').checked=true;syncGenerate();showPage("wallet");
 }
 $("walletTab").onclick=async()=>{if(busy)return;showPage("wallet");if(pending)return;busy=true;try{await load();}catch(e){handle(e);}finally{busy=false;}};
 $("codesTab").onclick=()=>{if(!busy&&profile?.role==="admin"){showPage("codes");refreshInvites();}};
@@ -203,24 +216,24 @@ $("copyCodes").onclick=()=>{if(profile?.role==="admin"&&generatedCodes.length)co
 function renderCodes(){
  $("codeList").replaceChildren();$("codeOutput").hidden=!generatedCodes.length;
  for(const item of generatedCodes){
- const row=el("div",undefined,"code-row"),detail=el("div",undefined,"code-detail"),code=el("code",item.code),label=el("small",(staffPortuguese?({student:"Aluno",teacher:"Professor",cashier:"Secretaria"}[item.role]??item.role)+" · Válido por 30 dias a partir da emissão":item.role+" · Valid for 30 days from generation"),"muted"),button=el("button",tr("Copy"),"quiet");
+ const row=el("div",undefined,"code-row"),detail=el("div",undefined,"code-detail"),code=el("code",item.code),label=el("small",(staffPortuguese?({student:"Aluno",teacher:"Professor",cashier:"Secretaria"}[item.role]??item.role)+" · "+item.uses+" uso(s) · "+(item.days===1?"24 horas":item.days+" dias"):item.role+" · "+item.uses+" use(s) · "+item.days+" days"),"muted"),button=el("button",tr("Copy"),"quiet");
  button.type="button";button.onclick=()=>{if(profile?.role==="admin")copyCodeText(item.code);};
  detail.append(code,label);row.append(detail,button);$("codeList").append(row);
  }
 }
 $("codesForm").onsubmit=async event=>{
  event.preventDefault();if(busy||profile?.role!=="admin")return;
- const count=Number($("codeCount").value),role=$("codeRole").value;
- if(!Number.isInteger(count)||count<1||count>50||!["student","teacher","cashier"].includes(role)){say(tr("Choose a valid account type and a quantity between 1 and 50."),"error");return;}
+ const mode=document.querySelector('input[name="inviteMode"]:checked').value,n=Number($("codeCount").value),role=$("codeRole").value,days=Number(document.querySelector('input[name="inviteDays"]:checked').value),count=mode==="group"?1:n,uses=mode==="group"?n:1;
+ if(!Number.isInteger(n)||n<1||n>50||!["student","teacher","cashier"].includes(role)||![1,7,30].includes(days)||(mode==="group"&&(role!=="student"||n<2))){say(tr("Choose a valid account type and a quantity between 1 and 50."),"error");return;}
  const who=profile;busy=true;$("generateCodes").disabled=true;say(tr("Generating access codes…"));
  try{
- const result=await api("/rest/v1/rpc/wiz_make_invites","POST",{p_count:count,p_role:role});
+ const result=await api("/rest/v1/rpc/wiz_make_smart_invites","POST",{p_count:count,p_role:role,p_uses:uses,p_days:days});
  if(profile!==who)return;
- if(!Array.isArray(result)||result.length!==count||!result.every(x=>typeof x==="string"&&/^[a-f0-9]{32}$/.test(x)))throw new Error("Unexpected response");
- generatedCodes.push(...result.map(code=>({code,role})));renderCodes();
+ if(!Array.isArray(result)||result.length!==count||!result.every(x=>typeof x==="string"&&x.startsWith("WIZ-")&&normalizeInvite(x)))throw new Error("Unexpected response");
+ generatedCodes.push(...result.map(code=>({code,role,uses,days})));renderCodes();
  say(count+(staffPortuguese?" código(s) gerado(s). Guarde em local seguro.":" access code(s) generated. Save them securely."),"success","Access codes ready");try{await loadInvites();}catch{say(tr("Codes generated, but history could not be refreshed. Save your codes and use Refresh."),"warning");}
  }catch(err){if(err.status===401)handle(err);else say(tr("Generation was not confirmed. Do not distribute codes from an uncertain request."),"error");}
- finally{busy=false;$("generateCodes").disabled=false;}
+ finally{busy=false;syncGenerate();}
 };
 
 
@@ -228,13 +241,22 @@ let inviteRows=[],inviteSelection=new Set();
 const roles={student:"Student",teacher:"Teacher",cashier:"Reception"};
 const dateText=v=>v?new Date(v).toLocaleString(staffPortuguese?"pt-BR":"en-GB",{timeZone:"America/Sao_Paulo",dateStyle:"short",timeStyle:"short"}):"—";
 function syncGenerate(){
- const n=Number($("codeCount").value);$("generateCodes").textContent=(staffPortuguese?"Gerar ":"Generate ")+(Number.isInteger(n)&&n>=1&&n<=50?n:"")+(staffPortuguese?" código":" code")+(n===1?"":"s");
- for(const b of $("roleCards").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.role===$("codeRole").value));
- for(const b of $("codeQuick").querySelectorAll("button"))b.setAttribute("aria-pressed",String(Number(b.textContent)===n));
+ const role=$("codeRole").value; $("groupInviteMode").disabled=role!=="student";
+ if(role!=="student"&&$("groupInviteMode").checked)document.querySelector('input[name="inviteMode"][value="single"]').checked=true;
+ const group=$("groupInviteMode").checked,n=Number($("codeCount").value);
+ $("codeCount").min=group?"2":"1";
+ $("codeCountLabel").textContent=group?"Quantidade máxima de usos":"Quantidade de códigos";
+ $("inviteCountPreview").textContent=group?"1":String(n||0);$("inviteUsesPreview").textContent=group?String(n||0):"1";
+ $("inviteModeNote").textContent=group?"Convite coletivo somente para alunos. Cada cadastro utiliza uma vaga.":"Cada código cria apenas uma conta.";
+ $("generateCodes").textContent=group?"Gerar convite coletivo":"Gerar "+(Number.isInteger(n)&&n>=1&&n<=50?n:"")+" código"+(n===1?"":"s");
+ $("generateCodes").disabled=busy||!Number.isInteger(n)||n<(group?2:1)||n>50;
+ for(const b of $("roleCards").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.role===role));
+ for(const b of $("codeQuick").querySelectorAll("button")){b.disabled=group&&b.textContent==="1";b.setAttribute("aria-pressed",String(Number(b.textContent)===n));}
 }
 $("codeRole").onchange=syncGenerate;$("codeCount").oninput=syncGenerate;
 for(const b of $("roleCards").querySelectorAll("button"))b.onclick=()=>{$("codeRole").value=b.dataset.role;syncGenerate();};
 for(const b of $("codeQuick").querySelectorAll("button"))b.onclick=()=>{$("codeCount").value=b.textContent;syncGenerate();};
+for(const b of document.querySelectorAll('input[name="inviteMode"]'))b.onchange=()=>{if($("groupInviteMode").checked&&Number($("codeCount").value)<2){$("codeCount").value="10";document.querySelector('input[name="inviteDays"][value="1"]').checked=true;}syncGenerate();};
 syncGenerate();
 async function loadInvites(){
  const who=profile,rows=await api("/rest/v1/rpc/wiz_list_invites","POST",{});
@@ -253,7 +275,7 @@ async function refreshInvites(){
 $("refreshCodes").onclick=refreshInvites;
 function visibleInvites(){
  const search=fold($("codeSearch").value.trim()),status=$("codeStatus").value,role=$("codeRoleFilter").value,batch=$("batchFilter").value;
- return inviteRows.filter(r=>($("showArchived").checked||!r.archived_at)&&(status==="all"||r.status===status)&&(role==="all"||r.role===role)&&(batch==="all"||r.batch_id===batch)&&fold([r.hint,r.id,r.batch_id,r.used_by,r.created_by].filter(Boolean).join(" ")).includes(search));
+ return inviteRows.filter(r=>($("showArchived").checked||!r.archived_at)&&(status==="all"||r.status===status)&&(role==="all"||r.role===role)&&(batch==="all"||r.batch_id===batch)&&fold([r.hint,r.id,r.batch_id,r.used_by,r.created_by,...(r.redemptions??[]).map(x=>x.username)].filter(Boolean).join(" ")).includes(search));
 }
 function syncSelection(){
  const selectable=visibleInvites().filter(r=>!r.archived_at),n=inviteSelection.size;
@@ -272,14 +294,14 @@ function drawInvites(){
  main.append(title,el("p",tr(roles[r.role]??r.role)+(staffPortuguese?" · Lote ":" · Batch ")+r.batch_id.slice(0,8),"muted"));
  const dates=el("div",undefined,"invite-dates");
  dates.append(el("span",(staffPortuguese?"Criado em: ":"Created: ")+dateText(r.created_at)),el("span",(staffPortuguese?"Expira em: ":"Expires: ")+dateText(r.expires_at)),el("span",(staffPortuguese?"Criado por: ":"Created by: ")+(r.created_by??"—")));
- if(r.status==="used")dates.append(el("span",(staffPortuguese?"Usado por: ":"Used by: ")+(r.used_by??"—")),el("span",(staffPortuguese?"Usado em: ":"Used at: ")+dateText(r.used_at)));
+ const used=Number(r.use_count??(r.status==="used"?1:0)),max=Number(r.max_uses??1);const useBox=el("div",undefined,"invite-usage");const meter=el("progress");meter.max=max;meter.value=used;meter.setAttribute("aria-label","Utilizações do convite");useBox.append(el("strong",used+" / "+max+" usos"),meter,el("small",r.status==="available"?(max-used)+" cadastro(s) restante(s)":"Sem novos cadastros","muted"));main.append(useBox);if(r.redemptions?.length){const detail=el("details",undefined,"invite-redemptions");detail.append(el("summary","Contas cadastradas ("+r.redemptions.length+")"));for(const entry of r.redemptions)detail.append(el("p","@"+entry.username+" · "+dateText(entry.redeemed_at),"muted"));main.append(detail);}
  if(r.revoked_at)dates.append(el("span",(staffPortuguese?"Revogado em: ":"Revoked: ")+dateText(r.revoked_at)),el("span",(staffPortuguese?"Revogado por: ":"Revoked by: ")+(r.revoked_by??"—")));
  if(r.archived_at)dates.append(el("span",(staffPortuguese?"Arquivado em: ":"Archived: ")+dateText(r.archived_at)));
  main.append(dates);row.append(check,main);
  const actions=el("div",undefined,"invite-actions");
  if(r.recoverable){const b=el("button",tr("View code"),"quiet");b.type="button";b.onclick=()=>revealInvite(r);actions.append(b);}
  else if(r.status==="available"&&!r.archived_at){actions.append(el("small",tr("Legacy code · not recoverable"),"muted"));}
- if(!r.archived_at){const a=el("button",tr("Archive"),"quiet archive-one");a.type="button";a.onclick=()=>archiveInvites([r.id]);actions.append(a);}
+ if(!r.archived_at){const a=el("button",r.status==="available"?"Revogar e arquivar":tr("Archive"),"quiet archive-one");a.type="button";a.onclick=()=>archiveInvites([r.id]);actions.append(a);}
  row.append(actions);
  host.append(row);
  }
@@ -294,7 +316,7 @@ async function archiveInvites(ids){
  if(ids.length>500){say(tr("Select no more than 500 codes at a time."),"warning");return;}
  busy=true;const dialog=$("reviewDialog"),details=$("reviewDetails"),button=$("reviewConfirm");
  $("reviewTitle").textContent=tr("Archive invitations");$("reviewIntro").textContent=tr("Remove these invitations from the active list.");
- $("reviewDialog").querySelector("form > p:last-of-type").textContent=tr("Unused valid codes will be revoked. Used accounts and audit history will remain intact.");
+ $("reviewDialog").querySelector("form > p:last-of-type").textContent="Os usos restantes serão revogados. As contas cadastradas e o histórico serão preservados.";
  details.replaceChildren(el("dt",tr("Selected codes")),el("dd",String(ids.length)));
  button.textContent=tr("Archive codes");button.className="primary purchase-button";
  try{
@@ -333,7 +355,7 @@ $("backLogin").onclick=()=>{if(busy)return;say();showAuth("login");};
 $("showEnrollPassword").onchange=()=>{const type=$("showEnrollPassword").checked?"text":"password";$("enrollPassword").type=type;$("enrollAgain").type=type;};
 $("enrollForm").onsubmit=async e=>{
  e.preventDefault();if(busy||!enrollReady||profile)return;
- const code=$("enrollCode").value.trim().toLowerCase(),name=$("enrollName").value.trim(),username=$("enrollUser").value.trim().toLowerCase(),password=$("enrollPassword").value;
+ const code=normalizeInvite($("enrollCode").value),name=$("enrollName").value.trim(),username=$("enrollUser").value.trim().toLowerCase(),password=$("enrollPassword").value;
  if(!/^[a-f0-9]{32}$/.test(code)||!name||name.length>80||!/^[a-z0-9_]{3,32}$/.test(username)||password.length<10||new TextEncoder().encode(password).length>72||password!==$("enrollAgain").value){say(tr("Check your access code, username and matching passwords (at least 10 characters)."),"error","Check your details");return;}
  busy=true;$("submitEnroll").disabled=true;say(tr("Creating your account…"));
  try{

@@ -21,3 +21,6 @@
 
 ## Treinamento prático
 Abra **Praticar no modo treinamento** na área de carteiras. As cinco lições da Academy usam exclusivamente dados fictícios; não há acesso ao banco nem alteração de saldos. O exercício de cartão não utiliza câmera real. O progresso é descartado ao recarregar a página.
+
+## Convites inteligentes
+Para cadastrar uma turma, escolha Aluno > Coletivo, informe o limite de usos e a validade. Compartilhe apenas com os alunos autorizados durante o cadastro supervisionado. Acompanhe os usos e revogue e arquive o convite ao terminar. Professores e secretaria continuam com convites individuais. Códigos antigos continuam válidos até serem usados, expirarem ou serem revogados.
