@@ -18,3 +18,6 @@
 - Nunca compartilhe credenciais. Em dispositivos compartilhados, não mantenha a sessão e saia ao terminar.
 - Recuperação de senha ainda depende da aprovação e validação de segurança.
 - Guia dentro do site: Carteiras dos alunos > Abrir guia passo a passo.
+
+## Treinamento prático
+Abra **Praticar no modo treinamento** na área de carteiras. As cinco lições da Academy usam exclusivamente dados fictícios; não há acesso ao banco nem alteração de saldos. O exercício de cartão não utiliza câmera real. O progresso é descartado ao recarregar a página.
