@@ -1,0 +1,1 @@
+Five-letter entries filtered from https://github.com/dwyl/english-words/blob/20f5cc9b3f0ccc8ce45d814c532b7c2031bba31c/words_alpha.txt (Unlicense/public domain). Combined with existing curated guesses. No network calls. Secret answers, translations and example sentences are separately curated.

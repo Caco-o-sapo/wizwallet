@@ -1,5 +1,5 @@
 "use strict";
-const CACHE="wizwallet-static-v093-1";
+const CACHE="wizwallet-static-v0931-1";
 const SHELL=["/pilot/offline.html","/pilot/pwa.css","/assets/icon.svg","/pilot/assets/app-192.png","/pilot/assets/app-512.png","/pilot/assets/app-maskable-512.png"];
 const ALLOWED=new Set(SHELL);
 self.addEventListener("install",event=>{
