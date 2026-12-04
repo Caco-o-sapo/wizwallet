@@ -1,0 +1,1 @@
+QR Code Generator by Kazuhiko Arase, MIT license. Vendored from commit 83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8 (js/dist/qrcode.js). No third-party network calls.
