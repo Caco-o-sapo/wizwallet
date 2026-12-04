@@ -10,7 +10,7 @@ Private pilot, fictional accounts only. A feature implemented in code is not nec
 - V0.6a: authenticated own-password change, password visibility, account settings and school-assisted recovery information. Browser testing pending.
 
 ## Next
-- V0.6b: school-mediated password recovery using Supabase-supported recovery credentials; verified identity, protected admin accounts, short expiry (target 15 minutes), one-time use, prior credential invalidation, rate limiting, audit and session lifecycle tests. No public privileged reset endpoint or recovery without verified authorization. Keep disabled until all conditions are verified.
+- V0.6b: student-only school-mediated native Supabase recovery: authenticated admin issuance, identity confirmation, audit, rate limits and native redemption implemented in code; issuance remains disabled pending authorized school review of the 900-second native OTP expiry, prior token invalidation, session revocation and end-to-end tests. Never expose service-role keys or a public privileged password-reset endpoint.
 - V0.7: school-wide transaction history and statistics, filters and reconciliation.
 - V0.8: WizCard (non-monetary school rewards identifier).
 - V0.9: PWA, mobile polish and accessibility.

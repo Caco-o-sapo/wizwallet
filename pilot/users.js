@@ -64,7 +64,7 @@ function drawUserDetails(){
  else{
  const toggle=el("button",u.active?"Deactivate account":"Reactivate account",u.active?"quiet user-danger":"quiet");toggle.type="button";toggle.onclick=()=>updateUser(u,u.display_name,!u.active);controls.append(toggle,el("p","Deactivation blocks WizWallet access without deleting the wallet or history.","muted"));
  }
- panel.append(controls);host.append(panel);
+ panel.append(controls);host.append(panel);if(u.role==="student")appendRecoveryPanel(host,u,version);
  const history=el("section",undefined,"panel spaced"),activity=el("div",undefined,"spaced");
  history.append(el("h2",u.role==="student"?"Wallet history":"Transactions recorded"),el("p","Latest 100 transactions","muted"),activity);activity.append(el("p","Loading…","muted"));
  const auditPanel=el("section",undefined,"panel spaced"),audit=el("div",undefined,"spaced");auditPanel.append(el("h2","Account changes"),el("p","Latest 100 changes","muted"),audit);audit.append(el("p","Loading…","muted"));host.append(history,auditPanel);

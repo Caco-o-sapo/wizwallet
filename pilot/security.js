@@ -5,7 +5,7 @@ function wipePasswordChange(){
  $("passwordChangeForm").reset();for(const id of ["oldPassword","newPassword","confirmNewPassword"])$(id).type="password";
  $("securityFeedback").textContent="";$("savePassword").disabled=false;
 }
-function resetSecurity(){
+function resetSecurity(){resetRecovery();
  $("showLoginPassword").checked=false;$("password").type="password";wipePasswordChange();
  for(const id of ["securityDialog","forgotDialog"])if($(id).open)$(id).close();
 }
@@ -15,8 +15,8 @@ $("openSecurity").onclick=()=>{if(busy||!profile)return;wipePasswordChange();$("
 $("closeSecurity").onclick=()=>{if(!securityWorking)$("securityDialog").close();};
 $("securityDialog").addEventListener("close",wipePasswordChange);
 $("securityDialog").addEventListener("cancel",e=>{if(securityWorking)e.preventDefault();});
-$("forgotPassword").onclick=()=>{if(!busy){$("password").value="";$("forgotDialog").showModal();}};
-$("closeForgot").onclick=$("forgotBack").onclick=()=>$("forgotDialog").close();
+$("forgotPassword").onclick=()=>{if(!busy){$("password").value="";wipeRecoveryForm();$("recoveryUsername").value=$("username").value.trim();$("forgotDialog").showModal();}};
+$("closeForgot").onclick=$("forgotBack").onclick=()=>{if(!recoveryWorking)$("forgotDialog").close();};
 function securityMessage(text){$("securityFeedback").textContent=text;}
 $("passwordChangeForm").onsubmit=async e=>{
  e.preventDefault();if(busy||securityWorking||!profile||!session?.access_token)return;
