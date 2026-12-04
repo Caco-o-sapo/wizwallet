@@ -22,14 +22,32 @@ $("installApp").onclick=async()=>{
  catch{installHelp();}finally{updateInstallButton();}
 };
 $("installClose").onclick=$("installDone").onclick=()=>$("installDialog").close();
-function showAppUpdate(){if(pwaRegistration?.waiting&&navigator.serviceWorker.controller)$("appUpdateNotice").hidden=false;}
+let deferredUpdate=null;
+function showAppUpdate(){
+ const waiting=pwaRegistration?.waiting;
+ const available=!!waiting&&!!navigator.serviceWorker.controller;
+ const minimized=available&&deferredUpdate===waiting;
+ $("appUpdateNotice").hidden=!available||minimized;
+ $("reopenAppUpdate").hidden=!minimized;
+ if(!available)deferredUpdate=null;
+}
+$("deferAppUpdate").onclick=()=>{
+ if(updateRequested||!pwaRegistration?.waiting)return;
+ deferredUpdate=pwaRegistration.waiting;showAppUpdate();$("reopenAppUpdate").focus({preventScroll:true});
+};
+$("reopenAppUpdate").onclick=()=>{
+ deferredUpdate=null;showAppUpdate();if(!$("appUpdateNotice").hidden)$("applyAppUpdate").focus({preventScroll:true});
+};
 $("applyAppUpdate").onclick=()=>{
  if(busy||pending||batchPending||document.querySelector("dialog[open]")){say(tr("Finish the current action before updating."),"warning");return;}
- if(!pwaRegistration?.waiting)return;
- updateRequested=true;pwaRegistration.waiting.postMessage({type:"SKIP_WAITING"});
+ if(updateRequested)return;
+ if(!pwaRegistration?.waiting){showAppUpdate();return;}
+ updateRequested=true;$("applyAppUpdate").disabled=true;$("deferAppUpdate").disabled=true;
+ try{pwaRegistration.waiting.postMessage({type:"SKIP_WAITING"});}
+ catch{updateRequested=false;$("applyAppUpdate").disabled=false;$("deferAppUpdate").disabled=false;say(tr("Unable to start the update. Try again."),"warning");showAppUpdate();}
 };
 if("serviceWorker" in navigator&&window.isSecureContext){
- navigator.serviceWorker.addEventListener("controllerchange",()=>{if(updateRequested)location.reload();});
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(updateRequested)location.reload();else showAppUpdate();});
  window.addEventListener("load",async()=>{
  try{
  pwaRegistration=await navigator.serviceWorker.register("./sw.js",{scope:"./"});
