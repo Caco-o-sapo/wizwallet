@@ -1,2 +1,5 @@
-# V0.2 — authenticated pilot
-Separate from the public fictional demo. Uses the project's publishable key and Supabase Auth password login; JWTs remain in memory. No signup or recovery endpoint, no persistent browser session, no real students. Accounts must be pre-provisioned by the authorized school administrator for testing only. Username maps internally to username@wizwallet.example.com (not a real inbox). A matching active wiz_profiles row is required; unprovisioned Auth users have no wallet access. Role and transaction authorization are enforced by database policies and RPC, not the UI. One transaction at a time; batch awards, invitations UI, password recovery, production enrollment, session lifecycle tests and security review are pending. The original demo stays at the root.
+# WizWallet — authenticated pilot
+
+Private testing with fictional accounts only. See [ROADMAP.md](../ROADMAP.md) for implementation status and pending work.
+
+The pilot uses Supabase Auth password login with in-memory sessions and a publishable key; usernames map to internal addresses, not real inboxes. Role and transaction authorization is enforced in the database. Invitations, individual and group rewards, user management, avatars, and authenticated password changes are implemented. Administrative recovery by code is not available yet. The original demo remains at the root. No real student data until school authorization and security review.

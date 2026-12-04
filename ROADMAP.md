@@ -1,0 +1,21 @@
+# WizWallet — Roadmap
+
+Private pilot, fictional accounts only. A feature implemented in code is not necessarily verified in a browser or ready for production.
+
+## Implemented
+- V0.1–V0.3: wallet, authentication, invite-based enrollment, individual rewards and store purchases.
+- V0.4: user management and administrative audit.
+- V0.5: atomic group rewards, per-student amounts.
+- V0.5.1: encrypted recoverable unused invitations and twelve preset avatars.
+- V0.6a: authenticated own-password change, password visibility, account settings and school-assisted recovery information. Browser testing pending.
+
+## Next
+- V0.6b: school-mediated password recovery using Supabase-supported recovery credentials; verified identity, protected admin accounts, short expiry (target 15 minutes), one-time use, prior credential invalidation, rate limiting, audit and session lifecycle tests. No public privileged reset endpoint or recovery without verified authorization. Keep disabled until all conditions are verified.
+- V0.7: school-wide transaction history and statistics, filters and reconciliation.
+- V0.8: WizCard (non-monetary school rewards identifier).
+- V0.9: PWA, mobile polish and accessibility.
+- V0.9.1: first-access onboarding: welcome, create profile, choose avatar, meet WizDollars, finish at wallet. Optional and replayable; no extra personal data, no photos, no public profiles.
+- V1.0: school approval, privacy and safeguarding review, test role isolation and session revocation, verify public signup restrictions, compromised password protection, production readiness, deployment and launch.
+
+## Decisions
+No real money or transfers. No personal email required for students. Keep credentials and invitation codes private. Only authorized school staff manage accounts; no production data until school approval and security review.
