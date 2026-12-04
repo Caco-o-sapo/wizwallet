@@ -23,7 +23,7 @@ async function activateSession(){
  const rows=await api("/rest/v1/wiz_profiles?select=id,username,display_name,role,active,avatar,onboarding_seen_at&id=eq."+encodeURIComponent(session.user.id));
  profile=rows[0];
  if(!profile?.active||!["student","teacher","cashier","admin"].includes(profile.role)){await signOut();say(tr("This account is not enabled for WizWallet."),"error");return false;}
- setLocale(profile.role!=="student");help();$("greeting").textContent=(staffPortuguese?"Olá, ":"Hello, ")+profile.display_name+"!";$("roleLabel").textContent=tr(profile.role==="cashier"?"Reception":profile.role[0].toUpperCase()+profile.role.slice(1));
+ setLocale(profile.role!=="student");help();syncAppearance();$("greeting").textContent=(staffPortuguese?"Olá, ":"Hello, ")+profile.display_name+"!";$("roleLabel").textContent=tr(profile.role==="cashier"?"Reception":profile.role[0].toUpperCase()+profile.role.slice(1));
  renderOwnAvatar();$("openWizCard").hidden=profile.role!=="student";$("replayOnboarding").hidden=profile.role!=="student";
  $("login").hidden=true;$("dashboard").hidden=false;$("adminNav").hidden=false;showPage("wallet");return true;
 }
@@ -47,6 +47,7 @@ function resetPolish(){
  $("settingsName").textContent="";$("settingsUsername").textContent="";$("settingsAvatar").textContent="W$";$("settingsAvatar").style.background="";$("sessionInfo").textContent="";$("forgetSession").hidden=true;$("keepSession").checked=false;
 }
 function renderSettings(){
+ syncAppearance();
  const a=avatars.find(x=>x[0]===profile?.avatar);
  $("settingsAvatar").textContent=a?a[1]:(profile.display_name.slice(0,1).toUpperCase()||"W$");$("settingsAvatar").style.background=a?a[3]:"#dbeafe";
  $("settingsName").textContent=profile.display_name;$("settingsUsername").textContent="@"+profile.username;
@@ -68,20 +69,30 @@ function appendStudentOverview(host){
  }
  const earn=el("section",undefined,"panel overview-tile overview-earn");earn.append(el("h2","Every step counts"),el("p","Homework, revision, completed books and benchmarks can earn school rewards.","muted"),ptGuide("Tarefas, revisões, livros concluídos e benchmarks podem render recompensas, conforme as regras da escola."));grid.append(earn);host.append(grid);
 }
-const prefDefaults={font:"system",size:"normal",spacing:"normal",contrast:false,motion:false};
+const prefDefaults={font:"system",size:"normal",spacing:"normal",contrast:false,motion:false,palette:"default"};
 let reading={...prefDefaults};
-try{const saved=JSON.parse(localStorage.getItem(PREF_KEY)||"null");if(saved){for(const [key,values] of [["font",["system","verdana","arial"]],["size",["normal","large","larger"]],["spacing",["normal","roomy"]]])if(values.includes(saved[key]))reading[key]=saved[key];reading.contrast=saved.contrast===true;reading.motion=saved.motion===true;}}catch{}
-function applyReading(){
- const root=document.documentElement;root.dataset.font=reading.font;root.dataset.textSize=reading.size;root.dataset.spacing=reading.spacing;root.dataset.contrast=reading.contrast?"high":"normal";root.dataset.motion=reading.motion?"reduce":"normal";
- $("fontChoice").value=reading.font;$("textChoice").value=reading.size;$("spacingChoice").value=reading.spacing;$("contrastChoice").checked=reading.contrast;$("motionChoice").checked=reading.motion;
- try{localStorage.setItem(PREF_KEY,JSON.stringify(reading));}catch{}
+const readingFonts=["system","verdana","arial"],readingSizes=["normal","large","larger"],readingPalettes=["default","achromatopsia","deuteranopia","protanopia","tritanopia"];
+try{const saved=JSON.parse(localStorage.getItem(PREF_KEY)||"null");if(saved){for(const [key,values] of [["font",readingFonts],["size",readingSizes],["spacing",["normal","roomy"]],["palette",readingPalettes]])if(values.includes(saved[key]))reading[key]=saved[key];reading.contrast=saved.contrast===true;reading.motion=saved.motion===true;}}catch{}
+function appearanceRadio(name,value){for(const input of document.querySelectorAll('input[name="'+name+'"]'))input.checked=input.value===value;}
+function syncAppearance(){
+ appearanceRadio("themeChoice",themePref);appearanceRadio("paletteChoice",reading.palette);appearanceRadio("fontChoice",reading.font);
+ $("spacingToggle").checked=reading.spacing==="roomy";$("contrastChoice").checked=reading.contrast;$("motionChoice").checked=reading.motion;
+ const index=readingSizes.indexOf(reading.size);$("fontSmaller").disabled=index<=0;$("fontLarger").disabled=index>=readingSizes.length-1;$("appearanceSizeLabel").textContent=tr(["Standard","Large","Extra large"][index]);
 }
-for(const [id,k] of [["fontChoice","font"],["textChoice","size"],["spacingChoice","spacing"]])$(id).onchange=()=>{reading[k]=$(id).value;applyReading();};
+function applyReading(){
+ const root=document.documentElement;root.dataset.font=reading.font;root.dataset.textSize=reading.size;root.dataset.spacing=reading.spacing;root.dataset.contrast=reading.contrast?"high":"normal";root.dataset.motion=reading.motion?"reduce":"normal";root.dataset.palette=reading.palette;
+ syncAppearance();try{localStorage.setItem(PREF_KEY,JSON.stringify(reading));}catch{}
+}
+function setThemeChoice(value){if(!["light","dark","system"].includes(value))return;themePref=value;try{localStorage.setItem("wizwallet-theme",value);}catch{}applyTheme();syncAppearance();}
+for(const input of document.querySelectorAll('input[name="themeChoice"]'))input.onchange=()=>{if(input.checked)setThemeChoice(input.value);};
+for(const input of document.querySelectorAll('input[name="paletteChoice"]'))input.onchange=()=>{if(input.checked&&readingPalettes.includes(input.value)){reading.palette=input.value;applyReading();}};
+for(const input of document.querySelectorAll('input[name="fontChoice"]'))input.onchange=()=>{if(input.checked&&readingFonts.includes(input.value)){reading.font=input.value;applyReading();}};
+$("fontSmaller").onclick=()=>{reading.size=readingSizes[Math.max(0,readingSizes.indexOf(reading.size)-1)];applyReading();};
+$("fontLarger").onclick=()=>{reading.size=readingSizes[Math.min(readingSizes.length-1,readingSizes.indexOf(reading.size)+1)];applyReading();};
+$("spacingToggle").onchange=()=>{reading.spacing=$("spacingToggle").checked?"roomy":"normal";applyReading();};
 for(const [id,k] of [["contrastChoice","contrast"],["motionChoice","motion"]])$(id).onchange=()=>{reading[k]=$(id).checked;applyReading();};
-$("themeChoice").value=themePref??"system";
-$("themeChoice").onchange=()=>{themePref=$("themeChoice").value==="system"?null:$("themeChoice").value;try{if(themePref)localStorage.setItem("wizwallet-theme",themePref);else localStorage.removeItem("wizwallet-theme");}catch{}applyTheme();};
-$("theme").addEventListener("click",()=>$("themeChoice").value=themePref??"system");
-$("resetAppearance").onclick=()=>{reading={...prefDefaults};themePref=null;try{localStorage.removeItem("wizwallet-theme");}catch{}$("themeChoice").value="system";applyTheme();applyReading();};
+$("theme").addEventListener("click",syncAppearance);
+$("resetAppearance").onclick=()=>{reading={...prefDefaults};setThemeChoice("light");applyReading();};
 applyReading();
 const navPaths={supportTab:"M4 5h16v12H9l-5 4z M9 9h6 M9 13h4",playTab:"M7 8h10a4 4 0 0 1 4 4l1 5a2 2 0 0 1-3 2l-4-3H9l-4 3a2 2 0 0 1-3-2l1-5a4 4 0 0 1 4-4 M7 11v5 M4.5 13.5h5 M16 12h.1 M19 14h.1",walletTab:"M3 7h18v13H3z M3 7V4h14v3 M17 13h4",studentHistoryTab:"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",studentCardTab:"M3 5h18v14H3z M7 9h4v4H7z M14 10h4 M14 14h4",batchTab:"M4 6h16 M4 12h16 M4 18h10 M18 15v6 M15 18h6",usersTab:"M15 7a3 3 0 1 0-6 0 3 3 0 1 0 6 0 M5 20v-2a7 7 0 0 1 14 0v2",codesTab:"M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z M12 7v10",reportsTab:"M4 20V4 M4 20h16 M8 16v-5 M12 16V7 M16 16v-8 M20 16v-3",settingsTab:"M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2"};
 for(const [id,path] of Object.entries(navPaths)){const host=$(id).querySelector(".nav-icon"),ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),p=document.createElementNS(ns,"path");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");p.setAttribute("d",path);p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.8");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");svg.append(p);host.replaceChildren(svg);}
