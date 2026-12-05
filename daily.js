@@ -1,12 +1,12 @@
 "use strict";
-let dailyState=null,dailyPending=null,dailyDraft="";
+let dailyState=null,dailyPending=null,dailyDraft="",dailyHintOpen=false;
 function dailyMessage(en="",pt=""){$("dailyFeedback").textContent=en;$("dailyFeedbackPT").textContent=pt;}
-function resetDaily(){resetDailyRanking();dailyState=null;dailyPending=null;dailyDraft="";$("dailyGame").hidden=true;$("dailyBoard").replaceChildren();$("dailyKeys").replaceChildren();$("dailyResult").replaceChildren();$("dailyResult").hidden=true;dailyMessage();}
+function resetDaily(){resetDailyRanking();dailyState=null;dailyPending=null;dailyDraft="";dailyHintOpen=false;$("dailyGame").hidden=true;$("dailyBoard").replaceChildren();$("dailyKeys").replaceChildren();$("dailyResult").replaceChildren();$("dailyResult").hidden=true;dailyMessage();}
 function dailyDate(){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).filter(x=>x.type!=="literal").reduce((obj,x)=>(obj[x.type]=x.value,obj),{});}
 function localDailyDate(){const d=dailyDate();return d.year+"-"+d.month+"-"+d.day;}
 function dailySnapshot(data){
  if(!data||typeof data.day!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(data.day)||!Array.isArray(data.rows)||data.rows.length>6||!data.rows.every(x=>/^[A-Z]{5}$/.test(x.guess)&&Array.isArray(x.score)&&x.score.length===5&&x.score.every(n=>[0,1,2].includes(n)))||typeof data.done!=="boolean"||typeof data.won!=="boolean"||(data.done&&(!Array.isArray(data.answer)||data.answer.length!==4||!data.answer.every(x=>typeof x==="string"))))throw Error("Invalid puzzle response");
- dailyState=data;dailyDraft="";dailyPending=null;renderDaily();
+ if(dailyState?.day!==data.day)dailyHintOpen=false;dailyState=data;dailyDraft="";dailyPending=null;renderDaily();
 }
 function buildDailyKeys(){
  const host=$("dailyKeys");host.replaceChildren();
@@ -20,7 +20,7 @@ function renderDaily(){
  for(const b of $("dailyKeys").querySelectorAll("button")){const k=b.dataset.key,v=seen[k];b.className="word-key"+(v!==undefined?" "+wordLabels[v]:"")+(k.length>1?" word-key-wide":"");b.disabled=s.done||busy;b.setAttribute("aria-label",k==="Backspace"?"Delete letter":k==="Enter"?"Submit guess":k+(v!==undefined?", "+wordLabels[v]:""));}
  $("dailyKeys").hidden=s.done;
  const result=$("dailyResult");result.hidden=!s.done;result.replaceChildren();
- $("dailyRankingEntry").hidden=!s.done;
+ $("dailyRankingEntry").hidden=true;const hint=$("dailyHint"),hintText=$("dailyHintText");hint.hidden=s.done||typeof s.hint!=="string";hint.disabled=busy;hint.setAttribute("aria-expanded",String(dailyHintOpen&&!hint.hidden));hint.textContent=dailyHintOpen?"Hide hint":"Show hint";hintText.hidden=hint.hidden||!dailyHintOpen;hintText.textContent=hintText.hidden?"":s.hint;
  if(s.done){result.append(createWally(s.won?"celebrate":"encourage","wally-result"),el("h3",s.won?"Well done!":"Here's today's word"),el("strong",s.answer[0],"word-answer"),el("p",s.answer[1],"word-translation"),el("p",s.answer[2]),el("p",s.answer[3],"word-example"),el("p",s.won?"Solved in "+s.rows.length+" of 6 tries.":"You used all six tries.","muted"));}
 }
 async function openDaily(){
@@ -53,3 +53,6 @@ function dailyInput(k){
  if(k==="Backspace")dailyDraft=dailyDraft.slice(0,-1);else if(/^[A-Z]$/.test(k)&&dailyDraft.length<5)dailyDraft+=k;dailyMessage();renderDaily();if(/^[A-Z]$/.test(k))practiceEffect($("dailyBoard").children[dailyState.rows.length]?.children[dailyDraft.length-1],"game-letter-pop");
 }
 document.addEventListener("keydown",e=>{if(!dailyState||dailyState.done||busy||$("dailyGame").hidden||$("playPage").hidden||profile?.role!=="student"||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat||document.querySelector("dialog[open]")||e.target?.matches?.("input,select,textarea,[contenteditable=true]"))return;if(e.target?.matches?.("button")&&(e.key==="Enter"||e.key===" "))return;const k=e.key.length===1?e.key.toUpperCase():e.key;if(/^[A-Z]$/.test(k)||["Enter","Backspace"].includes(k)){e.preventDefault();dailyInput(k);}});
+
+$("dailyHint").onclick=()=>{if(busy||!dailyState||dailyState.done||typeof dailyState.hint!=="string")return;dailyHintOpen=!dailyHintOpen;renderDaily();};
+$("lobbyDailyRanking").onclick=$("quickDailyRanking").onclick=()=>$("openDailyRanking").click();
