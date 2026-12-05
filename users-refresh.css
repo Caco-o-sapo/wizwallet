@@ -25,3 +25,15 @@
 @media(max-width:650px){#usersPage .user-directory{padding:12px}#usersPage .user-directory>.form{grid-template-columns:minmax(0,1fr);gap:8px}#usersPage .user-choice{padding:10px;grid-template-columns:32px minmax(0,1fr)}#usersPage .user-choice-meta{font-size:.875rem}#usersPage .user-metrics .code-stat{padding:10px}#userDetailsDialog .user-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:340px){#usersPage #userDirectory{grid-template-columns:minmax(0,1fr)}}
 :root[data-text-size=larger] #usersPage #userDirectory,:root[data-text-size=larger] #usersPage .user-directory>.form{grid-template-columns:minmax(0,1fr)}
+
+/* V0.10.20.1 — focused account tabs */
+#userDetailsDialog .user-detail-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+#userDetailsDialog .user-detail-tabs button{min-width:0;min-height:44px;padding:7px 4px;font-size:.875rem;overflow-wrap:anywhere;border-radius:8px}
+#userDetailsDialog .user-detail-tabs button[aria-pressed=true]{background:var(--panel);border-color:var(--cyan);color:var(--cyan);font-weight:750}
+#userDetailsDialog .user-details>[hidden]{display:none!important}
+#userDetailsDialog .user-tab-pane{display:grid;gap:10px;min-width:0}
+#userDetailsDialog .user-tab-pane h3,#userDetailsDialog .user-tab-pane p{margin:0}
+#userDetailsDialog .user-recovery>.panel{margin:0;padding:12px;border:1px solid var(--line);border-radius:12px}
+#userDetailsDialog .user-tab-pane .workspace-records{max-height:45dvh;overflow:auto;overscroll-behavior:contain}
+#userDetailsDialog .user-profile .user-facts{margin-top:0}
+@media(max-width:520px){#userDetailsDialog .user-detail-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
