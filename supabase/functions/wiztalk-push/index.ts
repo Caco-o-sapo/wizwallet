@@ -6,9 +6,9 @@ Deno.serve(async(req)=>{
  if(!/^[a-f0-9]{64}$/.test(secret))return new Response(null,{status:403});
  async function rpc(action:string,data:Record<string,unknown>={}){
  const res=await fetch(base+"/rest/v1/rpc/wiz_talk_push_worker",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_action:action,p_secret:secret,p_data:data})});
- if(!res.ok)throw new Error("Worker RPC failed: "+res.status);return await res.json();
+ if(!res.ok){let code="unknown";try{code=String((await res.json()).code||"unknown").replace(/[^A-Za-z0-9_]/g,"");}catch{}throw new Error("Worker RPC failed: "+res.status+" "+code);}return await res.json();
  }
- let keys;try{keys=await rpc("init",webpush.generateVAPIDKeys());}catch{return new Response(null,{status:403});}
+ let keys;try{keys=await rpc("init",webpush.generateVAPIDKeys());}catch(e){console.error(String(e));return Response.json({ok:false,stage:"initialization",error:String(e).startsWith("Error: Worker RPC failed: ")?String(e):"internal"},{status:403});}
  try{
  webpush.setVapidDetails("https://wizwallet.pages.dev",keys.publicKey,keys.privateKey);
  const batch=await rpc("claim");let sent=0,expired=0,failed=0;
