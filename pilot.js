@@ -41,7 +41,7 @@ async function api(path,method="GET",body,token){
  if(!r.ok){const e=new Error("Request unsuccessful");e.status=r.status;try{e.detail=(await r.json()).message;}catch{}throw e;}
  return r.status===204?null:await r.json();
 }
-function clear(){resetAcademyHub();resetCheckout();resetStore();say();resetWorkspace();resetDaily();resetBookProfile();resetSupport();resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;setLocale(true);help();if($("staffGuideDialog").open)$("staffGuideDialog").close();selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
+function clear(){resetAcademyHub();resetCheckout();resetStore();say();resetWorkspace();resetDaily();resetBookProfile();resetSupport();resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;setLocale(true);help();selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
 function handle(e){if(e.status===401){clear();say(tr("Session expired or sign-in unsuccessful. Please sign in again."),"error");}else say(tr("Unable to complete the request. Check your connection or contact school staff."),"error");}
 const PT_PREF="wizwallet-pt-help";
 try{portuguese=localStorage.getItem(PT_PREF)==="on";}catch{}
@@ -198,20 +198,20 @@ $("refresh").onclick=async()=>{if(busy||!profile)return;if(pending){say(tr("Retr
 let generatedCodes=[];
 function showPage(page){
  const admin=profile?.role==="admin",student=profile?.role==="student",staff=admin||profile?.role==="teacher";
- const map={wallet:"walletPage",codes:"codesPage",users:"usersPage",batch:"batchPage",reports:"reportsPage",history:"studentHistoryPage",settings:"settingsPage",play:"playPage",support:"supportPage",store:"storePage",academy:"academyPage"};
- const allowed=["wallet","settings",...(["admin","teacher","cashier"].includes(profile?.role)?["academy"]:[]),...(student?["history","play","store"]:[]),...(["cashier","admin"].includes(profile?.role)?["store"]:[]),...(staff?["batch"]:[]),...(admin?["codes","users","reports","support"]:[])];
+ const map={wallet:"walletPage",codes:"codesPage",users:"usersPage",batch:"batchPage",reports:"reportsPage",history:"studentHistoryPage",settings:"settingsPage",play:"playPage",support:"supportPage",store:"storePage",academy:"academyPage",guide:"guidePage"};
+ const allowed=["wallet","settings",...(["admin","teacher","cashier"].includes(profile?.role)?["academy","guide"]:[]),...(student?["history","play","store"]:[]),...(["cashier","admin"].includes(profile?.role)?["store"]:[]),...(staff?["batch"]:[]),...(admin?["codes","users","reports","support"]:[])];
  if(!allowed.includes(page))page="wallet";
  for(const [name,id] of Object.entries(map))$(id).hidden=name!==page;
- const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",settings:"settingsTab",play:"playTab",support:"supportTab",store:"storeTab",academy:"academyTab"};
+ const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",settings:"settingsTab",play:"playTab",support:"supportTab",store:"storeTab",academy:"academyTab",guide:"guideTab"};
  for(const [name,id] of Object.entries(tabs)){$(id).hidden=!allowed.includes(name);$(id).setAttribute("aria-pressed",String(name===page));}
  $("studentCardTab").hidden=!student;
  $("walletTabLabel").textContent=student?"My wallet":tr("Wallet management");
  $("staffNavLabel").textContent=tr(admin?"ADMINISTRATION":student?"STUDENT AREA":staff?"TEACHER TOOLS":"SCHOOL STORE");
- $("dashboard").dataset.role=profile?.role??"";$("staffGuideCard").hidden=!profile||student;const guideTitle=$("staffGuideCard").querySelector("h2"),guideDesc=$("staffGuideCard").querySelector("p");guideTitle.textContent=profile?.role==="teacher"?"Como registrar recompensas":"Como registrar uma compra";guideDesc.textContent=profile?.role==="teacher"?"Aprenda a recompensar um aluno ou grupo.":"Encontre o aluno, informe o valor e confirme. Veja o exemplo antes de começar.";
+ $("dashboard").dataset.role=profile?.role??"";$("staffGuideCard").hidden=!profile||student;const guideTitle=$("staffGuideCard").querySelector("h2"),guideDesc=$("staffGuideCard").querySelector("p");guideTitle.textContent="Precisa de ajuda?";guideDesc.textContent="Consulte os procedimentos ou pratique antes de operar.";
  if(student)$("studentHistoryHost").append($("historyPanel"));else $("staffHistoryDrawer").append($("historyPanel"));
  $("staffGuideDrawer").hidden=!profile||student;$("staffHistoryDrawer").hidden=student||!selectedId;
  if(page==="settings"&&profile){renderSettings();$("adminSupportShortcut").hidden=!admin;}
- if(page==="academy")renderAcademyHub();
+ if(page==="academy")renderAcademyHub();if(page==="guide")renderGuidePage();
  renderMobileNav(page);
 }
 // Friendly codes encode to the existing enrollment protocol; the server still validates the hashed invitation.
