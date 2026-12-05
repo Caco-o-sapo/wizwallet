@@ -213,7 +213,7 @@ function showPage(page){
  $("staffGuideDrawer").hidden=!profile||student;$("staffHistoryDrawer").hidden=student||!selectedId;
  if(page==="settings"&&profile){renderSettings();$("adminSupportShortcut").hidden=!admin;}
  if(page==="academy")renderAcademyHub();if(page==="guide")renderGuidePage();
- renderMobileNav(page);
+ renderMobileNav(page);if(profile&&page!=="talk")setTimeout(()=>checkTalkUnread(),1200);
 }
 // Friendly codes encode to the existing enrollment protocol; the server still validates the hashed invitation.
 const inviteWords=["LUA","SOL","MAR","CUP","BOOK","STAR","FROG","BLUE","WAVE","LEAF","RAIN","MOON","TREE","BIRD","FISH","CAKE","SNOW","PARK","ROSE","MINT","LIME","PEAR","PLUM","WIND","BOAT","BELL","DESK","KITE","SAND","GOLD","BEAN","POND"],inviteAlphabet="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
