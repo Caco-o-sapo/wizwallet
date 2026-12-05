@@ -52,3 +52,5 @@ Private pilot, fictional accounts only. A feature implemented in code is not nec
 No real money or transfers. No personal email required for students. Keep credentials and invitation codes private. Only authorized school staff manage accounts; no production data until school approval and security review.
 
 - V0.9.11 — Navigation Refresh: grouped collapsible desktop sidebar, role-specific mobile navigation and More menu (including student history and WizCard), compact workspace tabs. Existing page handlers and role gates retained. Browser/device and accessibility regression tests pending.
+
+- V0.9.17: teachers may consult visible store products and stock and perform catalog checkout with automatic stock deduction. Catalog administration, manual stock adjustments and manual purchases remain cashier/admin only; reversals admin only. Browser and full end-to-end verification pending.
