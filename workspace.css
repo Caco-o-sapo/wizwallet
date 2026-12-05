@@ -39,3 +39,27 @@
 .pilot .wallet-workspace .student-results,.pilot #userDirectory,.pilot #batchDirectory{max-height:none;overflow:visible}
 .directory-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:12px;margin-top:10px;border-top:1px solid var(--line)}.directory-pager[hidden]{display:none!important}.directory-pager .quiet{min-height:44px;padding:8px 12px}.directory-pager .muted{font-size:.8em;text-align:center;flex:1 1 90px}.directory-selection-note{font-size:.8em;line-height:1.5;margin-top:10px}
 @media(max-width:480px){.directory-pager .quiet{padding:8px;font-size:.8em}.directory-pager .muted{flex-basis:75px}}
+
+/* Student home: equal-height, compact dashboard tiles instead of stacked banners. */
+#dashboard[data-role=student] #wallet .student-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;align-items:stretch}
+#dashboard[data-role=student] .student-home-grid>.panel{margin:0!important;min-width:0;min-height:0;padding:16px!important;display:flex;flex-direction:column;align-items:stretch;gap:7px;grid-column:auto;background:var(--panel);border:1px solid var(--line)}
+#dashboard[data-role=student] .student-home-grid h2,#dashboard[data-role=student] .student-home-grid h3{font-size:1rem;line-height:1.3;margin:0;overflow-wrap:anywhere}
+#dashboard[data-role=student] .student-home-grid p{margin:0;line-height:1.4;font-size:.83em;overflow-wrap:anywhere}
+.home-shortcut-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--cyan);font-size:18px;font-weight:800}
+#dashboard[data-role=student] .student-home-grid .quiet{align-self:start;margin-top:auto;min-height:44px;max-width:100%;white-space:normal;text-align:center;padding:8px 12px}
+#dashboard[data-role=student] .student-home-grid .wallet-tour-card{position:relative}
+.student-home-grid .wallet-tour-mascot{width:58px;align-self:flex-start;height:34px;display:flex;align-items:center}
+.student-home-grid .wallet-tour-copy{display:flex;flex-direction:column;gap:7px;flex:1}
+.student-home-grid .wallet-tour-copy>.eyebrow{display:none}
+#dashboard[data-role=student] .student-home-grid .book-overview{border-left:1px solid var(--line)}
+@media(max-width:900px){#dashboard[data-role=student] #wallet .student-home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+@media(max-width:600px){
+ #dashboard[data-role=student] .student-home-grid>.panel{padding:11px!important;gap:5px}
+ #dashboard[data-role=student] .student-home-grid h2,#dashboard[data-role=student] .student-home-grid h3{font-size:.94rem}
+ #dashboard[data-role=student] .student-home-grid .quiet{width:100%;padding:7px 4px;font-size:.8em}
+ .home-shortcut-icon{width:29px;height:29px;font-size:15px}
+ .student-home-grid .wallet-tour-mascot{width:47px;height:29px}
+ .student-home-grid .wallet-tour-copy{gap:5px}
+}
+@media(max-width:300px){#dashboard[data-role=student] #wallet .student-home-grid{grid-template-columns:minmax(0,1fr)}}
+:root[data-text-size=larger] #dashboard[data-role=student] #wallet .student-home-grid{grid-template-columns:minmax(0,1fr)}
