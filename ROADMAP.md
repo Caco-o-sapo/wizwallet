@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.4 — WizCard Refresh**
+**Current implementation milestone: V0.10.5 — Wally's Guided Tour**
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -17,6 +17,8 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 | P2 | Further learning and UX improvements based on pilot feedback | Backlog |
 
 ## Release milestones
+
+- **V0.10.5 (implemented):** eight-step bilingual student onboarding with Wally and updated module introductions. Browser acceptance pending.
 
 - **V0.10.4 (implemented):** refreshed WizCard design with Wally, dedicated QR and manual ID area, and wallet-only entry point. Visual and scanner regression tests pending.
 
@@ -95,6 +97,10 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.4 — WizCard Refresh
 
 - Responsive student identification card redesign, with Wally, clearer holder identity, isolated white QR area and integrated copy control. Removed duplicate desktop/mobile navigation entry; wallet button retained. QR generation, staff lookup and backend authorization unchanged. Browser/device and scanner regression tests pending.
+
+### V0.10.5 — Wally's Guided Tour
+
+- Eight-step student tour: welcome, avatar, book, WizDollars, WizStore, WizPlay, WizTalk and WizCard. Bilingual guidance, contextual mascot illustrations, module previews, adaptive progress segments and sticky mobile navigation. Existing optional profile choices, skip/replay and onboarding RPC retained; save failures remain retryable. No forced repeat for existing students. Browser/device and save-flow tests pending.
 
 ## Product decisions and safeguards
 
