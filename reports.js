@@ -2,7 +2,7 @@
 let reportPage=1,reportTotal=0,reportFilters=null;
 const reportDefaults=()=>({p_from:null,p_to:null,p_category:"all",p_direction:"all",p_search:""});
 function resetReports(){
- resetReversal();
+ resetReversal();for(const id of ["reportEntryDialog","reportFilterDrawer"])if($(id).open)$(id).close();
  reportPage=1;reportTotal=0;reportFilters=null;$("reportsFilter").reset();
  for(const id of ["reportGlobal","reportMetrics","reportDaily","reportCategories","reportRows"])$(id).replaceChildren();
  $("reportCount").textContent="—";$("reportPageLabel").textContent=tr("Page 1");$("reportPrev").disabled=true;$("reportNext").disabled=true;$("reportFilterLabel").textContent=tr("All dates · All transactions");
@@ -41,13 +41,16 @@ function renderReport(data,filters,page){
  const t=data.totals;reportTotal=Number(t.count);reportPage=page;reportFilters=filters;
  $("reportGlobal").replaceChildren(reportMetric("WizDollars in circulation",money(data.circulation),"total","All balances, including inactive accounts"),reportMetric("Active students",data.active_students,"available","Current school total"));
  $("reportMetrics").replaceChildren(reportMetric("Gross credits",money(t.credited),"available","Includes positive corrections"),reportMetric("Gross debits",money(t.debited),"expired","Includes negative corrections"),reportMetric("Gross store purchases",money(t.store_spent),"total","Before reversals"),reportMetric("Transactions",t.count,"total",t.students+" students · "+t.batches+" batches"),reportMetric("Reversals",t.reversals??0,"total",(staffPortuguese?"Correção líquida: ":"Net correction: ")+money(t.reversal_net??0)));
- const desc=[filters.p_from||filters.p_to?(filters.p_from||"Start")+" to "+(filters.p_to||"Today"):"All dates",filters.p_category==="all"?"All categories":filters.p_category,filters.p_direction==="all"?"All directions":filters.p_direction];if(filters.p_search)desc.push("Search: "+filters.p_search);$("reportFilterLabel").textContent=desc.join(" · ");
+ const desc=[filters.p_from||filters.p_to?(filters.p_from||"Start")+" to "+(filters.p_to||"Today"):"All dates",filters.p_category==="all"?"All categories":filters.p_category,filters.p_direction==="all"?"All directions":filters.p_direction];if(filters.p_search)desc.push("Search: "+filters.p_search);$("reportFilterLabel").textContent=staffPortuguese?[filters.p_from||filters.p_to?(filters.p_from||"Início")+" até "+(filters.p_to||"Hoje"):"Todo o período",filters.p_category==="all"?"Todas as categorias":tr(filters.p_category),filters.p_direction==="all"?"Entradas e saídas":filters.p_direction==="credit"?"Entradas":"Saídas",...(filters.p_search?["Busca: "+filters.p_search]:[])].join(" · "):desc.join(" · ");
  renderDaily(data.daily??[]);renderCategories(data.categories??[]);
  const host=$("reportRows");host.replaceChildren();
  for(const r of data.rows??[]){
- const row=el("article",undefined,"report-entry"),left=el("div",undefined,"report-entry-main"),header=el("div",undefined,"row report-entry-heading"),right=el("div",undefined,"report-entry-side");
- header.append(el("strong",tr(r.category)),el("span",tr(r.amount>0?"Credit":"Debit"),"invite-badge "+(r.amount>0?"available":"revoked")));left.append(header,el("p",r.student_name+" (@"+r.student_username+")","report-student"),el("p",(staffPortuguese?"Por ":"By ")+r.actor_name+" (@"+r.actor_username+")","muted"));if(r.note)left.append(el("p",r.note,"muted"));if(r.batch_id)left.append(el("small",(staffPortuguese?"Lote ":"Batch ")+r.batch_id.slice(0,8),"muted"));if(r.reversed)left.append(el("span",tr("Reversed"),"reversal-marker"));if(r.reversal_of)left.append(el("small",(staffPortuguese?"Corrige movimentação ":"Corrects transaction ")+r.reversal_of.slice(0,8),"muted"));left.append(el("small","ID "+r.id.slice(0,8),"muted"));
- right.append(el("strong",(r.amount>0?"+":"−")+money(Math.abs(r.amount)),r.amount>0?"report-credit":"report-debit"),el("small",dateText(r.created_at),"muted"));if(!r.reversal_of&&!r.reversed&&r.student_active){const undo=el("button",tr("Reverse"),"quiet reversal-button");undo.type="button";undo.onclick=()=>openReversal(r);right.append(undo);}row.append(left,right);host.append(row);
+ const row=el("article",undefined,"report-entry report-compact-entry"),student=el("div",undefined,"report-person"),category=el("div",undefined,"report-kind"),amount=el("div",undefined,"report-value"),actions=el("div",undefined,"report-row-actions");
+ student.append(el("strong",r.student_name),el("small","@"+r.student_username,"muted"));
+ category.append(el("strong",tr(r.category)),el("small",dateText(r.created_at),"muted"));
+ amount.append(el("strong",(r.amount>0?"+":"−")+money(Math.abs(r.amount)),r.amount>0?"report-credit":"report-debit"));
+ if(r.reversed)amount.append(el("small",tr("Reversed"),"reversal-marker"));else if(r.reversal_of)amount.append(el("small","Correção","muted"));
+ const detail=el("button","Detalhes →","quiet");detail.type="button";detail.onclick=()=>openReportEntry(r);actions.append(detail);row.append(student,category,amount,actions);host.append(row);
  }
  if(!host.childElementCount)host.append(el("p",tr("No matching transactions."),"muted"));
  const pages=Math.max(1,Math.ceil(reportTotal/25));$("reportCount").textContent=reportTotal+(staffPortuguese?" registros":" records");$("reportPageLabel").textContent=(staffPortuguese?"Página ":"Page ")+page+(staffPortuguese?" de ":" of ")+pages;$("reportPrev").disabled=page<=1;$("reportNext").disabled=page>=pages;
@@ -63,8 +66,8 @@ async function fetchReport(page=1,filters=reportFilters??reportDefaults()){
 }
 $("reportsTab").onclick=()=>{if(!busy&&profile?.role==="admin"){showPage("reports");fetchReport(reportPage);}};
 $("reportsRefresh").onclick=()=>fetchReport(reportPage);
-$("reportsFilter").onsubmit=e=>{e.preventDefault();const f=readReportFilters();if(f)fetchReport(1,f);};
-$("reportReset").onclick=()=>{if(busy)return;$("reportsFilter").reset();fetchReport(1,reportDefaults());};
+$("reportsFilter").onsubmit=e=>{e.preventDefault();const f=readReportFilters();if(f&&!busy){$("reportFilterDrawer").close();fetchReport(1,f);}};
+$("reportReset").onclick=()=>{if(busy)return;$("reportsFilter").reset();$("reportFilterDrawer").close();fetchReport(1,reportDefaults());};
 $("reportPrev").onclick=()=>{if(reportPage>1)fetchReport(reportPage-1);};
 $("reportNext").onclick=()=>{if(reportPage<Math.ceil(reportTotal/25))fetchReport(reportPage+1);};
 
@@ -111,3 +114,17 @@ $("reversalForm").onsubmit=async e=>{
  }finally{busy=false;for(const id of ["confirmReversal","cancelReversal","closeReversal","reverseReason"])$(id).disabled=false;}
  if(completed&&profile===who)await fetchReport(reportPage);
 };
+
+$("openReportFilters").onclick=()=>{if(!busy&&profile?.role==="admin")$("reportFilterDrawer").showModal();};
+$("closeReportFilters").onclick=()=>$("reportFilterDrawer").close();
+$("reportQuickRefresh").onclick=()=>fetchReport(reportPage);
+function openReportEntry(r){
+ if(busy||profile?.role!=="admin")return;
+ const dialog=$("reportEntryDialog"),body=$("reportEntryBody");body.replaceChildren();
+ const facts=el("dl",undefined,"report-entry-facts");
+ for(const [k,v] of [["Aluno",r.student_name+" (@"+r.student_username+")"],["Categoria",tr(r.category)],["Valor",signedPoints(r.amount)],["Data",dateText(r.created_at)],["Registrado por",r.actor_name+" (@"+r.actor_username+")"],["Observação",r.note||"—"],["Lote",r.batch_id||"—"],["Situação",r.reversed?"Estornado":r.reversal_of?"Correção":"Registrado"],["Movimentação original",r.reversal_of||"—"],["ID",r.id]])facts.append(el("dt",k),el("dd",v));
+ body.append(facts);
+ if(!r.reversal_of&&!r.reversed&&r.student_active){const undo=el("button",tr("Reverse"),"quiet reversal-button");undo.type="button";undo.onclick=()=>{dialog.close();openReversal(r);};body.append(undo);}
+ dialog.showModal();
+}
+$("closeReportEntry").onclick=()=>$("reportEntryDialog").close();
