@@ -48,3 +48,5 @@
 :root[data-text-size=larger] .onboard-art{flex-wrap:wrap}
 :root[data-text-size=larger] .onboard-module-preview{flex-basis:100%;max-width:none}
 :root[data-contrast=high] .onboard-art:after{display:none}
+
+.pilot .wallet-tour-card{display:flex;align-items:center;gap:14px;padding:14px}.wallet-tour-mascot{width:100px;flex:none}.wallet-tour-copy{min-width:0;flex:1;display:grid;gap:5px}.wallet-tour-copy h3,.wallet-tour-copy p{margin:0}.wallet-tour-copy button{justify-self:start;min-height:44px;max-width:100%;white-space:normal}@media(max-width:440px){.pilot .wallet-tour-card{gap:8px;padding:12px}.wallet-tour-mascot{width:72px}}
