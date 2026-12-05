@@ -1,3 +1,6 @@
+@font-face{font-family:"Open Sans";src:url("assets/fonts/open-sans.ttf") format("truetype");font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sans";src:url("assets/fonts/open-sans-italic.ttf") format("truetype");font-weight:300 800;font-style:italic;font-display:swap}
+:root:not([data-font]),:root[data-font=system]{font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 /* V0.10.11 — readable defaults, without requiring accessibility opt-in. */
 :root{--read-small:.875rem;--read-body:1rem;--read-label:.9375rem}
 :root[data-text-size=large]{font-size:112.5%}
@@ -50,3 +53,11 @@ body,:root[data-text-size=large] body,:root[data-text-size=larger] body{font-siz
  .pilot .workspace-choice{min-width:0}
 }
 :root[data-text-size=larger] .pilot .mobile-nav-option{font-size:.75rem}
+
+/* Wizard-inspired hierarchy, while protecting instructional text and user names. */
+.pilot :is(h1,h2,h3){font-weight:750;letter-spacing:-.025em}
+.pilot :is(.page-heading h1,.codes-heading h1,.batch-hero h1,.reports-hero h1,.feature-banner h1,.talk-masthead h1,.guide-hero h1,.academy-hub-hero h1,.student-home-grid h2,.official-resources-head h2){text-transform:uppercase;font-weight:800;letter-spacing:.015em}
+.pilot :is(.eyebrow,.hero-label,.nav-group-heading,.nav-label){font-weight:750;text-transform:uppercase;letter-spacing:.055em}
+.pilot :is(.primary,.quiet,.wizcard-wallet-button,.install-promo-button,.mobile-nav-option){font-weight:650}
+.pilot :is(.pt-guide,.onboard-pt,.word-example){font-style:italic;font-weight:400}
+.pilot :is(.talk-prompt-hero h2,.talk-body,.word-example,.sentence-token,.memory-card-text,.dashboard-hero h1,#settingsName,#wizCardName){text-transform:none}
