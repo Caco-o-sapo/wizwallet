@@ -2,6 +2,14 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.21 — Staff Workspace Refresh
+
+- Focused staff wallets, staged group rewards, report filter modal and compact transaction records with detail dialogs. Existing backend rules preserved; browser validation pending.
+
+## V0.10.20.1 — Account Management Tabs
+
+- Separate profile, security, movements and audit tabs. Recovery issuance configuration unchanged.
+
 ## V0.10.20 — User Management Refresh
 
 - Responsive user directory, focused account dialog and lazy history/recovery sections. Existing admin-only authorization and confirmation flows preserved. Browser validation pending.
