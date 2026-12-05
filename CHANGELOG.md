@@ -1,0 +1,67 @@
+# Changelog
+
+Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
+
+## V0.10.2 — Notifications & Learning Support
+
+### Added
+- Three individually curated English–Brazilian Portuguese vocabulary entries for each of 365 daily prompts (1,095 entries).
+- Question-pattern sentence starters and fallback support for manually published questions.
+- Per-account/browser unread question indicator across desktop and mobile navigation.
+- Optional per-device daily Web Push enrollment and cancellation controls.
+- Service worker notification handling and WizTalk deep links.
+- Server-side dispatcher, private subscription records, protected VAPID keys and scheduled delivery with retry limits.
+
+### Verified / pending
+- Prompt/vocabulary coverage checked; push service initialization returned HTTP 200 with no subscribed devices.
+- Daily question and notification Cron jobs confirmed active.
+- Actual notification delivery, device permissions, unsubscribe behavior, authenticated browser regression and security acceptance remain pending.
+
+## V0.10.1 — Community Engagement
+- Expanded the bank to 365 unique prompts across 15 categories, all translated into Brazilian Portuguese; database counts verified.
+- Teacher's Pick for approved answers and private participation streaks based on consecutive days with approved answers.
+- No competitive community ranking or WizDollar rewards.
+
+## V0.10.0.1 — WizTalk Layout Refresh
+- Two-column responsive conversation workspace, separate community feed, improved composer and Portuguese learning help.
+- Translated the first 150 prompts.
+
+## V0.10.0 — WizTalk Community Update
+- Moderated shared daily English questions, automatic publication at 08:00 São Paulo and manual publishing for teachers/admins.
+- Initial 150 prompts across 15 topics; unused-question tracking and topic variation.
+- One answer per participant per day, staff approval, daily aliases, positive reactions, reporting, withdrawal and paginated recent archive.
+- Admin automation control; no wallet rewards, private messages or media attachments.
+
+## V0.9.17.2 — Directory Pagination
+- Eight-record client-side pages for wallet, group rewards and account management.
+- Preserve batch selection between pages and search across loaded records; server-side scaling remains planned.
+
+## V0.9.17.1 — Wallet Action Polish
+- Compact reward/purchase selector shared by teachers and administrators.
+
+## V0.9.17 — Teacher Store Access
+- Teachers can view visible catalog items and stock, and perform catalog checkout.
+- Cashier/admin retain catalog management, stock adjustment and manual purchase access; admin-only reversals.
+- SQL role checks passed; real checkout workflow tests pending.
+
+## V0.9.16–V0.9.16.4 — Academy & Staff Help
+- Twelve staff practice lessons, role tracks, guided and quick practice, local progress.
+- Integrated Academy course layout and searchable role-aware Staff Help Center.
+- Training remains simulated and separate from real balances.
+
+## V0.9.15–V0.9.15.1 — WizPlay Expansion
+- WizMatch English–Portuguese memory pairs and WizBuilder example sentence reconstruction.
+- Compact book selection alongside WizWord and WizWord Daily.
+
+## V0.9.13–V0.9.14 — Sessions & Installation
+- Optional remembered student sessions on personal devices, up to seven days on compatible browsers.
+- Device-specific PWA installation guidance and prominent shortcuts.
+- Session and device acceptance tests pending.
+
+## V0.9.11–V0.9.12 — Navigation Refresh
+- Grouped desktop sidebar, account footer, breadcrumbs, responsive role navigation and layout refinements.
+- Removed the visible pilot banner; pre-release restrictions remain in force.
+
+## V0.1–V0.9.10.2 — Foundations
+- Authentication, invitation enrollment, wallet ledger, individual and batch rewards, account administration, WizCard, WizPlay, WizProfile, reporting, support, PWA, accessibility preferences, school catalog and atomic stock-linked checkout.
+- See [implementation history](ROADMAP.md#implementation-history) for detailed milestones and verification limitations.
