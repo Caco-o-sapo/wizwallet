@@ -8,7 +8,7 @@
 
 A digital school rewards wallet, physical school store companion, English practice hub and moderated school community.
 
-[![Version](https://img.shields.io/badge/version-0.10.8-142e4b?style=flat-square)](ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-0.10.9-142e4b?style=flat-square)](ROADMAP.md)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-087da9?style=flat-square)](https://wizwallet.pages.dev)
 [![Backend](https://img.shields.io/badge/backend-Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
 [![Status](https://img.shields.io/badge/status-Pre--release-eabf55?style=flat-square)](ROADMAP.md)
@@ -50,7 +50,7 @@ Learning doesn't have to end when class is over.
 | **WizMatch** | Flip cards and match English words with their Portuguese meanings. |
 | **WizBuilder** | Arrange word tiles to reconstruct complete English example sentences. |
 
-Practice collections include general English at three difficulty levels, Wizard W2–W12, Pre-Teens and Teens 2–8 (even-numbered volumes). Collections are book-inspired, not official glossaries. Games do not award WizDollars. Free-practice game scores are temporary; the daily challenge has separate saved progress.
+Practice collections include general English at three difficulty levels, Wizard W2–W12, Pre-Teens and Teens 2–8 (even-numbered volumes). Collections are book-inspired, not official glossaries. WizMatch and WizBuilder include 500 book-collection vocabulary placements after deduplication (275 supplementary original entries added); WizWord retains its five-letter pools. Free practice uses separate per-game/per-collection local rotation cycles and animated feedback. Games do not award WizDollars. Free-practice game scores are temporary; the daily challenge has separate saved progress.
 
 ## WizTalk
 
