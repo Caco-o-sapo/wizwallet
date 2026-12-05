@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.11 — Readability & Accessibility Update
+**Current implementation milestone: V0.10.12 — Wizard Typography
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -137,6 +137,10 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.11 — Readability & Accessibility Update
 
 - Shared typography stylesheet loaded after module styles; larger default body, supporting text, labels, buttons and game instructions, clearer light-theme secondary text and scalable font preferences. Responsive card grids retained. Visual regression, zoom and contrast acceptance pending; no backend changes.
+
+### V0.10.12 — Wizard Typography
+
+- Self-host Open Sans variable normal and italic fonts under SIL OFL. Bold uppercase module headings, sentence-case instructions and names, italic supplementary guidance; preserve font overrides and readability scale. Browser font loading and layout acceptance pending.
 
 ## Product decisions and safeguards
 
