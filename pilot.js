@@ -102,12 +102,13 @@ function renderDirectory(balances){
  const search=el("input");Object.assign(search,{type:"search",placeholder:tr("Search name or username…"),value:searchTerm,autocomplete:"off"});
  const f=el("div",undefined,"spaced");field(f,tr("Find a student"),search,"Busque pelo nome ou usuário");section.append(f);
  const results=el("div",undefined,"student-results spaced");section.append(results);
- const count=el("p","","muted spaced");count.setAttribute("aria-live","polite");section.append(count);
+ const count=el("p","","muted spaced"),pager=el("div");let page=1;count.setAttribute("aria-live","polite");section.append(count,pager);
  function draw(){
  results.replaceChildren();const found=balances.filter(b=>fold(b.display_name+" "+b.username).includes(fold(search.value.trim())));
  count.textContent=found.length+(staffPortuguese?" de ":" of ")+balances.length+(staffPortuguese?" alunos":" students");
  if(!found.length)results.append(el("p",tr("No matching students."),"muted"));
- for(const b of found){
+ const paged=directoryPage(found,page);page=paged.page;directoryPager(pager,paged,n=>{page=n;draw();});
+ for(const b of paged.rows){
  const button=el("button",undefined,"student-option");button.type="button";button.setAttribute("aria-pressed",String(selectedId===b.id));
  const avatar=el("span",b.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name");
  name.append(el("strong",b.display_name),el("small","@"+b.username,"muted"));
@@ -116,7 +117,7 @@ function renderDirectory(balances){
  results.append(button);
  }
  }
- search.oninput=()=>{searchTerm=search.value;draw();};draw();$("wallet").append(section);
+ search.oninput=()=>{searchTerm=search.value;page=1;draw();};draw();$("wallet").append(section);
 }
 async function showSelected(balances){
  const b=balances.find(x=>x.id===selectedId);
