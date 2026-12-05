@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.16 — WizPlay Collection Library
+**Current implementation milestone: V0.10.17 — Settings Redesign
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -145,6 +145,10 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.16 — WizPlay Collection Library
 
 - Centered collection picker, larger book covers, numbered selection steps, contextual Wally, responsive book grid and game-specific start labels. Existing vocabulary pools and accessibility controls preserved. Browser acceptance pending.
+
+### V0.10.17 — Settings Redesign
+
+- Six task-oriented settings categories: profile, security, appearance, reading/accessibility, help, and app/device. Responsive navigation with desktop sidebar and mobile grid, preserved existing controls, staff translations and sign-out shortcut. Browser and role-specific acceptance pending.
 
 ## Product decisions and safeguards
 
