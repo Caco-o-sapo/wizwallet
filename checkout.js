@@ -10,7 +10,7 @@ function resetCheckout(){
 function checkoutPanel(b){
  const card=el("section",undefined,"panel action-card purchase-card"),open=storeButton("Selecionar produtos →",()=>openCheckout(b),"primary purchase-button");
  card.append(el("h2","Registrar compra"),el("p","Selecione os produtos para descontar os pontos e dar baixa no estoque juntos.","muted"),open);
- const manual=el("details",undefined,"workspace-disclosure spaced");manual.append(el("summary","Compra manual (exceção)"),el("p","Use somente para itens fora do catálogo. Não movimenta estoque.","muted"),actionForm(b,true));card.append(manual);
+ const manual=el("details",undefined,"workspace-disclosure spaced");manual.append(el("summary","Compra manual (exceção)"),el("p","Use somente para itens fora do catálogo. Não movimenta estoque.","muted"),actionForm(b,true));if(storeStaff())card.append(manual);
  if(pending?.checkout&&pending.payload.p_student===b.id){open.textContent="Conferir compra pendente →";manual.hidden=true;}
  return card;
 }
@@ -40,7 +40,7 @@ function checkoutRender(){
  if(!locked&&remaining<0)$("checkoutFeedback").textContent="Saldo insuficiente.";
 }
 async function openCheckout(b){
- if(busy||!storeStaff()||selectedId!==b.id||document.querySelector("dialog[open]"))return;
+ if(busy||!storeSeller()||selectedId!==b.id||document.querySelector("dialog[open]"))return;
  if(batchPending||pending&&(!pending.checkout||pending.payload.p_student!==b.id)){say("Resolva a movimentação pendente primeiro.","warning");return;}
  checkoutStudent=b;checkoutRows=[];checkoutCart.clear();checkoutReview=false;$("checkoutSearch").value="";$("checkoutFeedback").textContent="";
  if(pending?.checkout){checkoutStudent=pending.student;checkoutCart=new Map(pending.cart.map(x=>[x.product.id,x]));checkoutReview=true;}
@@ -57,7 +57,7 @@ $("checkoutDialog").addEventListener("cancel",e=>{if(busy)e.preventDefault();});
 $("checkoutDialog").addEventListener("close",()=>{checkoutStudent=null;checkoutRows=[];checkoutCart.clear();checkoutReview=false;$("checkoutFeedback").textContent="";});
 $("checkoutBack").onclick=()=>{if(!busy&&!pending){checkoutReview=false;$("checkoutFeedback").textContent="";checkoutRender();}};
 $("checkoutConfirm").onclick=async()=>{
- if(busy||!storeStaff()||!checkoutStudent||selectedId!==checkoutStudent.id||!$("checkoutDialog").open)return;
+ if(busy||!storeSeller()||!checkoutStudent||selectedId!==checkoutStudent.id||!$("checkoutDialog").open)return;
  if(batchPending||pending&&!pending.checkout)return;
  const total=checkoutSum();
  if(!checkoutCart.size||(!pending&&(total>Number(checkoutStudent.balance)||total>1000000)))return;
