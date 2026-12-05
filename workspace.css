@@ -24,3 +24,13 @@
 .pilot :is(#settingsSections,#codesSections,#reportSections,.store-views) .workspace-choice small{display:none}
 .pilot :is(#settingsSections,#codesSections,#reportSections,.store-views) .workspace-icon{width:25px;height:25px;font-size:15px;background:transparent;color:inherit;border:0}
 :root[data-contrast=high] .pilot .workspace-choice[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-2px}
+
+/* V0.9.17.1: focused wallet action selector for teachers and administrators. */
+.wallet-action-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:5px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.wallet-action-switch .workspace-choice{min-height:64px;border-color:transparent;background:transparent;box-shadow:none;padding:10px;align-items:center;flex-direction:row}
+.wallet-action-switch .workspace-choice[aria-pressed=true]{background:var(--panel);border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+.wallet-action-switch .workspace-choice:first-child .workspace-icon{color:#08764d}.wallet-action-switch .workspace-choice:last-child .workspace-icon{color:#b82335}
+.wallet-action-switch .workspace-choice:first-child[aria-pressed=true] .workspace-icon{background:#08764d;color:white}.wallet-action-switch .workspace-choice:last-child[aria-pressed=true] .workspace-icon{background:#b82335;color:white}
+:root[data-contrast=high] .wallet-action-switch .workspace-choice[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-2px}
+@media(max-width:480px){.wallet-action-switch .workspace-choice{flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:5px}.wallet-action-switch .workspace-choice small{display:none}}
+:root[data-text-size=larger] .wallet-action-switch{grid-template-columns:minmax(0,1fr)}
