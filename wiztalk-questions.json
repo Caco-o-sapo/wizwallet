@@ -2,2041 +2,7151 @@
   {
     "category": "Daily Life",
     "question": "What do you like to do in the morning?",
-    "translation": "O que você gosta de fazer de manhã?"
+    "translation": "O que você gosta de fazer de manhã?",
+    "vocabulary": [
+      [
+        "wake up",
+        "acordar"
+      ],
+      [
+        "brush my teeth",
+        "escovar os dentes"
+      ],
+      [
+        "have breakfast",
+        "tomar café da manhã"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What is your favorite day of the week?",
-    "translation": "Qual é seu dia favorito da semana?"
+    "translation": "Qual é seu dia favorito da semana?",
+    "vocabulary": [
+      [
+        "Monday",
+        "segunda-feira"
+      ],
+      [
+        "Saturday",
+        "sábado"
+      ],
+      [
+        "weekend",
+        "fim de semana"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "Do you like rainy days?",
-    "translation": "Você gosta de dias chuvosos?"
+    "translation": "Você gosta de dias chuvosos?",
+    "vocabulary": [
+      [
+        "rain",
+        "chuva"
+      ],
+      [
+        "umbrella",
+        "guarda-chuva"
+      ],
+      [
+        "stay inside",
+        "ficar dentro de casa"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What makes a day good?",
-    "translation": "O que torna um dia bom?"
+    "translation": "O que torna um dia bom?",
+    "vocabulary": [
+      [
+        "sunshine",
+        "sol"
+      ],
+      [
+        "good news",
+        "boas notícias"
+      ],
+      [
+        "free time",
+        "tempo livre"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What do you do to relax?",
-    "translation": "O que você faz para relaxar?"
+    "translation": "O que você faz para relaxar?",
+    "vocabulary": [
+      [
+        "rest",
+        "descansar"
+      ],
+      [
+        "listen to music",
+        "ouvir música"
+      ],
+      [
+        "take a walk",
+        "fazer uma caminhada"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "Do you prefer mornings or evenings?",
-    "translation": "Você prefere manhãs ou noites?"
+    "translation": "Você prefere manhãs ou noites?",
+    "vocabulary": [
+      [
+        "morning",
+        "manhã"
+      ],
+      [
+        "evening",
+        "noite"
+      ],
+      [
+        "wake up early",
+        "acordar cedo"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What is your favorite thing about weekends?",
-    "translation": "O que você mais gosta nos fins de semana?"
+    "translation": "O que você mais gosta nos fins de semana?",
+    "vocabulary": [
+      [
+        "sleep in",
+        "dormir até mais tarde"
+      ],
+      [
+        "day off",
+        "dia de folga"
+      ],
+      [
+        "free time",
+        "tempo livre"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What small thing makes you smile?",
-    "translation": "Que pequena coisa faz você sorrir?"
+    "translation": "Que pequena coisa faz você sorrir?",
+    "vocabulary": [
+      [
+        "a joke",
+        "uma piada"
+      ],
+      [
+        "a smile",
+        "um sorriso"
+      ],
+      [
+        "kind words",
+        "palavras gentis"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "Do you like making plans?",
-    "translation": "Você gosta de fazer planos?"
+    "translation": "Você gosta de fazer planos?",
+    "vocabulary": [
+      [
+        "schedule",
+        "cronograma"
+      ],
+      [
+        "plan ahead",
+        "planejar com antecedência"
+      ],
+      [
+        "list",
+        "lista"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What is a good way to start a day?",
-    "translation": "Qual é uma boa maneira de começar o dia?"
+    "translation": "Qual é uma boa maneira de começar o dia?",
+    "vocabulary": [
+      [
+        "stretch",
+        "alongar"
+      ],
+      [
+        "breakfast",
+        "café da manhã"
+      ],
+      [
+        "fresh air",
+        "ar fresco"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What is your favorite fruit?",
-    "translation": "Qual é sua fruta favorita?"
+    "translation": "Qual é sua fruta favorita?",
+    "vocabulary": [
+      [
+        "apple",
+        "maçã"
+      ],
+      [
+        "mango",
+        "manga"
+      ],
+      [
+        "grapes",
+        "uvas"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "Do you like spicy food?",
-    "translation": "Você gosta de comida apimentada?"
+    "translation": "Você gosta de comida apimentada?",
+    "vocabulary": [
+      [
+        "pepper",
+        "pimenta"
+      ],
+      [
+        "mild",
+        "suave"
+      ],
+      [
+        "spicy",
+        "apimentado"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What is your favorite snack?",
-    "translation": "Qual é seu lanche favorito?"
+    "translation": "Qual é seu lanche favorito?",
+    "vocabulary": [
+      [
+        "popcorn",
+        "pipoca"
+      ],
+      [
+        "crackers",
+        "biscoitos salgados"
+      ],
+      [
+        "sandwich",
+        "sanduíche"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "Do you prefer tea or juice?",
-    "translation": "Você prefere chá ou suco?"
+    "translation": "Você prefere chá ou suco?",
+    "vocabulary": [
+      [
+        "tea",
+        "chá"
+      ],
+      [
+        "juice",
+        "suco"
+      ],
+      [
+        "refreshing",
+        "refrescante"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What food would you like to try?",
-    "translation": "Que comida você gostaria de experimentar?"
+    "translation": "Que comida você gostaria de experimentar?",
+    "vocabulary": [
+      [
+        "try",
+        "experimentar"
+      ],
+      [
+        "dish",
+        "prato"
+      ],
+      [
+        "flavor",
+        "sabor"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What makes a great sandwich?",
-    "translation": "O que faz um sanduíche ser ótimo?"
+    "translation": "O que faz um sanduíche ser ótimo?",
+    "vocabulary": [
+      [
+        "bread",
+        "pão"
+      ],
+      [
+        "cheese",
+        "queijo"
+      ],
+      [
+        "filling",
+        "recheio"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "Do you like cooking?",
-    "translation": "Você gosta de cozinhar?"
+    "translation": "Você gosta de cozinhar?",
+    "vocabulary": [
+      [
+        "cook",
+        "cozinhar"
+      ],
+      [
+        "recipe",
+        "receita"
+      ],
+      [
+        "ingredients",
+        "ingredientes"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What is your favorite dessert?",
-    "translation": "Qual é sua sobremesa favorita?"
+    "translation": "Qual é sua sobremesa favorita?",
+    "vocabulary": [
+      [
+        "cake",
+        "bolo"
+      ],
+      [
+        "ice cream",
+        "sorvete"
+      ],
+      [
+        "pudding",
+        "pudim"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "Do you prefer sweet or salty snacks?",
-    "translation": "Você prefere lanches doces ou salgados?"
+    "translation": "Você prefere lanches doces ou salgados?",
+    "vocabulary": [
+      [
+        "sweet",
+        "doce"
+      ],
+      [
+        "salty",
+        "salgado"
+      ],
+      [
+        "crunchy",
+        "crocante"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What would you put on a pizza?",
-    "translation": "O que você colocaria em uma pizza?"
+    "translation": "O que você colocaria em uma pizza?",
+    "vocabulary": [
+      [
+        "tomato",
+        "tomate"
+      ],
+      [
+        "cheese",
+        "queijo"
+      ],
+      [
+        "topping",
+        "cobertura"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What do you like to do for fun?",
-    "translation": "O que você gosta de fazer para se divertir?"
+    "translation": "O que você gosta de fazer para se divertir?",
+    "vocabulary": [
+      [
+        "play games",
+        "jogar"
+      ],
+      [
+        "read",
+        "ler"
+      ],
+      [
+        "have fun",
+        "divertir-se"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "Do you like drawing?",
-    "translation": "Você gosta de desenhar?"
+    "translation": "Você gosta de desenhar?",
+    "vocabulary": [
+      [
+        "draw",
+        "desenhar"
+      ],
+      [
+        "sketch",
+        "esboço"
+      ],
+      [
+        "colored pencils",
+        "lápis de cor"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What hobby would you like to learn?",
-    "translation": "Que hobby você gostaria de aprender?"
+    "translation": "Que hobby você gostaria de aprender?",
+    "vocabulary": [
+      [
+        "learn",
+        "aprender"
+      ],
+      [
+        "knit",
+        "tricotar"
+      ],
+      [
+        "paint",
+        "pintar"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "Do you enjoy puzzles?",
-    "translation": "Você gosta de quebra-cabeças?"
+    "translation": "Você gosta de quebra-cabeças?",
+    "vocabulary": [
+      [
+        "puzzle",
+        "quebra-cabeça"
+      ],
+      [
+        "piece",
+        "peça"
+      ],
+      [
+        "solve",
+        "resolver"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What is a fun indoor activity?",
-    "translation": "Qual é uma atividade divertida para fazer em ambientes fechados?"
+    "translation": "Qual é uma atividade divertida para fazer em ambientes fechados?",
+    "vocabulary": [
+      [
+        "indoors",
+        "dentro de casa"
+      ],
+      [
+        "board game",
+        "jogo de tabuleiro"
+      ],
+      [
+        "craft",
+        "artesanato"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "Do you like taking pictures of nature?",
-    "translation": "Você gosta de tirar fotos da natureza?"
+    "translation": "Você gosta de tirar fotos da natureza?",
+    "vocabulary": [
+      [
+        "take pictures",
+        "tirar fotos"
+      ],
+      [
+        "landscape",
+        "paisagem"
+      ],
+      [
+        "wildlife",
+        "vida selvagem"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What can you make with paper?",
-    "translation": "O que você consegue fazer com papel?"
+    "translation": "O que você consegue fazer com papel?",
+    "vocabulary": [
+      [
+        "fold",
+        "dobrar"
+      ],
+      [
+        "cut",
+        "recortar"
+      ],
+      [
+        "paper airplane",
+        "avião de papel"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "Do you prefer reading or drawing?",
-    "translation": "Você prefere ler ou desenhar?"
+    "translation": "Você prefere ler ou desenhar?",
+    "vocabulary": [
+      [
+        "read",
+        "ler"
+      ],
+      [
+        "draw",
+        "desenhar"
+      ],
+      [
+        "prefer",
+        "preferir"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What is a good hobby for a rainy day?",
-    "translation": "Qual é um bom hobby para um dia chuvoso?"
+    "translation": "Qual é um bom hobby para um dia chuvoso?",
+    "vocabulary": [
+      [
+        "rainy",
+        "chuvoso"
+      ],
+      [
+        "indoors",
+        "dentro de casa"
+      ],
+      [
+        "read a book",
+        "ler um livro"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What do you enjoy creating?",
-    "translation": "O que você gosta de criar?"
+    "translation": "O que você gosta de criar?",
+    "vocabulary": [
+      [
+        "make",
+        "fazer"
+      ],
+      [
+        "design",
+        "criar"
+      ],
+      [
+        "art",
+        "arte"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What kind of music do you like?",
-    "translation": "De que tipo de música você gosta?"
+    "translation": "De que tipo de música você gosta?",
+    "vocabulary": [
+      [
+        "pop",
+        "pop"
+      ],
+      [
+        "rock",
+        "rock"
+      ],
+      [
+        "classical music",
+        "música clássica"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "Do you prefer movies or series?",
-    "translation": "Você prefere filmes ou séries?"
+    "translation": "Você prefere filmes ou séries?",
+    "vocabulary": [
+      [
+        "movie",
+        "filme"
+      ],
+      [
+        "series",
+        "série"
+      ],
+      [
+        "episode",
+        "episódio"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What makes a movie funny?",
-    "translation": "O que torna um filme engraçado?"
+    "translation": "O que torna um filme engraçado?",
+    "vocabulary": [
+      [
+        "joke",
+        "piada"
+      ],
+      [
+        "laugh",
+        "rir"
+      ],
+      [
+        "funny",
+        "engraçado"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "Do you like singing?",
-    "translation": "Você gosta de cantar?"
+    "translation": "Você gosta de cantar?",
+    "vocabulary": [
+      [
+        "sing",
+        "cantar"
+      ],
+      [
+        "voice",
+        "voz"
+      ],
+      [
+        "lyrics",
+        "letra de música"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What instrument would you like to play?",
-    "translation": "Que instrumento você gostaria de tocar?"
+    "translation": "Que instrumento você gostaria de tocar?",
+    "vocabulary": [
+      [
+        "guitar",
+        "guitarra"
+      ],
+      [
+        "piano",
+        "piano"
+      ],
+      [
+        "drums",
+        "bateria"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "Do you prefer happy or calm songs?",
-    "translation": "Você prefere músicas animadas ou tranquilas?"
+    "translation": "Você prefere músicas animadas ou tranquilas?",
+    "vocabulary": [
+      [
+        "upbeat",
+        "animado"
+      ],
+      [
+        "calm",
+        "tranquilo"
+      ],
+      [
+        "melody",
+        "melodia"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What makes a good story?",
-    "translation": "O que faz uma boa história?"
+    "translation": "O que faz uma boa história?",
+    "vocabulary": [
+      [
+        "plot",
+        "enredo"
+      ],
+      [
+        "character",
+        "personagem"
+      ],
+      [
+        "ending",
+        "final"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "Do you enjoy cartoons?",
-    "translation": "Você gosta de desenhos animados?"
+    "translation": "Você gosta de desenhos animados?",
+    "vocabulary": [
+      [
+        "cartoon",
+        "desenho animado"
+      ],
+      [
+        "animated",
+        "animado"
+      ],
+      [
+        "character",
+        "personagem"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What movie genre do you like?",
-    "translation": "De que gênero de filme você gosta?"
+    "translation": "De que gênero de filme você gosta?",
+    "vocabulary": [
+      [
+        "comedy",
+        "comédia"
+      ],
+      [
+        "adventure",
+        "aventura"
+      ],
+      [
+        "mystery",
+        "mistério"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What song makes you want to dance?",
-    "translation": "Que música faz você querer dançar?"
+    "translation": "Que música faz você querer dançar?",
+    "vocabulary": [
+      [
+        "beat",
+        "batida"
+      ],
+      [
+        "rhythm",
+        "ritmo"
+      ],
+      [
+        "dance",
+        "dançar"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What is your favorite animal?",
-    "translation": "Qual é seu animal favorito?"
+    "translation": "Qual é seu animal favorito?",
+    "vocabulary": [
+      [
+        "dog",
+        "cachorro"
+      ],
+      [
+        "lion",
+        "leão"
+      ],
+      [
+        "rabbit",
+        "coelho"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "Do you prefer cats or dogs?",
-    "translation": "Você prefere gatos ou cachorros?"
+    "translation": "Você prefere gatos ou cachorros?",
+    "vocabulary": [
+      [
+        "cat",
+        "gato"
+      ],
+      [
+        "dog",
+        "cachorro"
+      ],
+      [
+        "pet",
+        "animal de estimação"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What animal would you like to see?",
-    "translation": "Que animal você gostaria de ver?"
+    "translation": "Que animal você gostaria de ver?",
+    "vocabulary": [
+      [
+        "elephant",
+        "elefante"
+      ],
+      [
+        "tiger",
+        "tigre"
+      ],
+      [
+        "dolphin",
+        "golfinho"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What is your favorite season?",
-    "translation": "Qual é sua estação do ano favorita?"
+    "translation": "Qual é sua estação do ano favorita?",
+    "vocabulary": [
+      [
+        "spring",
+        "primavera"
+      ],
+      [
+        "summer",
+        "verão"
+      ],
+      [
+        "winter",
+        "inverno"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "Do you like flowers?",
-    "translation": "Você gosta de flores?"
+    "translation": "Você gosta de flores?",
+    "vocabulary": [
+      [
+        "flower",
+        "flor"
+      ],
+      [
+        "petal",
+        "pétala"
+      ],
+      [
+        "garden",
+        "jardim"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What makes forests special?",
-    "translation": "O que torna as florestas especiais?"
+    "translation": "O que torna as florestas especiais?",
+    "vocabulary": [
+      [
+        "trees",
+        "árvores"
+      ],
+      [
+        "wildlife",
+        "vida selvagem"
+      ],
+      [
+        "fresh air",
+        "ar fresco"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What animal is very clever?",
-    "translation": "Que animal é muito inteligente?"
+    "translation": "Que animal é muito inteligente?",
+    "vocabulary": [
+      [
+        "clever",
+        "inteligente"
+      ],
+      [
+        "crow",
+        "corvo"
+      ],
+      [
+        "octopus",
+        "polvo"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "Do you prefer mountains or beaches?",
-    "translation": "Você prefere montanhas ou praias?"
+    "translation": "Você prefere montanhas ou praias?",
+    "vocabulary": [
+      [
+        "mountain",
+        "montanha"
+      ],
+      [
+        "beach",
+        "praia"
+      ],
+      [
+        "view",
+        "vista"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What is a beautiful thing in nature?",
-    "translation": "O que há de bonito na natureza?"
+    "translation": "O que há de bonito na natureza?",
+    "vocabulary": [
+      [
+        "waterfall",
+        "cachoeira"
+      ],
+      [
+        "sunset",
+        "pôr do sol"
+      ],
+      [
+        "rainbow",
+        "arco-íris"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What can we do to help animals?",
-    "translation": "O que podemos fazer para ajudar os animais?"
+    "translation": "O que podemos fazer para ajudar os animais?",
+    "vocabulary": [
+      [
+        "protect",
+        "proteger"
+      ],
+      [
+        "habitat",
+        "habitat"
+      ],
+      [
+        "care",
+        "cuidar"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "Would you like to visit a castle?",
-    "translation": "Você gostaria de visitar um castelo?"
+    "translation": "Você gostaria de visitar um castelo?",
+    "vocabulary": [
+      [
+        "castle",
+        "castelo"
+      ],
+      [
+        "tower",
+        "torre"
+      ],
+      [
+        "visit",
+        "visitar"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What kind of place is fun to visit?",
-    "translation": "Que tipo de lugar é divertido visitar?"
+    "translation": "Que tipo de lugar é divertido visitar?",
+    "vocabulary": [
+      [
+        "museum",
+        "museu"
+      ],
+      [
+        "park",
+        "parque"
+      ],
+      [
+        "explore",
+        "explorar"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "Do you prefer a train or a boat?",
-    "translation": "Você prefere trem ou barco?"
+    "translation": "Você prefere trem ou barco?",
+    "vocabulary": [
+      [
+        "train",
+        "trem"
+      ],
+      [
+        "boat",
+        "barco"
+      ],
+      [
+        "travel",
+        "viajar"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What would you take on an imaginary trip?",
-    "translation": "O que você levaria em uma viagem imaginária?"
+    "translation": "O que você levaria em uma viagem imaginária?",
+    "vocabulary": [
+      [
+        "backpack",
+        "mochila"
+      ],
+      [
+        "map",
+        "mapa"
+      ],
+      [
+        "snack",
+        "lanche"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "Would you like to explore a museum?",
-    "translation": "Você gostaria de explorar um museu?"
+    "translation": "Você gostaria de explorar um museu?",
+    "vocabulary": [
+      [
+        "museum",
+        "museu"
+      ],
+      [
+        "exhibit",
+        "exposição"
+      ],
+      [
+        "learn",
+        "aprender"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What makes a park fun?",
-    "translation": "O que torna um parque divertido?"
+    "translation": "O que torna um parque divertido?",
+    "vocabulary": [
+      [
+        "playground",
+        "parquinho"
+      ],
+      [
+        "trees",
+        "árvores"
+      ],
+      [
+        "picnic",
+        "piquenique"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "Would you rather visit a desert or a forest?",
-    "translation": "Você preferiria visitar um deserto ou uma floresta?"
+    "translation": "Você preferiria visitar um deserto ou uma floresta?",
+    "vocabulary": [
+      [
+        "desert",
+        "deserto"
+      ],
+      [
+        "forest",
+        "floresta"
+      ],
+      [
+        "explore",
+        "explorar"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What can you see at an aquarium?",
-    "translation": "O que você pode ver em um aquário?"
+    "translation": "O que você pode ver em um aquário?",
+    "vocabulary": [
+      [
+        "fish",
+        "peixe"
+      ],
+      [
+        "shark",
+        "tubarão"
+      ],
+      [
+        "tank",
+        "aquário"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What is a good activity on a trip?",
-    "translation": "Qual é uma boa atividade durante uma viagem?"
+    "translation": "Qual é uma boa atividade durante uma viagem?",
+    "vocabulary": [
+      [
+        "walk",
+        "caminhar"
+      ],
+      [
+        "take photos",
+        "tirar fotos"
+      ],
+      [
+        "explore",
+        "explorar"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "Would you like to travel to space?",
-    "translation": "Você gostaria de viajar para o espaço?"
+    "translation": "Você gostaria de viajar para o espaço?",
+    "vocabulary": [
+      [
+        "space",
+        "espaço"
+      ],
+      [
+        "planet",
+        "planeta"
+      ],
+      [
+        "astronaut",
+        "astronauta"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "If you could fly, what would you do?",
-    "translation": "Se você pudesse voar, o que faria?"
+    "translation": "Se você pudesse voar, o que faria?",
+    "vocabulary": [
+      [
+        "fly",
+        "voar"
+      ],
+      [
+        "wings",
+        "asas"
+      ],
+      [
+        "sky",
+        "céu"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What color would your imaginary dragon be?",
-    "translation": "De que cor seria seu dragão imaginário?"
+    "translation": "De que cor seria seu dragão imaginário?",
+    "vocabulary": [
+      [
+        "scales",
+        "escamas"
+      ],
+      [
+        "green",
+        "verde"
+      ],
+      [
+        "golden",
+        "dourado"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What superpower would you choose?",
-    "translation": "Que superpoder você escolheria?"
+    "translation": "Que superpoder você escolheria?",
+    "vocabulary": [
+      [
+        "invisibility",
+        "invisibilidade"
+      ],
+      [
+        "strength",
+        "força"
+      ],
+      [
+        "fly",
+        "voar"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would a robot helper do?",
-    "translation": "O que um robô ajudante faria?"
+    "translation": "O que um robô ajudante faria?",
+    "vocabulary": [
+      [
+        "robot",
+        "robô"
+      ],
+      [
+        "clean",
+        "limpar"
+      ],
+      [
+        "help",
+        "ajudar"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you invent?",
-    "translation": "O que você inventaria?"
+    "translation": "O que você inventaria?",
+    "vocabulary": [
+      [
+        "invent",
+        "inventar"
+      ],
+      [
+        "machine",
+        "máquina"
+      ],
+      [
+        "solve",
+        "resolver"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would your dream treehouse look like?",
-    "translation": "Como seria sua casa na árvore dos sonhos?"
+    "translation": "Como seria sua casa na árvore dos sonhos?",
+    "vocabulary": [
+      [
+        "treehouse",
+        "casa na árvore"
+      ],
+      [
+        "ladder",
+        "escada"
+      ],
+      [
+        "wood",
+        "madeira"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "If clouds had flavors, what flavor would you choose?",
-    "translation": "Se as nuvens tivessem sabores, qual você escolheria?"
+    "translation": "Se as nuvens tivessem sabores, qual você escolheria?",
+    "vocabulary": [
+      [
+        "cloud",
+        "nuvem"
+      ],
+      [
+        "flavor",
+        "sabor"
+      ],
+      [
+        "cotton candy",
+        "algodão-doce"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you name a friendly monster?",
-    "translation": "Que nome você daria a um monstro amigável?"
+    "translation": "Que nome você daria a um monstro amigável?",
+    "vocabulary": [
+      [
+        "friendly",
+        "amigável"
+      ],
+      [
+        "monster",
+        "monstro"
+      ],
+      [
+        "nickname",
+        "apelido"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would a talking penguin say?",
-    "translation": "O que um pinguim falante diria?"
+    "translation": "O que um pinguim falante diria?",
+    "vocabulary": [
+      [
+        "penguin",
+        "pinguim"
+      ],
+      [
+        "talk",
+        "falar"
+      ],
+      [
+        "ice",
+        "gelo"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you grow in a magic garden?",
-    "translation": "O que você cultivaria em um jardim mágico?"
+    "translation": "O que você cultivaria em um jardim mágico?",
+    "vocabulary": [
+      [
+        "grow",
+        "cultivar"
+      ],
+      [
+        "seed",
+        "semente"
+      ],
+      [
+        "magic",
+        "mágica"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Books or games?",
-    "translation": "Livros ou jogos?"
+    "translation": "Livros ou jogos?",
+    "vocabulary": [
+      [
+        "book",
+        "livro"
+      ],
+      [
+        "game",
+        "jogo"
+      ],
+      [
+        "read",
+        "ler"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Chocolate or vanilla?",
-    "translation": "Chocolate ou baunilha?"
+    "translation": "Chocolate ou baunilha?",
+    "vocabulary": [
+      [
+        "chocolate",
+        "chocolate"
+      ],
+      [
+        "vanilla",
+        "baunilha"
+      ],
+      [
+        "flavor",
+        "sabor"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Sunshine or snow?",
-    "translation": "Sol ou neve?"
+    "translation": "Sol ou neve?",
+    "vocabulary": [
+      [
+        "sunshine",
+        "luz do sol"
+      ],
+      [
+        "snow",
+        "neve"
+      ],
+      [
+        "weather",
+        "clima"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Pencils or pens?",
-    "translation": "Lápis ou canetas?"
+    "translation": "Lápis ou canetas?",
+    "vocabulary": [
+      [
+        "pencil",
+        "lápis"
+      ],
+      [
+        "pen",
+        "caneta"
+      ],
+      [
+        "write",
+        "escrever"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Comedy or adventure?",
-    "translation": "Comédia ou aventura?"
+    "translation": "Comédia ou aventura?",
+    "vocabulary": [
+      [
+        "comedy",
+        "comédia"
+      ],
+      [
+        "adventure",
+        "aventura"
+      ],
+      [
+        "exciting",
+        "empolgante"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Apples or bananas?",
-    "translation": "Maçãs ou bananas?"
+    "translation": "Maçãs ou bananas?",
+    "vocabulary": [
+      [
+        "apple",
+        "maçã"
+      ],
+      [
+        "banana",
+        "banana"
+      ],
+      [
+        "fruit",
+        "fruta"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Dancing or singing?",
-    "translation": "Dançar ou cantar?"
+    "translation": "Dançar ou cantar?",
+    "vocabulary": [
+      [
+        "dance",
+        "dançar"
+      ],
+      [
+        "sing",
+        "cantar"
+      ],
+      [
+        "perform",
+        "apresentar-se"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Robots or dragons?",
-    "translation": "Robôs ou dragões?"
+    "translation": "Robôs ou dragões?",
+    "vocabulary": [
+      [
+        "robot",
+        "robô"
+      ],
+      [
+        "dragon",
+        "dragão"
+      ],
+      [
+        "imagine",
+        "imaginar"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Swimming or cycling?",
-    "translation": "Nadar ou andar de bicicleta?"
+    "translation": "Nadar ou andar de bicicleta?",
+    "vocabulary": [
+      [
+        "swim",
+        "nadar"
+      ],
+      [
+        "cycle",
+        "andar de bicicleta"
+      ],
+      [
+        "exercise",
+        "exercitar-se"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Stars or rainbows?",
-    "translation": "Estrelas ou arco-íris?"
+    "translation": "Estrelas ou arco-íris?",
+    "vocabulary": [
+      [
+        "star",
+        "estrela"
+      ],
+      [
+        "rainbow",
+        "arco-íris"
+      ],
+      [
+        "sky",
+        "céu"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What is a fun English word?",
-    "translation": "Qual é uma palavra divertida em inglês?"
+    "translation": "Qual é uma palavra divertida em inglês?",
+    "vocabulary": [
+      [
+        "word",
+        "palavra"
+      ],
+      [
+        "sound",
+        "som"
+      ],
+      [
+        "meaning",
+        "significado"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "Do you like learning with games?",
-    "translation": "Você gosta de aprender com jogos?"
+    "translation": "Você gosta de aprender com jogos?",
+    "vocabulary": [
+      [
+        "learn",
+        "aprender"
+      ],
+      [
+        "game",
+        "jogo"
+      ],
+      [
+        "challenge",
+        "desafio"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What helps you remember new words?",
-    "translation": "O que ajuda você a lembrar palavras novas?"
+    "translation": "O que ajuda você a lembrar palavras novas?",
+    "vocabulary": [
+      [
+        "repeat",
+        "repetir"
+      ],
+      [
+        "flashcards",
+        "cartões de estudo"
+      ],
+      [
+        "remember",
+        "lembrar"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What is a good way to practice English?",
-    "translation": "Qual é uma boa maneira de praticar inglês?"
+    "translation": "Qual é uma boa maneira de praticar inglês?",
+    "vocabulary": [
+      [
+        "practice",
+        "praticar"
+      ],
+      [
+        "speak",
+        "falar"
+      ],
+      [
+        "listen",
+        "ouvir"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "Do you prefer reading or listening?",
-    "translation": "Você prefere ler ou ouvir?"
+    "translation": "Você prefere ler ou ouvir?",
+    "vocabulary": [
+      [
+        "reading",
+        "leitura"
+      ],
+      [
+        "listening",
+        "escuta"
+      ],
+      [
+        "understand",
+        "entender"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What makes a lesson interesting?",
-    "translation": "O que torna uma aula interessante?"
+    "translation": "O que torna uma aula interessante?",
+    "vocabulary": [
+      [
+        "lesson",
+        "aula"
+      ],
+      [
+        "activity",
+        "atividade"
+      ],
+      [
+        "interesting",
+        "interessante"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What English word sounds funny?",
-    "translation": "Que palavra em inglês tem um som engraçado?"
+    "translation": "Que palavra em inglês tem um som engraçado?",
+    "vocabulary": [
+      [
+        "pronounce",
+        "pronunciar"
+      ],
+      [
+        "sound",
+        "som"
+      ],
+      [
+        "funny",
+        "engraçado"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "Do you like working in pairs?",
-    "translation": "Você gosta de trabalhar em duplas?"
+    "translation": "Você gosta de trabalhar em duplas?",
+    "vocabulary": [
+      [
+        "partner",
+        "colega de dupla"
+      ],
+      [
+        "pair",
+        "dupla"
+      ],
+      [
+        "work together",
+        "trabalhar juntos"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What skill would you like to improve?",
-    "translation": "Que habilidade você gostaria de melhorar?"
+    "translation": "Que habilidade você gostaria de melhorar?",
+    "vocabulary": [
+      [
+        "skill",
+        "habilidade"
+      ],
+      [
+        "improve",
+        "melhorar"
+      ],
+      [
+        "speaking",
+        "fala"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What makes a good classroom activity?",
-    "translation": "O que faz uma boa atividade em sala de aula?"
+    "translation": "O que faz uma boa atividade em sala de aula?",
+    "vocabulary": [
+      [
+        "quiz",
+        "questionário"
+      ],
+      [
+        "group work",
+        "trabalho em grupo"
+      ],
+      [
+        "activity",
+        "atividade"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What can a helpful robot do?",
-    "translation": "O que um robô útil pode fazer?"
+    "translation": "O que um robô útil pode fazer?",
+    "vocabulary": [
+      [
+        "help",
+        "ajudar"
+      ],
+      [
+        "carry",
+        "carregar"
+      ],
+      [
+        "clean",
+        "limpar"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "Do you like digital puzzles?",
-    "translation": "Você gosta de quebra-cabeças digitais?"
+    "translation": "Você gosta de quebra-cabeças digitais?",
+    "vocabulary": [
+      [
+        "digital",
+        "digital"
+      ],
+      [
+        "puzzle",
+        "quebra-cabeça"
+      ],
+      [
+        "solve",
+        "resolver"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What makes an app easy to use?",
-    "translation": "O que torna um aplicativo fácil de usar?"
+    "translation": "O que torna um aplicativo fácil de usar?",
+    "vocabulary": [
+      [
+        "button",
+        "botão"
+      ],
+      [
+        "simple",
+        "simples"
+      ],
+      [
+        "clear",
+        "claro"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What can computers help us learn?",
-    "translation": "O que os computadores podem nos ajudar a aprender?"
+    "translation": "O que os computadores podem nos ajudar a aprender?",
+    "vocabulary": [
+      [
+        "computer",
+        "computador"
+      ],
+      [
+        "research",
+        "pesquisar"
+      ],
+      [
+        "learn",
+        "aprender"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "Would you like to design a game?",
-    "translation": "Você gostaria de criar um jogo?"
+    "translation": "Você gostaria de criar um jogo?",
+    "vocabulary": [
+      [
+        "design",
+        "criar"
+      ],
+      [
+        "level",
+        "fase"
+      ],
+      [
+        "player",
+        "jogador"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What would your imaginary robot look like?",
-    "translation": "Como seria seu robô imaginário?"
+    "translation": "Como seria seu robô imaginário?",
+    "vocabulary": [
+      [
+        "robot",
+        "robô"
+      ],
+      [
+        "metal",
+        "metal"
+      ],
+      [
+        "screen",
+        "tela"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "Do you prefer typing or writing?",
-    "translation": "Você prefere digitar ou escrever à mão?"
+    "translation": "Você prefere digitar ou escrever à mão?",
+    "vocabulary": [
+      [
+        "type",
+        "digitar"
+      ],
+      [
+        "write",
+        "escrever"
+      ],
+      [
+        "keyboard",
+        "teclado"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What is a useful invention?",
-    "translation": "Qual é uma invenção útil?"
+    "translation": "Qual é uma invenção útil?",
+    "vocabulary": [
+      [
+        "invention",
+        "invenção"
+      ],
+      [
+        "useful",
+        "útil"
+      ],
+      [
+        "tool",
+        "ferramenta"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What should a learning app include?",
-    "translation": "O que um aplicativo de aprendizagem deveria incluir?"
+    "translation": "O que um aplicativo de aprendizagem deveria incluir?",
+    "vocabulary": [
+      [
+        "learning",
+        "aprendizagem"
+      ],
+      [
+        "lesson",
+        "aula"
+      ],
+      [
+        "feedback",
+        "retorno"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What can technology do for nature?",
-    "translation": "O que a tecnologia pode fazer pela natureza?"
+    "translation": "O que a tecnologia pode fazer pela natureza?",
+    "vocabulary": [
+      [
+        "technology",
+        "tecnologia"
+      ],
+      [
+        "protect",
+        "proteger"
+      ],
+      [
+        "environment",
+        "meio ambiente"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What sport looks fun?",
-    "translation": "Que esporte parece divertido?"
+    "translation": "Que esporte parece divertido?",
+    "vocabulary": [
+      [
+        "soccer",
+        "futebol"
+      ],
+      [
+        "volleyball",
+        "vôlei"
+      ],
+      [
+        "basketball",
+        "basquete"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "Do you like walking?",
-    "translation": "Você gosta de caminhar?"
+    "translation": "Você gosta de caminhar?",
+    "vocabulary": [
+      [
+        "walk",
+        "caminhar"
+      ],
+      [
+        "fresh air",
+        "ar fresco"
+      ],
+      [
+        "exercise",
+        "exercício"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "Do you prefer team games or solo games?",
-    "translation": "Você prefere jogos em equipe ou individuais?"
+    "translation": "Você prefere jogos em equipe ou individuais?",
+    "vocabulary": [
+      [
+        "team",
+        "equipe"
+      ],
+      [
+        "solo",
+        "individual"
+      ],
+      [
+        "cooperate",
+        "cooperar"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What makes a good teammate?",
-    "translation": "O que faz um bom companheiro de equipe?"
+    "translation": "O que faz um bom companheiro de equipe?",
+    "vocabulary": [
+      [
+        "teammate",
+        "colega de equipe"
+      ],
+      [
+        "support",
+        "apoiar"
+      ],
+      [
+        "respect",
+        "respeitar"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "Would you like to try skating?",
-    "translation": "Você gostaria de experimentar patinação?"
+    "translation": "Você gostaria de experimentar patinação?",
+    "vocabulary": [
+      [
+        "skate",
+        "patinar"
+      ],
+      [
+        "balance",
+        "equilíbrio"
+      ],
+      [
+        "practice",
+        "praticar"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What is a fun outdoor game?",
-    "translation": "Qual é um jogo divertido ao ar livre?"
+    "translation": "Qual é um jogo divertido ao ar livre?",
+    "vocabulary": [
+      [
+        "outdoors",
+        "ao ar livre"
+      ],
+      [
+        "tag",
+        "pega-pega"
+      ],
+      [
+        "hide-and-seek",
+        "esconde-esconde"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "Do you enjoy dancing?",
-    "translation": "Você gosta de dançar?"
+    "translation": "Você gosta de dançar?",
+    "vocabulary": [
+      [
+        "dance",
+        "dançar"
+      ],
+      [
+        "rhythm",
+        "ritmo"
+      ],
+      [
+        "move",
+        "movimento"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What makes a game fair?",
-    "translation": "O que torna um jogo justo?"
+    "translation": "O que torna um jogo justo?",
+    "vocabulary": [
+      [
+        "fair",
+        "justo"
+      ],
+      [
+        "rules",
+        "regras"
+      ],
+      [
+        "respect",
+        "respeito"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "Would you rather swim or run?",
-    "translation": "Você preferiria nadar ou correr?"
+    "translation": "Você preferiria nadar ou correr?",
+    "vocabulary": [
+      [
+        "swim",
+        "nadar"
+      ],
+      [
+        "run",
+        "correr"
+      ],
+      [
+        "exercise",
+        "exercitar-se"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What activity gives you energy?",
-    "translation": "Que atividade dá energia a você?"
+    "translation": "Que atividade dá energia a você?",
+    "vocabulary": [
+      [
+        "energy",
+        "energia"
+      ],
+      [
+        "movement",
+        "movimento"
+      ],
+      [
+        "rest",
+        "descanso"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What makes a celebration fun?",
-    "translation": "O que torna uma comemoração divertida?"
+    "translation": "O que torna uma comemoração divertida?",
+    "vocabulary": [
+      [
+        "celebration",
+        "comemoração"
+      ],
+      [
+        "music",
+        "música"
+      ],
+      [
+        "decorations",
+        "decorações"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "Do you like colorful decorations?",
-    "translation": "Você gosta de decorações coloridas?"
+    "translation": "Você gosta de decorações coloridas?",
+    "vocabulary": [
+      [
+        "colorful",
+        "colorido"
+      ],
+      [
+        "balloons",
+        "balões"
+      ],
+      [
+        "decorate",
+        "decorar"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What food is good for a party?",
-    "translation": "Que comida é boa para uma festa?"
+    "translation": "Que comida é boa para uma festa?",
+    "vocabulary": [
+      [
+        "party",
+        "festa"
+      ],
+      [
+        "snacks",
+        "lanches"
+      ],
+      [
+        "cake",
+        "bolo"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What is a fun party game?",
-    "translation": "Qual é uma brincadeira divertida para festas?"
+    "translation": "Qual é uma brincadeira divertida para festas?",
+    "vocabulary": [
+      [
+        "party game",
+        "brincadeira de festa"
+      ],
+      [
+        "guess",
+        "adivinhar"
+      ],
+      [
+        "charades",
+        "mímica"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "Do you enjoy fireworks in stories?",
-    "translation": "Você gosta de fogos de artifício em histórias?"
+    "translation": "Você gosta de fogos de artifício em histórias?",
+    "vocabulary": [
+      [
+        "fireworks",
+        "fogos de artifício"
+      ],
+      [
+        "bright",
+        "brilhante"
+      ],
+      [
+        "sparkle",
+        "brilhar"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What would you put on a greeting card?",
-    "translation": "O que você colocaria em um cartão comemorativo?"
+    "translation": "O que você colocaria em um cartão comemorativo?",
+    "vocabulary": [
+      [
+        "greeting card",
+        "cartão comemorativo"
+      ],
+      [
+        "message",
+        "mensagem"
+      ],
+      [
+        "wish",
+        "desejo"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What makes a gift special?",
-    "translation": "O que torna um presente especial?"
+    "translation": "O que torna um presente especial?",
+    "vocabulary": [
+      [
+        "gift",
+        "presente"
+      ],
+      [
+        "thoughtful",
+        "atencioso"
+      ],
+      [
+        "handmade",
+        "feito à mão"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "Do you prefer music or games at a party?",
-    "translation": "Você prefere música ou jogos em uma festa?"
+    "translation": "Você prefere música ou jogos em uma festa?",
+    "vocabulary": [
+      [
+        "music",
+        "música"
+      ],
+      [
+        "games",
+        "jogos"
+      ],
+      [
+        "party",
+        "festa"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What would a festival of colors look like?",
-    "translation": "Como seria um festival de cores?"
+    "translation": "Como seria um festival de cores?",
+    "vocabulary": [
+      [
+        "festival",
+        "festival"
+      ],
+      [
+        "colors",
+        "cores"
+      ],
+      [
+        "decorations",
+        "decorações"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What is a nice way to celebrate success?",
-    "translation": "Qual é uma maneira legal de comemorar uma conquista?"
+    "translation": "Qual é uma maneira legal de comemorar uma conquista?",
+    "vocabulary": [
+      [
+        "success",
+        "sucesso"
+      ],
+      [
+        "achievement",
+        "conquista"
+      ],
+      [
+        "celebrate",
+        "comemorar"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What new skill would you like to learn?",
-    "translation": "Que habilidade nova você gostaria de aprender?"
+    "translation": "Que habilidade nova você gostaria de aprender?",
+    "vocabulary": [
+      [
+        "skill",
+        "habilidade"
+      ],
+      [
+        "learn",
+        "aprender"
+      ],
+      [
+        "practice",
+        "praticar"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What would you like to create?",
-    "translation": "O que você gostaria de criar?"
+    "translation": "O que você gostaria de criar?",
+    "vocabulary": [
+      [
+        "create",
+        "criar"
+      ],
+      [
+        "build",
+        "construir"
+      ],
+      [
+        "design",
+        "projetar"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What makes you feel proud of your work?",
-    "translation": "O que faz você sentir orgulho do seu trabalho?"
+    "translation": "O que faz você sentir orgulho do seu trabalho?",
+    "vocabulary": [
+      [
+        "proud",
+        "orgulhoso"
+      ],
+      [
+        "effort",
+        "esforço"
+      ],
+      [
+        "work",
+        "trabalho"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What is a small goal you can imagine?",
-    "translation": "Qual é uma pequena meta que você consegue imaginar?"
+    "translation": "Qual é uma pequena meta que você consegue imaginar?",
+    "vocabulary": [
+      [
+        "goal",
+        "meta"
+      ],
+      [
+        "step",
+        "passo"
+      ],
+      [
+        "achievable",
+        "alcançável"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What helps you keep trying?",
-    "translation": "O que ajuda você a continuar tentando?"
+    "translation": "O que ajuda você a continuar tentando?",
+    "vocabulary": [
+      [
+        "keep trying",
+        "continuar tentando"
+      ],
+      [
+        "patience",
+        "paciência"
+      ],
+      [
+        "effort",
+        "esforço"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What would you like to understand better?",
-    "translation": "O que você gostaria de entender melhor?"
+    "translation": "O que você gostaria de entender melhor?",
+    "vocabulary": [
+      [
+        "understand",
+        "entender"
+      ],
+      [
+        "improve",
+        "melhorar"
+      ],
+      [
+        "explain",
+        "explicar"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What would you build if you had unlimited blocks?",
-    "translation": "O que você construiria se tivesse blocos ilimitados?"
+    "translation": "O que você construiria se tivesse blocos ilimitados?",
+    "vocabulary": [
+      [
+        "blocks",
+        "blocos"
+      ],
+      [
+        "build",
+        "construir"
+      ],
+      [
+        "tower",
+        "torre"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What makes learning rewarding?",
-    "translation": "O que torna o aprendizado gratificante?"
+    "translation": "O que torna o aprendizado gratificante?",
+    "vocabulary": [
+      [
+        "rewarding",
+        "gratificante"
+      ],
+      [
+        "progress",
+        "progresso"
+      ],
+      [
+        "discover",
+        "descobrir"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What is something worth practicing?",
-    "translation": "O que vale a pena praticar?"
+    "translation": "O que vale a pena praticar?",
+    "vocabulary": [
+      [
+        "worth",
+        "vale a pena"
+      ],
+      [
+        "practice",
+        "praticar"
+      ],
+      [
+        "improve",
+        "melhorar"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What would your dream library look like?",
-    "translation": "Como seria sua biblioteca dos sonhos?"
+    "translation": "Como seria sua biblioteca dos sonhos?",
+    "vocabulary": [
+      [
+        "library",
+        "biblioteca"
+      ],
+      [
+        "bookshelves",
+        "estantes"
+      ],
+      [
+        "reading corner",
+        "cantinho de leitura"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "What makes a good friend?",
-    "translation": "O que faz um bom amigo?"
+    "translation": "O que faz um bom amigo?",
+    "vocabulary": [
+      [
+        "friend",
+        "amigo"
+      ],
+      [
+        "kind",
+        "gentil"
+      ],
+      [
+        "trust",
+        "confiança"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Is kindness important?",
-    "translation": "A gentileza é importante?"
+    "translation": "A gentileza é importante?",
+    "vocabulary": [
+      [
+        "kindness",
+        "gentileza"
+      ],
+      [
+        "help",
+        "ajudar"
+      ],
+      [
+        "respect",
+        "respeitar"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Are puzzles fun?",
-    "translation": "Quebra-cabeças são divertidos?"
+    "translation": "Quebra-cabeças são divertidos?",
+    "vocabulary": [
+      [
+        "puzzle",
+        "quebra-cabeça"
+      ],
+      [
+        "challenge",
+        "desafio"
+      ],
+      [
+        "solve",
+        "resolver"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Should everyone try a new hobby?",
-    "translation": "Todo mundo deveria experimentar um hobby novo?"
+    "translation": "Todo mundo deveria experimentar um hobby novo?",
+    "vocabulary": [
+      [
+        "hobby",
+        "passatempo"
+      ],
+      [
+        "try",
+        "experimentar"
+      ],
+      [
+        "discover",
+        "descobrir"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "What makes a story exciting?",
-    "translation": "O que torna uma história empolgante?"
+    "translation": "O que torna uma história empolgante?",
+    "vocabulary": [
+      [
+        "exciting",
+        "empolgante"
+      ],
+      [
+        "adventure",
+        "aventura"
+      ],
+      [
+        "surprise",
+        "surpresa"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Is it good to learn another language?",
-    "translation": "É bom aprender outro idioma?"
+    "translation": "É bom aprender outro idioma?",
+    "vocabulary": [
+      [
+        "language",
+        "idioma"
+      ],
+      [
+        "communicate",
+        "comunicar-se"
+      ],
+      [
+        "learn",
+        "aprender"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "What makes a game enjoyable?",
-    "translation": "O que torna um jogo agradável?"
+    "translation": "O que torna um jogo agradável?",
+    "vocabulary": [
+      [
+        "enjoyable",
+        "agradável"
+      ],
+      [
+        "challenge",
+        "desafio"
+      ],
+      [
+        "rules",
+        "regras"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Is teamwork useful?",
-    "translation": "O trabalho em equipe é útil?"
+    "translation": "O trabalho em equipe é útil?",
+    "vocabulary": [
+      [
+        "teamwork",
+        "trabalho em equipe"
+      ],
+      [
+        "share",
+        "compartilhar"
+      ],
+      [
+        "cooperate",
+        "cooperar"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Why is it important to listen?",
-    "translation": "Por que é importante ouvir?"
+    "translation": "Por que é importante ouvir?",
+    "vocabulary": [
+      [
+        "listen",
+        "ouvir"
+      ],
+      [
+        "understand",
+        "entender"
+      ],
+      [
+        "respect",
+        "respeitar"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "What makes a good idea?",
-    "translation": "O que faz uma boa ideia?"
+    "translation": "O que faz uma boa ideia?",
+    "vocabulary": [
+      [
+        "idea",
+        "ideia"
+      ],
+      [
+        "creative",
+        "criativo"
+      ],
+      [
+        "useful",
+        "útil"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What is the funniest animal sound?",
-    "translation": "Qual é o som de animal mais engraçado?"
+    "translation": "Qual é o som de animal mais engraçado?",
+    "vocabulary": [
+      [
+        "animal sound",
+        "som de animal"
+      ],
+      [
+        "moo",
+        "mugido"
+      ],
+      [
+        "quack",
+        "grasnado"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would you name a blue planet?",
-    "translation": "Que nome você daria a um planeta azul?"
+    "translation": "Que nome você daria a um planeta azul?",
+    "vocabulary": [
+      [
+        "planet",
+        "planeta"
+      ],
+      [
+        "blue",
+        "azul"
+      ],
+      [
+        "name",
+        "nome"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What is a funny name for a sandwich?",
-    "translation": "Qual seria um nome engraçado para um sanduíche?"
+    "translation": "Qual seria um nome engraçado para um sanduíche?",
+    "vocabulary": [
+      [
+        "sandwich",
+        "sanduíche"
+      ],
+      [
+        "funny",
+        "engraçado"
+      ],
+      [
+        "name",
+        "nome"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would a cat wear to a party?",
-    "translation": "O que um gato vestiria para uma festa?"
+    "translation": "O que um gato vestiria para uma festa?",
+    "vocabulary": [
+      [
+        "wear",
+        "vestir"
+      ],
+      [
+        "hat",
+        "chapéu"
+      ],
+      [
+        "bow tie",
+        "gravata borboleta"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What color makes you happy?",
-    "translation": "Que cor deixa você feliz?"
+    "translation": "Que cor deixa você feliz?",
+    "vocabulary": [
+      [
+        "color",
+        "cor"
+      ],
+      [
+        "bright",
+        "vivo"
+      ],
+      [
+        "cheerful",
+        "alegre"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What is a silly dance move?",
-    "translation": "Qual é um passo de dança engraçado?"
+    "translation": "Qual é um passo de dança engraçado?",
+    "vocabulary": [
+      [
+        "silly",
+        "bobo"
+      ],
+      [
+        "dance move",
+        "passo de dança"
+      ],
+      [
+        "jump",
+        "pular"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would a tiny dinosaur eat?",
-    "translation": "O que um dinossauro pequenino comeria?"
+    "translation": "O que um dinossauro pequenino comeria?",
+    "vocabulary": [
+      [
+        "tiny",
+        "pequenino"
+      ],
+      [
+        "dinosaur",
+        "dinossauro"
+      ],
+      [
+        "leaves",
+        "folhas"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What shape would your imaginary house be?",
-    "translation": "Qual seria o formato de sua casa imaginária?"
+    "translation": "Qual seria o formato de sua casa imaginária?",
+    "vocabulary": [
+      [
+        "shape",
+        "formato"
+      ],
+      [
+        "round",
+        "redondo"
+      ],
+      [
+        "square",
+        "quadrado"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would you call a flying bicycle?",
-    "translation": "Como você chamaria uma bicicleta voadora?"
+    "translation": "Como você chamaria uma bicicleta voadora?",
+    "vocabulary": [
+      [
+        "flying",
+        "voador"
+      ],
+      [
+        "bicycle",
+        "bicicleta"
+      ],
+      [
+        "wings",
+        "asas"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What is a fun word to say?",
-    "translation": "Qual é uma palavra divertida de falar?"
+    "translation": "Qual é uma palavra divertida de falar?",
+    "vocabulary": [
+      [
+        "word",
+        "palavra"
+      ],
+      [
+        "say",
+        "dizer"
+      ],
+      [
+        "sound",
+        "som"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What do you like about breakfast?",
     "translation": "O que você gosta no café da manhã?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "breakfast",
+        "café da manhã"
+      ],
+      [
+        "toast",
+        "torrada"
+      ],
+      [
+        "eggs",
+        "ovos"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "Do you enjoy quiet moments?",
     "translation": "Você gosta de momentos tranquilos?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "quiet",
+        "tranquilo"
+      ],
+      [
+        "peaceful",
+        "calmo"
+      ],
+      [
+        "silence",
+        "silêncio"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What is a good bedtime routine?",
     "translation": "Qual é uma boa rotina antes de dormir?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "bedtime",
+        "hora de dormir"
+      ],
+      [
+        "brush my teeth",
+        "escovar os dentes"
+      ],
+      [
+        "read",
+        "ler"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What do you like to do after lunch?",
     "translation": "O que você gosta de fazer depois do almoço?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "after lunch",
+        "depois do almoço"
+      ],
+      [
+        "rest",
+        "descansar"
+      ],
+      [
+        "walk",
+        "caminhar"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "Do you like organizing things?",
     "translation": "Você gosta de organizar coisas?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "organize",
+        "organizar"
+      ],
+      [
+        "sort",
+        "separar"
+      ],
+      [
+        "tidy",
+        "arrumar"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What makes a room cozy?",
     "translation": "O que torna um cômodo aconchegante?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "cozy",
+        "aconchegante"
+      ],
+      [
+        "blanket",
+        "cobertor"
+      ],
+      [
+        "soft light",
+        "luz suave"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What is a helpful daily habit?",
     "translation": "Qual é um hábito diário útil?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "habit",
+        "hábito"
+      ],
+      [
+        "daily",
+        "diário"
+      ],
+      [
+        "drink water",
+        "beber água"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "Do you prefer busy or quiet days?",
     "translation": "Você prefere dias agitados ou tranquilos?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "busy",
+        "agitado"
+      ],
+      [
+        "quiet",
+        "tranquilo"
+      ],
+      [
+        "relax",
+        "relaxar"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What makes a morning pleasant?",
     "translation": "O que torna uma manhã agradável?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "pleasant",
+        "agradável"
+      ],
+      [
+        "sunlight",
+        "luz do sol"
+      ],
+      [
+        "breakfast",
+        "café da manhã"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "Do you like making lists?",
     "translation": "Você gosta de fazer listas?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "list",
+        "lista"
+      ],
+      [
+        "tasks",
+        "tarefas"
+      ],
+      [
+        "plan",
+        "planejar"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What is a nice way to take a break?",
     "translation": "Qual é uma maneira agradável de fazer uma pausa?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "take a break",
+        "fazer uma pausa"
+      ],
+      [
+        "stretch",
+        "alongar"
+      ],
+      [
+        "rest",
+        "descansar"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What helps you focus?",
     "translation": "O que ajuda você a se concentrar?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "focus",
+        "concentrar-se"
+      ],
+      [
+        "quiet",
+        "tranquilo"
+      ],
+      [
+        "avoid distractions",
+        "evitar distrações"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "Do you prefer hot or cold days?",
     "translation": "Você prefere dias quentes ou frios?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "hot",
+        "quente"
+      ],
+      [
+        "cold",
+        "frio"
+      ],
+      [
+        "weather",
+        "clima"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What is a fun way to spend free time?",
     "translation": "Qual é uma maneira divertida de passar o tempo livre?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "free time",
+        "tempo livre"
+      ],
+      [
+        "hobby",
+        "passatempo"
+      ],
+      [
+        "relax",
+        "relaxar"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What makes a meal enjoyable?",
     "translation": "O que torna uma refeição agradável?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "meal",
+        "refeição"
+      ],
+      [
+        "taste",
+        "sabor"
+      ],
+      [
+        "company",
+        "companhia"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "Do you enjoy quiet evenings?",
     "translation": "Você gosta de noites tranquilas?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "evening",
+        "noite"
+      ],
+      [
+        "quiet",
+        "tranquilo"
+      ],
+      [
+        "rest",
+        "descansar"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What is a useful thing to carry?",
     "translation": "Qual é uma coisa útil para carregar?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "carry",
+        "carregar"
+      ],
+      [
+        "water bottle",
+        "garrafa de água"
+      ],
+      [
+        "notebook",
+        "caderno"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What helps you stay organized?",
     "translation": "O que ajuda você a se organizar?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "organized",
+        "organizado"
+      ],
+      [
+        "schedule",
+        "cronograma"
+      ],
+      [
+        "reminder",
+        "lembrete"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What is a nice thing to do for someone?",
     "translation": "Qual é uma coisa legal para fazer por alguém?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "kind",
+        "gentil"
+      ],
+      [
+        "help",
+        "ajudar"
+      ],
+      [
+        "share",
+        "compartilhar"
+      ]
+    ]
   },
   {
     "category": "Daily Life",
     "question": "What makes a home comfortable?",
     "translation": "O que torna uma casa confortável?",
-    "hint": "I usually... / Eu geralmente..."
+    "hint": "I usually... / Eu geralmente...",
+    "vocabulary": [
+      [
+        "comfortable",
+        "confortável"
+      ],
+      [
+        "clean",
+        "limpo"
+      ],
+      [
+        "cozy",
+        "aconchegante"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What is your favorite vegetable?",
     "translation": "Qual é seu legume ou verdura favorito?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "carrot",
+        "cenoura"
+      ],
+      [
+        "broccoli",
+        "brócolis"
+      ],
+      [
+        "lettuce",
+        "alface"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What makes a good soup?",
     "translation": "O que faz uma boa sopa?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "soup",
+        "sopa"
+      ],
+      [
+        "broth",
+        "caldo"
+      ],
+      [
+        "vegetables",
+        "legumes e verduras"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "Do you like cheese?",
     "translation": "Você gosta de queijo?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "cheese",
+        "queijo"
+      ],
+      [
+        "creamy",
+        "cremoso"
+      ],
+      [
+        "taste",
+        "sabor"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What would you add to a salad?",
     "translation": "O que você acrescentaria a uma salada?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "salad",
+        "salada"
+      ],
+      [
+        "lettuce",
+        "alface"
+      ],
+      [
+        "dressing",
+        "molho"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "Do you prefer rice or pasta?",
     "translation": "Você prefere arroz ou macarrão?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "rice",
+        "arroz"
+      ],
+      [
+        "pasta",
+        "macarrão"
+      ],
+      [
+        "meal",
+        "refeição"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What drink is refreshing?",
     "translation": "Que bebida é refrescante?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "refreshing",
+        "refrescante"
+      ],
+      [
+        "cold water",
+        "água gelada"
+      ],
+      [
+        "lemonade",
+        "limonada"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What is a good breakfast food?",
     "translation": "Qual é uma boa comida para o café da manhã?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "breakfast",
+        "café da manhã"
+      ],
+      [
+        "oatmeal",
+        "mingau de aveia"
+      ],
+      [
+        "fruit",
+        "fruta"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What flavor of ice cream do you like?",
     "translation": "De que sabor de sorvete você gosta?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "ice cream",
+        "sorvete"
+      ],
+      [
+        "flavor",
+        "sabor"
+      ],
+      [
+        "strawberry",
+        "morango"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "Would you try a purple cake?",
     "translation": "Você experimentaria um bolo roxo?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "purple",
+        "roxo"
+      ],
+      [
+        "cake",
+        "bolo"
+      ],
+      [
+        "try",
+        "experimentar"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What makes bread delicious?",
     "translation": "O que torna o pão delicioso?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "bread",
+        "pão"
+      ],
+      [
+        "fresh",
+        "fresco"
+      ],
+      [
+        "crust",
+        "casca"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What fruit makes good juice?",
     "translation": "Que fruta rende um bom suco?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "juice",
+        "suco"
+      ],
+      [
+        "orange",
+        "laranja"
+      ],
+      [
+        "pineapple",
+        "abacaxi"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What would you cook for a picnic?",
     "translation": "O que você prepararia para um piquenique?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "picnic",
+        "piquenique"
+      ],
+      [
+        "sandwich",
+        "sanduíche"
+      ],
+      [
+        "prepare",
+        "preparar"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "Do you like crunchy food?",
     "translation": "Você gosta de comida crocante?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "crunchy",
+        "crocante"
+      ],
+      [
+        "crackers",
+        "biscoitos salgados"
+      ],
+      [
+        "carrot",
+        "cenoura"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What is a good pancake topping?",
     "translation": "Qual é uma boa cobertura para panqueca?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "pancake",
+        "panqueca"
+      ],
+      [
+        "topping",
+        "cobertura"
+      ],
+      [
+        "honey",
+        "mel"
+      ]
+    ]
   },
   {
     "category": "Food & Drinks",
     "question": "What would you name a new cookie?",
     "translation": "Que nome você daria a um biscoito novo?",
-    "hint": "I would eat... / Eu comeria..."
+    "hint": "I would eat... / Eu comeria...",
+    "vocabulary": [
+      [
+        "cookie",
+        "biscoito"
+      ],
+      [
+        "name",
+        "nome"
+      ],
+      [
+        "chocolate chips",
+        "gotas de chocolate"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "Do you like making things by hand?",
     "translation": "Você gosta de fazer coisas à mão?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "by hand",
+        "à mão"
+      ],
+      [
+        "craft",
+        "artesanato"
+      ],
+      [
+        "make",
+        "fazer"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What would you paint on a canvas?",
     "translation": "O que você pintaria em uma tela?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "canvas",
+        "tela de pintura"
+      ],
+      [
+        "paint",
+        "pintar"
+      ],
+      [
+        "landscape",
+        "paisagem"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "Would you try origami?",
     "translation": "Você experimentaria origami?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "origami",
+        "origami"
+      ],
+      [
+        "fold",
+        "dobrar"
+      ],
+      [
+        "paper",
+        "papel"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What is fun about board games?",
     "translation": "O que é divertido nos jogos de tabuleiro?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "board game",
+        "jogo de tabuleiro"
+      ],
+      [
+        "dice",
+        "dado"
+      ],
+      [
+        "strategy",
+        "estratégia"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "Do you like collecting things?",
     "translation": "Você gosta de colecionar coisas?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "collect",
+        "colecionar"
+      ],
+      [
+        "collection",
+        "coleção"
+      ],
+      [
+        "stickers",
+        "adesivos"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What would you make with clay?",
     "translation": "O que você faria com argila?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "clay",
+        "argila"
+      ],
+      [
+        "shape",
+        "moldar"
+      ],
+      [
+        "sculpture",
+        "escultura"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "Would you like to learn magic tricks?",
     "translation": "Você gostaria de aprender truques de mágica?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "magic trick",
+        "truque de mágica"
+      ],
+      [
+        "card",
+        "cartão"
+      ],
+      [
+        "practice",
+        "praticar"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What kind of book sounds interesting?",
     "translation": "Que tipo de livro parece interessante?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "book",
+        "livro"
+      ],
+      [
+        "mystery",
+        "mistério"
+      ],
+      [
+        "adventure",
+        "aventura"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What would you put in a scrapbook?",
     "translation": "O que você colocaria em um álbum de recortes?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "scrapbook",
+        "álbum de recortes"
+      ],
+      [
+        "photos",
+        "fotos"
+      ],
+      [
+        "memories",
+        "lembranças"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "Do you enjoy word games?",
     "translation": "Você gosta de jogos de palavras?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "word game",
+        "jogo de palavras"
+      ],
+      [
+        "letters",
+        "letras"
+      ],
+      [
+        "guess",
+        "adivinhar"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What can you build with cardboard?",
     "translation": "O que você consegue construir com papelão?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "cardboard",
+        "papelão"
+      ],
+      [
+        "build",
+        "construir"
+      ],
+      [
+        "model",
+        "maquete"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "Would you try gardening?",
     "translation": "Você experimentaria jardinagem?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "gardening",
+        "jardinagem"
+      ],
+      [
+        "plant",
+        "plantar"
+      ],
+      [
+        "water",
+        "regar"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What is fun about taking photos?",
     "translation": "O que é divertido em tirar fotos?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "take photos",
+        "tirar fotos"
+      ],
+      [
+        "camera",
+        "câmera"
+      ],
+      [
+        "capture",
+        "registrar"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "What would you design on a T-shirt?",
     "translation": "O que você desenharia em uma camiseta?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "T-shirt",
+        "camiseta"
+      ],
+      [
+        "design",
+        "desenhar"
+      ],
+      [
+        "pattern",
+        "estampa"
+      ]
+    ]
   },
   {
     "category": "Hobbies",
     "question": "Do you enjoy learning dance steps?",
     "translation": "Você gosta de aprender passos de dança?",
-    "hint": "I enjoy... / Eu gosto de..."
+    "hint": "I enjoy... / Eu gosto de...",
+    "vocabulary": [
+      [
+        "dance steps",
+        "passos de dança"
+      ],
+      [
+        "rhythm",
+        "ritmo"
+      ],
+      [
+        "practice",
+        "praticar"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What makes a song memorable?",
     "translation": "O que torna uma música memorável?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "memorable",
+        "memorável"
+      ],
+      [
+        "melody",
+        "melodia"
+      ],
+      [
+        "chorus",
+        "refrão"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "Do you like stories with happy endings?",
     "translation": "Você gosta de histórias com finais felizes?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "happy ending",
+        "final feliz"
+      ],
+      [
+        "story",
+        "história"
+      ],
+      [
+        "character",
+        "personagem"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What would you call a band?",
     "translation": "Que nome você daria a uma banda?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "band",
+        "banda"
+      ],
+      [
+        "music",
+        "música"
+      ],
+      [
+        "name",
+        "nome"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "Would you watch a movie about space?",
     "translation": "Você assistiria a um filme sobre o espaço?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "space",
+        "espaço"
+      ],
+      [
+        "movie",
+        "filme"
+      ],
+      [
+        "planet",
+        "planeta"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What makes a good cartoon character?",
     "translation": "O que faz um bom personagem de desenho animado?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "cartoon character",
+        "personagem de desenho"
+      ],
+      [
+        "personality",
+        "personalidade"
+      ],
+      [
+        "funny",
+        "engraçado"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "Do you like instrumental music?",
     "translation": "Você gosta de música instrumental?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "instrumental",
+        "instrumental"
+      ],
+      [
+        "melody",
+        "melodia"
+      ],
+      [
+        "instruments",
+        "instrumentos"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What sound is relaxing?",
     "translation": "Que som é relaxante?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "relaxing",
+        "relaxante"
+      ],
+      [
+        "rain",
+        "chuva"
+      ],
+      [
+        "waves",
+        "ondas"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What would you put in a music video?",
     "translation": "O que você colocaria em um videoclipe?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "music video",
+        "videoclipe"
+      ],
+      [
+        "scene",
+        "cena"
+      ],
+      [
+        "dance",
+        "dança"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "Do you enjoy musicals?",
     "translation": "Você gosta de musicais?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "musical",
+        "musical"
+      ],
+      [
+        "singing",
+        "canto"
+      ],
+      [
+        "stage",
+        "palco"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What makes a hero interesting?",
     "translation": "O que torna um herói interessante?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "hero",
+        "herói"
+      ],
+      [
+        "brave",
+        "corajoso"
+      ],
+      [
+        "personality",
+        "personalidade"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "Would you rather play drums or guitar?",
     "translation": "Você preferiria tocar bateria ou guitarra?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "drums",
+        "bateria"
+      ],
+      [
+        "guitar",
+        "guitarra"
+      ],
+      [
+        "play",
+        "tocar"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What kind of story makes you laugh?",
     "translation": "Que tipo de história faz você rir?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "laugh",
+        "rir"
+      ],
+      [
+        "joke",
+        "piada"
+      ],
+      [
+        "comedy",
+        "comédia"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What is a fun theme for a movie?",
     "translation": "Qual é um tema divertido para um filme?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "theme",
+        "tema"
+      ],
+      [
+        "movie",
+        "filme"
+      ],
+      [
+        "adventure",
+        "aventura"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "Do you like songs with fast rhythms?",
     "translation": "Você gosta de músicas com ritmos rápidos?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "fast",
+        "rápido"
+      ],
+      [
+        "rhythm",
+        "ritmo"
+      ],
+      [
+        "beat",
+        "batida"
+      ]
+    ]
   },
   {
     "category": "Music & Entertainment",
     "question": "What would you name a fictional superhero?",
     "translation": "Que nome você daria a um super-herói fictício?",
-    "hint": "I prefer... / Eu prefiro..."
+    "hint": "I prefer... / Eu prefiro...",
+    "vocabulary": [
+      [
+        "fictional",
+        "fictício"
+      ],
+      [
+        "superhero",
+        "super-herói"
+      ],
+      [
+        "power",
+        "poder"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What is an amazing sea animal?",
     "translation": "Qual é um animal marinho incrível?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "sea animal",
+        "animal marinho"
+      ],
+      [
+        "octopus",
+        "polvo"
+      ],
+      [
+        "seahorse",
+        "cavalo-marinho"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "Do you like butterflies?",
     "translation": "Você gosta de borboletas?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "butterfly",
+        "borboleta"
+      ],
+      [
+        "wings",
+        "asas"
+      ],
+      [
+        "colorful",
+        "colorido"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What makes a tree useful?",
     "translation": "O que torna uma árvore útil?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "tree",
+        "árvore"
+      ],
+      [
+        "shade",
+        "sombra"
+      ],
+      [
+        "oxygen",
+        "oxigênio"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What bird would you like to draw?",
     "translation": "Que pássaro você gostaria de desenhar?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "bird",
+        "pássaro"
+      ],
+      [
+        "feathers",
+        "penas"
+      ],
+      [
+        "draw",
+        "desenhar"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What is beautiful about the sky?",
     "translation": "O que há de bonito no céu?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "sky",
+        "céu"
+      ],
+      [
+        "clouds",
+        "nuvens"
+      ],
+      [
+        "stars",
+        "estrelas"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "Would you rather see a dolphin or a whale?",
     "translation": "Você preferiria ver um golfinho ou uma baleia?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "dolphin",
+        "golfinho"
+      ],
+      [
+        "whale",
+        "baleia"
+      ],
+      [
+        "ocean",
+        "oceano"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What animal has an interesting shape?",
     "translation": "Que animal tem um formato interessante?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "shape",
+        "formato"
+      ],
+      [
+        "shell",
+        "casco"
+      ],
+      [
+        "long neck",
+        "pescoço comprido"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What can plants teach us?",
     "translation": "O que as plantas podem nos ensinar?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "plants",
+        "plantas"
+      ],
+      [
+        "growth",
+        "crescimento"
+      ],
+      [
+        "patience",
+        "paciência"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "Do you like the sound of rain?",
     "translation": "Você gosta do som da chuva?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "sound",
+        "som"
+      ],
+      [
+        "rain",
+        "chuva"
+      ],
+      [
+        "calm",
+        "calmo"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What is special about the ocean?",
     "translation": "O que há de especial no oceano?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "ocean",
+        "oceano"
+      ],
+      [
+        "waves",
+        "ondas"
+      ],
+      [
+        "marine life",
+        "vida marinha"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What animal is good at hiding?",
     "translation": "Que animal é bom em se esconder?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "hide",
+        "esconder-se"
+      ],
+      [
+        "camouflage",
+        "camuflagem"
+      ],
+      [
+        "chameleon",
+        "camaleão"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What would you plant in a garden?",
     "translation": "O que você plantaria em um jardim?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "plant",
+        "plantar"
+      ],
+      [
+        "seeds",
+        "sementes"
+      ],
+      [
+        "flowers",
+        "flores"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What makes clean water important?",
     "translation": "O que torna a água limpa importante?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "clean water",
+        "água limpa"
+      ],
+      [
+        "health",
+        "saúde"
+      ],
+      [
+        "life",
+        "vida"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "Do you prefer sunsets or sunrises?",
     "translation": "Você prefere o pôr do sol ou o nascer do sol?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "sunset",
+        "pôr do sol"
+      ],
+      [
+        "sunrise",
+        "nascer do sol"
+      ],
+      [
+        "horizon",
+        "horizonte"
+      ]
+    ]
   },
   {
     "category": "Animals & Nature",
     "question": "What can we reuse to reduce waste?",
     "translation": "O que podemos reutilizar para reduzir o lixo?",
-    "hint": "My favorite... is... / Meu favorito é..."
+    "hint": "My favorite... is... / Meu favorito é...",
+    "vocabulary": [
+      [
+        "reuse",
+        "reutilizar"
+      ],
+      [
+        "waste",
+        "lixo"
+      ],
+      [
+        "bottle",
+        "garrafa"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "Would you visit an island made of candy?",
     "translation": "Você visitaria uma ilha feita de doces?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "island",
+        "ilha"
+      ],
+      [
+        "candy",
+        "doce"
+      ],
+      [
+        "imagine",
+        "imaginar"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What makes a library a nice place?",
     "translation": "O que torna uma biblioteca um lugar agradável?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "library",
+        "biblioteca"
+      ],
+      [
+        "quiet",
+        "tranquilo"
+      ],
+      [
+        "books",
+        "livros"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What can you find in a zoo?",
     "translation": "O que você pode encontrar em um zoológico?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "zoo",
+        "zoológico"
+      ],
+      [
+        "animals",
+        "animais"
+      ],
+      [
+        "habitat",
+        "habitat"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "Would you explore an imaginary cave?",
     "translation": "Você exploraria uma caverna imaginária?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "cave",
+        "caverna"
+      ],
+      [
+        "explore",
+        "explorar"
+      ],
+      [
+        "crystal",
+        "cristal"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What would a city in the sky look like?",
     "translation": "Como seria uma cidade no céu?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "sky",
+        "céu"
+      ],
+      [
+        "city",
+        "cidade"
+      ],
+      [
+        "floating",
+        "flutuante"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "Do you prefer boats or bicycles for a trip?",
     "translation": "Você prefere barcos ou bicicletas para um passeio?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "boat",
+        "barco"
+      ],
+      [
+        "bicycle",
+        "bicicleta"
+      ],
+      [
+        "trip",
+        "passeio"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What would you see in a dinosaur museum?",
     "translation": "O que você veria em um museu de dinossauros?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "dinosaur",
+        "dinossauro"
+      ],
+      [
+        "museum",
+        "museu"
+      ],
+      [
+        "fossil",
+        "fóssil"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What makes a beach enjoyable?",
     "translation": "O que torna uma praia agradável?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "beach",
+        "praia"
+      ],
+      [
+        "sand",
+        "areia"
+      ],
+      [
+        "waves",
+        "ondas"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "Would you visit a planet with two moons?",
     "translation": "Você visitaria um planeta com duas luas?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "planet",
+        "planeta"
+      ],
+      [
+        "moon",
+        "lua"
+      ],
+      [
+        "orbit",
+        "órbita"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What would you pack for a fictional adventure?",
     "translation": "O que você levaria para uma aventura fictícia?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "pack",
+        "arrumar a mochila"
+      ],
+      [
+        "adventure",
+        "aventura"
+      ],
+      [
+        "supplies",
+        "suprimentos"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What makes a garden a peaceful place?",
     "translation": "O que torna um jardim um lugar tranquilo?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "peaceful",
+        "tranquilo"
+      ],
+      [
+        "garden",
+        "jardim"
+      ],
+      [
+        "flowers",
+        "flores"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "Would you explore an imaginary underwater city?",
     "translation": "Você exploraria uma cidade submarina imaginária?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "underwater",
+        "submarino"
+      ],
+      [
+        "city",
+        "cidade"
+      ],
+      [
+        "explore",
+        "explorar"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What is fun about a science museum?",
     "translation": "O que é divertido em um museu de ciências?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "science museum",
+        "museu de ciências"
+      ],
+      [
+        "experiment",
+        "experimento"
+      ],
+      [
+        "discover",
+        "descobrir"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "What would a perfect playground include?",
     "translation": "O que um parquinho perfeito incluiria?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "playground",
+        "parquinho"
+      ],
+      [
+        "slide",
+        "escorregador"
+      ],
+      [
+        "swing",
+        "balanço"
+      ]
+    ]
   },
   {
     "category": "Travel & Places",
     "question": "Would you prefer a trip in a balloon or a spaceship?",
     "translation": "Você preferiria uma viagem de balão ou de nave espacial?",
-    "hint": "I would visit... / Eu visitaria..."
+    "hint": "I would visit... / Eu visitaria...",
+    "vocabulary": [
+      [
+        "balloon",
+        "balão"
+      ],
+      [
+        "spaceship",
+        "nave espacial"
+      ],
+      [
+        "flight",
+        "voo"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you do with a magic pencil?",
     "translation": "O que você faria com um lápis mágico?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "magic pencil",
+        "lápis mágico"
+      ],
+      [
+        "draw",
+        "desenhar"
+      ],
+      [
+        "erase",
+        "apagar"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would a school for dragons teach?",
     "translation": "O que uma escola para dragões ensinaria?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "dragon",
+        "dragão"
+      ],
+      [
+        "school",
+        "escola"
+      ],
+      [
+        "teach",
+        "ensinar"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you name a magic book?",
     "translation": "Que nome você daria a um livro mágico?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "magic book",
+        "livro mágico"
+      ],
+      [
+        "spell",
+        "feitiço"
+      ],
+      [
+        "title",
+        "título"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would a friendly alien eat?",
     "translation": "O que um alienígena amigável comeria?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "alien",
+        "alienígena"
+      ],
+      [
+        "friendly",
+        "amigável"
+      ],
+      [
+        "food",
+        "comida"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would your imaginary vehicle look like?",
     "translation": "Como seria seu veículo imaginário?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "vehicle",
+        "veículo"
+      ],
+      [
+        "wheels",
+        "rodas"
+      ],
+      [
+        "design",
+        "projetar"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "If trees could sing, what would they sing?",
     "translation": "Se as árvores pudessem cantar, o que cantariam?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "tree",
+        "árvore"
+      ],
+      [
+        "sing",
+        "cantar"
+      ],
+      [
+        "song",
+        "canção"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you find in a magic box?",
     "translation": "O que você encontraria em uma caixa mágica?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "magic box",
+        "caixa mágica"
+      ],
+      [
+        "treasure",
+        "tesouro"
+      ],
+      [
+        "surprise",
+        "surpresa"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would a tiny robot carry?",
     "translation": "O que um robô pequenino carregaria?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "tiny",
+        "pequenino"
+      ],
+      [
+        "robot",
+        "robô"
+      ],
+      [
+        "carry",
+        "carregar"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would a city of animals look like?",
     "translation": "Como seria uma cidade de animais?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "city",
+        "cidade"
+      ],
+      [
+        "animals",
+        "animais"
+      ],
+      [
+        "buildings",
+        "prédios"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you do with an invisible umbrella?",
     "translation": "O que você faria com um guarda-chuva invisível?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "invisible",
+        "invisível"
+      ],
+      [
+        "umbrella",
+        "guarda-chuva"
+      ],
+      [
+        "rain",
+        "chuva"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you put in a museum of the future?",
     "translation": "O que você colocaria em um museu do futuro?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "future",
+        "futuro"
+      ],
+      [
+        "museum",
+        "museu"
+      ],
+      [
+        "invention",
+        "invenção"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would a talking clock say?",
     "translation": "O que um relógio falante diria?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "clock",
+        "relógio"
+      ],
+      [
+        "time",
+        "tempo"
+      ],
+      [
+        "talk",
+        "falar"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would a flying library look like?",
     "translation": "Como seria uma biblioteca voadora?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "flying",
+        "voador"
+      ],
+      [
+        "library",
+        "biblioteca"
+      ],
+      [
+        "bookshelves",
+        "estantes"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you name a new imaginary color?",
     "translation": "Que nome você daria a uma nova cor imaginária?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "imaginary",
+        "imaginário"
+      ],
+      [
+        "color",
+        "cor"
+      ],
+      [
+        "shade",
+        "tonalidade"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you teach a friendly giant?",
     "translation": "O que você ensinaria a um gigante amigável?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "giant",
+        "gigante"
+      ],
+      [
+        "teach",
+        "ensinar"
+      ],
+      [
+        "friendly",
+        "amigável"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would a magical kitchen make?",
     "translation": "O que uma cozinha mágica prepararia?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "kitchen",
+        "cozinha"
+      ],
+      [
+        "magical",
+        "mágico"
+      ],
+      [
+        "cook",
+        "cozinhar"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you design for a moon festival?",
     "translation": "O que você criaria para um festival lunar?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "moon",
+        "lua"
+      ],
+      [
+        "festival",
+        "festival"
+      ],
+      [
+        "design",
+        "criar"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would a cloud house need?",
     "translation": "Do que uma casa de nuvens precisaria?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "cloud",
+        "nuvem"
+      ],
+      [
+        "house",
+        "casa"
+      ],
+      [
+        "roof",
+        "telhado"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would you ask a wise owl?",
     "translation": "O que você perguntaria a uma coruja sábia?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "wise",
+        "sábio"
+      ],
+      [
+        "owl",
+        "coruja"
+      ],
+      [
+        "question",
+        "pergunta"
+      ]
+    ]
   },
   {
     "category": "Imagination",
     "question": "What would a friendly dinosaur learn at school?",
     "translation": "O que um dinossauro amigável aprenderia na escola?",
-    "hint": "If I could..., I would... / Se eu pudesse..., eu..."
+    "hint": "If I could..., I would... / Se eu pudesse..., eu...",
+    "vocabulary": [
+      [
+        "dinosaur",
+        "dinossauro"
+      ],
+      [
+        "school",
+        "escola"
+      ],
+      [
+        "learn",
+        "aprender"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Cookies or crackers?",
     "translation": "Biscoitos doces ou salgados?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "cookie",
+        "biscoito doce"
+      ],
+      [
+        "cracker",
+        "biscoito salgado"
+      ],
+      [
+        "crunchy",
+        "crocante"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Painting or photography?",
     "translation": "Pintura ou fotografia?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "painting",
+        "pintura"
+      ],
+      [
+        "photography",
+        "fotografia"
+      ],
+      [
+        "art",
+        "arte"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Ocean or lake?",
     "translation": "Oceano ou lago?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "ocean",
+        "oceano"
+      ],
+      [
+        "lake",
+        "lago"
+      ],
+      [
+        "water",
+        "água"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Gold or silver?",
     "translation": "Ouro ou prata?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "gold",
+        "ouro"
+      ],
+      [
+        "silver",
+        "prata"
+      ],
+      [
+        "shiny",
+        "brilhante"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Puzzles or riddles?",
     "translation": "Quebra-cabeças ou enigmas?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "puzzle",
+        "quebra-cabeça"
+      ],
+      [
+        "riddle",
+        "enigma"
+      ],
+      [
+        "solve",
+        "resolver"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Strawberries or grapes?",
     "translation": "Morangos ou uvas?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "strawberry",
+        "morango"
+      ],
+      [
+        "grape",
+        "uva"
+      ],
+      [
+        "fruit",
+        "fruta"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Piano or violin?",
     "translation": "Piano ou violino?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "piano",
+        "piano"
+      ],
+      [
+        "violin",
+        "violino"
+      ],
+      [
+        "instrument",
+        "instrumento"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Jackets or sweaters?",
     "translation": "Jaquetas ou suéteres?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "jacket",
+        "jaqueta"
+      ],
+      [
+        "sweater",
+        "suéter"
+      ],
+      [
+        "warm",
+        "quente"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Kites or paper planes?",
     "translation": "Pipas ou aviões de papel?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "kite",
+        "pipa"
+      ],
+      [
+        "paper plane",
+        "avião de papel"
+      ],
+      [
+        "fly",
+        "voar"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Castles or spaceships?",
     "translation": "Castelos ou naves espaciais?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "castle",
+        "castelo"
+      ],
+      [
+        "spaceship",
+        "nave espacial"
+      ],
+      [
+        "explore",
+        "explorar"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Gardens or libraries?",
     "translation": "Jardins ou bibliotecas?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "garden",
+        "jardim"
+      ],
+      [
+        "library",
+        "biblioteca"
+      ],
+      [
+        "quiet",
+        "tranquilo"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Soup or salad?",
     "translation": "Sopa ou salada?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "soup",
+        "sopa"
+      ],
+      [
+        "salad",
+        "salada"
+      ],
+      [
+        "meal",
+        "refeição"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Raincoats or umbrellas?",
     "translation": "Capas de chuva ou guarda-chuvas?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "raincoat",
+        "capa de chuva"
+      ],
+      [
+        "umbrella",
+        "guarda-chuva"
+      ],
+      [
+        "rain",
+        "chuva"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Turtles or rabbits?",
     "translation": "Tartarugas ou coelhos?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "turtle",
+        "tartaruga"
+      ],
+      [
+        "rabbit",
+        "coelho"
+      ],
+      [
+        "animal",
+        "animal"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Comedy books or mystery books?",
     "translation": "Livros de comédia ou de mistério?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "comedy",
+        "comédia"
+      ],
+      [
+        "mystery",
+        "mistério"
+      ],
+      [
+        "book",
+        "livro"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Drawing with markers or colored pencils?",
     "translation": "Desenhar com canetinhas ou lápis de cor?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "marker",
+        "canetinha"
+      ],
+      [
+        "colored pencil",
+        "lápis de cor"
+      ],
+      [
+        "draw",
+        "desenhar"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Ice cream or fruit salad?",
     "translation": "Sorvete ou salada de frutas?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "ice cream",
+        "sorvete"
+      ],
+      [
+        "fruit salad",
+        "salada de frutas"
+      ],
+      [
+        "dessert",
+        "sobremesa"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Clouds or stars?",
     "translation": "Nuvens ou estrelas?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "cloud",
+        "nuvem"
+      ],
+      [
+        "star",
+        "estrela"
+      ],
+      [
+        "sky",
+        "céu"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Chess or dominoes?",
     "translation": "Xadrez ou dominó?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "chess",
+        "xadrez"
+      ],
+      [
+        "dominoes",
+        "dominó"
+      ],
+      [
+        "strategy",
+        "estratégia"
+      ]
+    ]
   },
   {
     "category": "This or That",
     "question": "Smoothies or milkshakes?",
     "translation": "Vitaminas de frutas ou milk-shakes?",
-    "hint": "I choose... because... / Eu escolho... porque..."
+    "hint": "I choose... because... / Eu escolho... porque...",
+    "vocabulary": [
+      [
+        "smoothie",
+        "vitamina de frutas"
+      ],
+      [
+        "milkshake",
+        "milk-shake"
+      ],
+      [
+        "drink",
+        "bebida"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What makes a good question?",
     "translation": "O que faz uma boa pergunta?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "question",
+        "pergunta"
+      ],
+      [
+        "clear",
+        "claro"
+      ],
+      [
+        "curiosity",
+        "curiosidade"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "Do you like learning new expressions?",
     "translation": "Você gosta de aprender expressões novas?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "expression",
+        "expressão"
+      ],
+      [
+        "phrase",
+        "frase"
+      ],
+      [
+        "learn",
+        "aprender"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What is a useful classroom object?",
     "translation": "Qual é um objeto útil em sala de aula?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "classroom",
+        "sala de aula"
+      ],
+      [
+        "object",
+        "objeto"
+      ],
+      [
+        "whiteboard",
+        "quadro branco"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What helps you understand a story?",
     "translation": "O que ajuda você a entender uma história?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "understand",
+        "entender"
+      ],
+      [
+        "story",
+        "história"
+      ],
+      [
+        "context",
+        "contexto"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "Do you like making vocabulary cards?",
     "translation": "Você gosta de fazer cartões de vocabulário?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "vocabulary",
+        "vocabulário"
+      ],
+      [
+        "flashcard",
+        "cartão de estudo"
+      ],
+      [
+        "review",
+        "revisar"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What is fun about learning with pictures?",
     "translation": "O que é divertido em aprender com imagens?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "picture",
+        "imagem"
+      ],
+      [
+        "visual",
+        "visual"
+      ],
+      [
+        "learn",
+        "aprender"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What makes a good example?",
     "translation": "O que faz um bom exemplo?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "example",
+        "exemplo"
+      ],
+      [
+        "clear",
+        "claro"
+      ],
+      [
+        "simple",
+        "simples"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "Would you like to learn a tongue twister?",
     "translation": "Você gostaria de aprender um trava-língua?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "tongue twister",
+        "trava-língua"
+      ],
+      [
+        "pronunciation",
+        "pronúncia"
+      ],
+      [
+        "repeat",
+        "repetir"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What helps you remember a sentence?",
     "translation": "O que ajuda você a lembrar uma frase?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "sentence",
+        "frase"
+      ],
+      [
+        "remember",
+        "lembrar"
+      ],
+      [
+        "repeat",
+        "repetir"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "Do you prefer short or long stories?",
     "translation": "Você prefere histórias curtas ou longas?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "short",
+        "curto"
+      ],
+      [
+        "long",
+        "longo"
+      ],
+      [
+        "story",
+        "história"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What is a fun way to review a lesson?",
     "translation": "Qual é uma maneira divertida de revisar uma aula?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "review",
+        "revisar"
+      ],
+      [
+        "lesson",
+        "aula"
+      ],
+      [
+        "quiz",
+        "questionário"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What can we learn from mistakes?",
     "translation": "O que podemos aprender com os erros?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "mistake",
+        "erro"
+      ],
+      [
+        "learn",
+        "aprender"
+      ],
+      [
+        "improve",
+        "melhorar"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What English greeting do you like?",
     "translation": "De qual cumprimento em inglês você gosta?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "greeting",
+        "cumprimento"
+      ],
+      [
+        "hello",
+        "olá"
+      ],
+      [
+        "good morning",
+        "bom dia"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What makes instructions easy to follow?",
     "translation": "O que torna instruções fáceis de seguir?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "instructions",
+        "instruções"
+      ],
+      [
+        "follow",
+        "seguir"
+      ],
+      [
+        "steps",
+        "etapas"
+      ]
+    ]
   },
   {
     "category": "School & Learning",
     "question": "What is a good topic for an English game?",
     "translation": "Qual é um bom tema para um jogo de inglês?",
-    "hint": "I learn best when... / Eu aprendo melhor quando..."
+    "hint": "I learn best when... / Eu aprendo melhor quando...",
+    "vocabulary": [
+      [
+        "topic",
+        "tema"
+      ],
+      [
+        "English",
+        "inglês"
+      ],
+      [
+        "game",
+        "jogo"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What would a helpful alarm clock do?",
     "translation": "O que um despertador útil faria?",
-    "hint": "Technology can... / A tecnologia pode..."
+    "hint": "Technology can... / A tecnologia pode...",
+    "vocabulary": [
+      [
+        "alarm clock",
+        "despertador"
+      ],
+      [
+        "wake up",
+        "acordar"
+      ],
+      [
+        "reminder",
+        "lembrete"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What makes a website clear?",
     "translation": "O que torna um site claro?",
-    "hint": "Technology can... / A tecnologia pode..."
+    "hint": "Technology can... / A tecnologia pode...",
+    "vocabulary": [
+      [
+        "website",
+        "site"
+      ],
+      [
+        "clear",
+        "claro"
+      ],
+      [
+        "navigation",
+        "navegação"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "Would you design a robot that waters plants?",
     "translation": "Você criaria um robô que rega plantas?",
-    "hint": "Technology can... / A tecnologia pode..."
+    "hint": "Technology can... / A tecnologia pode...",
+    "vocabulary": [
+      [
+        "water",
+        "regar"
+      ],
+      [
+        "plants",
+        "plantas"
+      ],
+      [
+        "robot",
+        "robô"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What can a calculator help us do?",
     "translation": "O que uma calculadora pode nos ajudar a fazer?",
-    "hint": "Technology can... / A tecnologia pode..."
+    "hint": "Technology can... / A tecnologia pode...",
+    "vocabulary": [
+      [
+        "calculator",
+        "calculadora"
+      ],
+      [
+        "numbers",
+        "números"
+      ],
+      [
+        "calculate",
+        "calcular"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What would a digital dictionary include?",
     "translation": "O que um dicionário digital incluiria?",
-    "hint": "Technology can... / A tecnologia pode..."
+    "hint": "Technology can... / A tecnologia pode...",
+    "vocabulary": [
+      [
+        "dictionary",
+        "dicionário"
+      ],
+      [
+        "definition",
+        "definição"
+      ],
+      [
+        "pronunciation",
+        "pronúncia"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What makes a game controller comfortable?",
     "translation": "O que torna um controle de jogo confortável?",
-    "hint": "Technology can... / A tecnologia pode..."
+    "hint": "Technology can... / A tecnologia pode...",
+    "vocabulary": [
+      [
+        "controller",
+        "controle"
+      ],
+      [
+        "comfortable",
+        "confortável"
+      ],
+      [
+        "buttons",
+        "botões"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What can a camera show us?",
     "translation": "O que uma câmera pode nos mostrar?",
-    "hint": "Technology can... / A tecnologia pode..."
+    "hint": "Technology can... / A tecnologia pode...",
+    "vocabulary": [
+      [
+        "camera",
+        "câmera"
+      ],
+      [
+        "image",
+        "imagem"
+      ],
+      [
+        "record",
+        "registrar"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "Would you like a robot that sorts recycling?",
     "translation": "Você gostaria de um robô que separa materiais recicláveis?",
-    "hint": "Technology can... / A tecnologia pode..."
+    "hint": "Technology can... / A tecnologia pode...",
+    "vocabulary": [
+      [
+        "sort",
+        "separar"
+      ],
+      [
+        "recycling",
+        "reciclagem"
+      ],
+      [
+        "materials",
+        "materiais"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What makes a good educational video?",
     "translation": "O que faz um bom vídeo educativo?",
-    "hint": "Technology can... / A tecnologia pode..."
+    "hint": "Technology can... / A tecnologia pode...",
+    "vocabulary": [
+      [
+        "educational",
+        "educativo"
+      ],
+      [
+        "video",
+        "vídeo"
+      ],
+      [
+        "explanation",
+        "explicação"
+      ]
+    ]
   },
   {
     "category": "Technology",
     "question": "What tool could make drawing easier?",
     "translation": "Que ferramenta poderia facilitar o desenho?",
-    "hint": "Technology can... / A tecnologia pode..."
+    "hint": "Technology can... / A tecnologia pode...",
+    "vocabulary": [
+      [
+        "tool",
+        "ferramenta"
+      ],
+      [
+        "drawing",
+        "desenho"
+      ],
+      [
+        "easier",
+        "mais fácil"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What is fun about playing catch?",
     "translation": "O que é divertido em brincar de jogar e pegar uma bola?",
-    "hint": "I would try... / Eu experimentaria..."
+    "hint": "I would try... / Eu experimentaria...",
+    "vocabulary": [
+      [
+        "play catch",
+        "jogar e pegar uma bola"
+      ],
+      [
+        "throw",
+        "arremessar"
+      ],
+      [
+        "catch",
+        "pegar"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What makes a good warm-up?",
     "translation": "O que faz um bom aquecimento?",
-    "hint": "I would try... / Eu experimentaria..."
+    "hint": "I would try... / Eu experimentaria...",
+    "vocabulary": [
+      [
+        "warm-up",
+        "aquecimento"
+      ],
+      [
+        "stretch",
+        "alongar"
+      ],
+      [
+        "movement",
+        "movimento"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "Do you like jumping rope?",
     "translation": "Você gosta de pular corda?",
-    "hint": "I would try... / Eu experimentaria..."
+    "hint": "I would try... / Eu experimentaria...",
+    "vocabulary": [
+      [
+        "jump rope",
+        "pular corda"
+      ],
+      [
+        "jump",
+        "pular"
+      ],
+      [
+        "rhythm",
+        "ritmo"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What would you name a fictional sports team?",
     "translation": "Que nome você daria a uma equipe esportiva fictícia?",
-    "hint": "I would try... / Eu experimentaria..."
+    "hint": "I would try... / Eu experimentaria...",
+    "vocabulary": [
+      [
+        "sports team",
+        "equipe esportiva"
+      ],
+      [
+        "fictional",
+        "fictício"
+      ],
+      [
+        "mascot",
+        "mascote"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What makes a race exciting?",
     "translation": "O que torna uma corrida empolgante?",
-    "hint": "I would try... / Eu experimentaria..."
+    "hint": "I would try... / Eu experimentaria...",
+    "vocabulary": [
+      [
+        "race",
+        "corrida"
+      ],
+      [
+        "speed",
+        "velocidade"
+      ],
+      [
+        "finish line",
+        "linha de chegada"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "Would you try table tennis?",
     "translation": "Você experimentaria tênis de mesa?",
-    "hint": "I would try... / Eu experimentaria..."
+    "hint": "I would try... / Eu experimentaria...",
+    "vocabulary": [
+      [
+        "table tennis",
+        "tênis de mesa"
+      ],
+      [
+        "racket",
+        "raquete"
+      ],
+      [
+        "ball",
+        "bola"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What is a fun activity with a ball?",
     "translation": "Qual é uma atividade divertida com uma bola?",
-    "hint": "I would try... / Eu experimentaria..."
+    "hint": "I would try... / Eu experimentaria...",
+    "vocabulary": [
+      [
+        "ball",
+        "bola"
+      ],
+      [
+        "throw",
+        "arremessar"
+      ],
+      [
+        "kick",
+        "chutar"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What makes a good coach?",
     "translation": "O que faz um bom treinador?",
-    "hint": "I would try... / Eu experimentaria..."
+    "hint": "I would try... / Eu experimentaria...",
+    "vocabulary": [
+      [
+        "coach",
+        "treinador"
+      ],
+      [
+        "encourage",
+        "incentivar"
+      ],
+      [
+        "teach",
+        "ensinar"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "Do you prefer stretching or dancing?",
     "translation": "Você prefere alongar ou dançar?",
-    "hint": "I would try... / Eu experimentaria..."
+    "hint": "I would try... / Eu experimentaria...",
+    "vocabulary": [
+      [
+        "stretch",
+        "alongar"
+      ],
+      [
+        "dance",
+        "dançar"
+      ],
+      [
+        "flexibility",
+        "flexibilidade"
+      ]
+    ]
   },
   {
     "category": "Sports & Activities",
     "question": "What would a new sport look like?",
     "translation": "Como seria um esporte novo?",
-    "hint": "I would try... / Eu experimentaria..."
+    "hint": "I would try... / Eu experimentaria...",
+    "vocabulary": [
+      [
+        "sport",
+        "esporte"
+      ],
+      [
+        "rules",
+        "regras"
+      ],
+      [
+        "invent",
+        "inventar"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What shape would you choose for a party decoration?",
     "translation": "Que formato você escolheria para uma decoração de festa?",
-    "hint": "We can celebrate by... / Podemos comemorar..."
+    "hint": "We can celebrate by... / Podemos comemorar...",
+    "vocabulary": [
+      [
+        "shape",
+        "formato"
+      ],
+      [
+        "decoration",
+        "decoração"
+      ],
+      [
+        "star",
+        "estrela"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What would you write on a thank-you card?",
     "translation": "O que você escreveria em um cartão de agradecimento?",
-    "hint": "We can celebrate by... / Podemos comemorar..."
+    "hint": "We can celebrate by... / Podemos comemorar...",
+    "vocabulary": [
+      [
+        "thank-you card",
+        "cartão de agradecimento"
+      ],
+      [
+        "thank you",
+        "obrigado"
+      ],
+      [
+        "message",
+        "mensagem"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What makes a costume creative?",
     "translation": "O que torna uma fantasia criativa?",
-    "hint": "We can celebrate by... / Podemos comemorar..."
+    "hint": "We can celebrate by... / Podemos comemorar...",
+    "vocabulary": [
+      [
+        "costume",
+        "fantasia"
+      ],
+      [
+        "creative",
+        "criativo"
+      ],
+      [
+        "design",
+        "criar"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What would you bring to an imaginary festival?",
     "translation": "O que você levaria a um festival imaginário?",
-    "hint": "We can celebrate by... / Podemos comemorar..."
+    "hint": "We can celebrate by... / Podemos comemorar...",
+    "vocabulary": [
+      [
+        "festival",
+        "festival"
+      ],
+      [
+        "bring",
+        "levar"
+      ],
+      [
+        "imaginary",
+        "imaginário"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What is a fun way to welcome someone?",
     "translation": "Qual é uma maneira divertida de receber alguém?",
-    "hint": "We can celebrate by... / Podemos comemorar..."
+    "hint": "We can celebrate by... / Podemos comemorar...",
+    "vocabulary": [
+      [
+        "welcome",
+        "receber"
+      ],
+      [
+        "greet",
+        "cumprimentar"
+      ],
+      [
+        "smile",
+        "sorrir"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What would you make for a celebration?",
     "translation": "O que você faria para uma comemoração?",
-    "hint": "We can celebrate by... / Podemos comemorar..."
+    "hint": "We can celebrate by... / Podemos comemorar...",
+    "vocabulary": [
+      [
+        "celebration",
+        "comemoração"
+      ],
+      [
+        "make",
+        "fazer"
+      ],
+      [
+        "decorations",
+        "decorações"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What colors look festive together?",
     "translation": "Que cores ficam festivas juntas?",
-    "hint": "We can celebrate by... / Podemos comemorar..."
+    "hint": "We can celebrate by... / Podemos comemorar...",
+    "vocabulary": [
+      [
+        "festive",
+        "festivo"
+      ],
+      [
+        "colors",
+        "cores"
+      ],
+      [
+        "bright",
+        "vivo"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What makes a parade interesting?",
     "translation": "O que torna um desfile interessante?",
-    "hint": "We can celebrate by... / Podemos comemorar..."
+    "hint": "We can celebrate by... / Podemos comemorar...",
+    "vocabulary": [
+      [
+        "parade",
+        "desfile"
+      ],
+      [
+        "music",
+        "música"
+      ],
+      [
+        "costumes",
+        "fantasias"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What would a book festival include?",
     "translation": "O que um festival de livros incluiria?",
-    "hint": "We can celebrate by... / Podemos comemorar..."
+    "hint": "We can celebrate by... / Podemos comemorar...",
+    "vocabulary": [
+      [
+        "book festival",
+        "festival de livros"
+      ],
+      [
+        "reading",
+        "leitura"
+      ],
+      [
+        "author",
+        "autor"
+      ]
+    ]
   },
   {
     "category": "Culture & Celebrations",
     "question": "What is a nice way to say congratulations?",
     "translation": "Qual é uma maneira legal de dar os parabéns?",
-    "hint": "We can celebrate by... / Podemos comemorar..."
+    "hint": "We can celebrate by... / Podemos comemorar...",
+    "vocabulary": [
+      [
+        "congratulations",
+        "parabéns"
+      ],
+      [
+        "achievement",
+        "conquista"
+      ],
+      [
+        "well done",
+        "muito bem"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What would you like to make from recycled materials?",
     "translation": "O que você gostaria de fazer com materiais reciclados?",
-    "hint": "I would like to... / Eu gostaria de..."
+    "hint": "I would like to... / Eu gostaria de...",
+    "vocabulary": [
+      [
+        "recycled materials",
+        "materiais reciclados"
+      ],
+      [
+        "reuse",
+        "reutilizar"
+      ],
+      [
+        "craft",
+        "artesanato"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What is a good skill to practice slowly?",
     "translation": "Qual é uma boa habilidade para praticar aos poucos?",
-    "hint": "I would like to... / Eu gostaria de..."
+    "hint": "I would like to... / Eu gostaria de...",
+    "vocabulary": [
+      [
+        "skill",
+        "habilidade"
+      ],
+      [
+        "slowly",
+        "devagar"
+      ],
+      [
+        "practice",
+        "praticar"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What would you like to learn about animals?",
     "translation": "O que você gostaria de aprender sobre animais?",
-    "hint": "I would like to... / Eu gostaria de..."
+    "hint": "I would like to... / Eu gostaria de...",
+    "vocabulary": [
+      [
+        "animals",
+        "animais"
+      ],
+      [
+        "habitat",
+        "habitat"
+      ],
+      [
+        "behavior",
+        "comportamento"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What helps a team reach a goal?",
     "translation": "O que ajuda uma equipe a atingir uma meta?",
-    "hint": "I would like to... / Eu gostaria de..."
+    "hint": "I would like to... / Eu gostaria de...",
+    "vocabulary": [
+      [
+        "reach a goal",
+        "atingir uma meta"
+      ],
+      [
+        "team",
+        "equipe"
+      ],
+      [
+        "cooperation",
+        "cooperação"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What would you like to draw better?",
     "translation": "O que você gostaria de desenhar melhor?",
-    "hint": "I would like to... / Eu gostaria de..."
+    "hint": "I would like to... / Eu gostaria de...",
+    "vocabulary": [
+      [
+        "draw",
+        "desenhar"
+      ],
+      [
+        "practice",
+        "praticar"
+      ],
+      [
+        "sketch",
+        "esboço"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What would you like to learn about space?",
     "translation": "O que você gostaria de aprender sobre o espaço?",
-    "hint": "I would like to... / Eu gostaria de..."
+    "hint": "I would like to... / Eu gostaria de...",
+    "vocabulary": [
+      [
+        "space",
+        "espaço"
+      ],
+      [
+        "planet",
+        "planeta"
+      ],
+      [
+        "galaxy",
+        "galáxia"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What is a small achievement worth celebrating?",
     "translation": "Qual é uma pequena conquista que merece ser comemorada?",
-    "hint": "I would like to... / Eu gostaria de..."
+    "hint": "I would like to... / Eu gostaria de...",
+    "vocabulary": [
+      [
+        "achievement",
+        "conquista"
+      ],
+      [
+        "celebrate",
+        "comemorar"
+      ],
+      [
+        "effort",
+        "esforço"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What would you like to make with your hands?",
     "translation": "O que você gostaria de fazer com suas mãos?",
-    "hint": "I would like to... / Eu gostaria de..."
+    "hint": "I would like to... / Eu gostaria de...",
+    "vocabulary": [
+      [
+        "hands",
+        "mãos"
+      ],
+      [
+        "handmade",
+        "feito à mão"
+      ],
+      [
+        "create",
+        "criar"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What helps you finish a puzzle?",
     "translation": "O que ajuda você a terminar um quebra-cabeça?",
-    "hint": "I would like to... / Eu gostaria de..."
+    "hint": "I would like to... / Eu gostaria de...",
+    "vocabulary": [
+      [
+        "finish",
+        "terminar"
+      ],
+      [
+        "puzzle",
+        "quebra-cabeça"
+      ],
+      [
+        "piece",
+        "peça"
+      ]
+    ]
   },
   {
     "category": "Goals & Dreams",
     "question": "What would you like to explain in English?",
     "translation": "O que você gostaria de explicar em inglês?",
-    "hint": "I would like to... / Eu gostaria de..."
+    "hint": "I would like to... / Eu gostaria de...",
+    "vocabulary": [
+      [
+        "explain",
+        "explicar"
+      ],
+      [
+        "English",
+        "inglês"
+      ],
+      [
+        "describe",
+        "descrever"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Is sharing useful?",
     "translation": "Compartilhar é útil?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "share",
+        "compartilhar"
+      ],
+      [
+        "help",
+        "ajudar"
+      ],
+      [
+        "useful",
+        "útil"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "What makes an apology meaningful?",
     "translation": "O que torna um pedido de desculpas significativo?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "apology",
+        "pedido de desculpas"
+      ],
+      [
+        "sincere",
+        "sincero"
+      ],
+      [
+        "sorry",
+        "desculpe"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Is reading a good way to learn?",
     "translation": "Ler é uma boa maneira de aprender?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "reading",
+        "leitura"
+      ],
+      [
+        "learn",
+        "aprender"
+      ],
+      [
+        "knowledge",
+        "conhecimento"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "What makes a rule fair?",
     "translation": "O que torna uma regra justa?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "rule",
+        "regra"
+      ],
+      [
+        "fair",
+        "justo"
+      ],
+      [
+        "equal",
+        "igual"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Is it important to take breaks?",
     "translation": "É importante fazer pausas?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "take breaks",
+        "fazer pausas"
+      ],
+      [
+        "rest",
+        "descansar"
+      ],
+      [
+        "focus",
+        "concentrar-se"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "What makes a good gift idea?",
     "translation": "O que faz uma boa ideia de presente?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "gift",
+        "presente"
+      ],
+      [
+        "idea",
+        "ideia"
+      ],
+      [
+        "thoughtful",
+        "atencioso"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Is creativity useful in school?",
     "translation": "A criatividade é útil na escola?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "creativity",
+        "criatividade"
+      ],
+      [
+        "school",
+        "escola"
+      ],
+      [
+        "imagine",
+        "imaginar"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "What makes a conversation pleasant?",
     "translation": "O que torna uma conversa agradável?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "conversation",
+        "conversa"
+      ],
+      [
+        "pleasant",
+        "agradável"
+      ],
+      [
+        "listen",
+        "ouvir"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Is it good to ask questions?",
     "translation": "É bom fazer perguntas?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "ask questions",
+        "fazer perguntas"
+      ],
+      [
+        "curiosity",
+        "curiosidade"
+      ],
+      [
+        "understand",
+        "entender"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "What makes a place welcoming?",
     "translation": "O que torna um lugar acolhedor?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "welcoming",
+        "acolhedor"
+      ],
+      [
+        "place",
+        "lugar"
+      ],
+      [
+        "friendly",
+        "amigável"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Is patience helpful when learning?",
     "translation": "A paciência ajuda na aprendizagem?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "patience",
+        "paciência"
+      ],
+      [
+        "learning",
+        "aprendizagem"
+      ],
+      [
+        "progress",
+        "progresso"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "What makes a group project successful?",
     "translation": "O que faz um projeto em grupo dar certo?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "group project",
+        "projeto em grupo"
+      ],
+      [
+        "teamwork",
+        "trabalho em equipe"
+      ],
+      [
+        "successful",
+        "bem-sucedido"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Is recycling worth doing?",
     "translation": "Vale a pena reciclar?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "recycling",
+        "reciclagem"
+      ],
+      [
+        "waste",
+        "lixo"
+      ],
+      [
+        "environment",
+        "meio ambiente"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "What makes a story easy to understand?",
     "translation": "O que torna uma história fácil de entender?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "story",
+        "história"
+      ],
+      [
+        "clear",
+        "claro"
+      ],
+      [
+        "understand",
+        "entender"
+      ]
+    ]
   },
   {
     "category": "Opinions",
     "question": "Why is practice important?",
     "translation": "Por que praticar é importante?",
-    "hint": "I think... because... / Eu acho... porque..."
+    "hint": "I think... because... / Eu acho... porque...",
+    "vocabulary": [
+      [
+        "practice",
+        "prática"
+      ],
+      [
+        "improve",
+        "melhorar"
+      ],
+      [
+        "progress",
+        "progresso"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would you name a green giraffe?",
     "translation": "Que nome você daria a uma girafa verde?",
-    "hint": "I would pick... / Eu escolheria..."
+    "hint": "I would pick... / Eu escolheria...",
+    "vocabulary": [
+      [
+        "giraffe",
+        "girafa"
+      ],
+      [
+        "green",
+        "verde"
+      ],
+      [
+        "name",
+        "nome"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would a pancake say if it could talk?",
     "translation": "O que uma panqueca diria se pudesse falar?",
-    "hint": "I would pick... / Eu escolheria..."
+    "hint": "I would pick... / Eu escolheria...",
+    "vocabulary": [
+      [
+        "pancake",
+        "panqueca"
+      ],
+      [
+        "talk",
+        "falar"
+      ],
+      [
+        "breakfast",
+        "café da manhã"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What is a funny shape for a hat?",
     "translation": "Qual é um formato engraçado para um chapéu?",
-    "hint": "I would pick... / Eu escolheria..."
+    "hint": "I would pick... / Eu escolheria...",
+    "vocabulary": [
+      [
+        "shape",
+        "formato"
+      ],
+      [
+        "hat",
+        "chapéu"
+      ],
+      [
+        "funny",
+        "engraçado"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would a robot's favorite snack be?",
     "translation": "Qual seria o lanche favorito de um robô?",
-    "hint": "I would pick... / Eu escolheria..."
+    "hint": "I would pick... / Eu escolheria...",
+    "vocabulary": [
+      [
+        "robot",
+        "robô"
+      ],
+      [
+        "snack",
+        "lanche"
+      ],
+      [
+        "favorite",
+        "favorito"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would you name a sleepy cloud?",
     "translation": "Que nome você daria a uma nuvem sonolenta?",
-    "hint": "I would pick... / Eu escolheria..."
+    "hint": "I would pick... / Eu escolheria...",
+    "vocabulary": [
+      [
+        "sleepy",
+        "sonolento"
+      ],
+      [
+        "cloud",
+        "nuvem"
+      ],
+      [
+        "name",
+        "nome"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would a penguin put in a backpack?",
     "translation": "O que um pinguim colocaria em uma mochila?",
-    "hint": "I would pick... / Eu escolheria..."
+    "hint": "I would pick... / Eu escolheria...",
+    "vocabulary": [
+      [
+        "penguin",
+        "pinguim"
+      ],
+      [
+        "backpack",
+        "mochila"
+      ],
+      [
+        "carry",
+        "carregar"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What is a silly name for a fictional pet?",
     "translation": "Qual seria um nome engraçado para um animal de estimação fictício?",
-    "hint": "I would pick... / Eu escolheria..."
+    "hint": "I would pick... / Eu escolheria...",
+    "vocabulary": [
+      [
+        "fictional",
+        "fictício"
+      ],
+      [
+        "pet",
+        "animal de estimação"
+      ],
+      [
+        "silly",
+        "bobo"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would a musical tree sound like?",
     "translation": "Que som uma árvore musical faria?",
-    "hint": "I would pick... / Eu escolheria..."
+    "hint": "I would pick... / Eu escolheria...",
+    "vocabulary": [
+      [
+        "musical",
+        "musical"
+      ],
+      [
+        "tree",
+        "árvore"
+      ],
+      [
+        "sound",
+        "som"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would you draw on a giant balloon?",
     "translation": "O que você desenharia em um balão gigante?",
-    "hint": "I would pick... / Eu escolheria..."
+    "hint": "I would pick... / Eu escolheria...",
+    "vocabulary": [
+      [
+        "giant",
+        "gigante"
+      ],
+      [
+        "balloon",
+        "balão"
+      ],
+      [
+        "draw",
+        "desenhar"
+      ]
+    ]
   },
   {
     "category": "Fun & Random",
     "question": "What would a superhero spoon do?",
     "translation": "O que uma colher super-heroína faria?",
-    "hint": "I would pick... / Eu escolheria..."
+    "hint": "I would pick... / Eu escolheria...",
+    "vocabulary": [
+      [
+        "superhero",
+        "super-herói"
+      ],
+      [
+        "spoon",
+        "colher"
+      ],
+      [
+        "power",
+        "poder"
+      ]
+    ]
   }
 ]
