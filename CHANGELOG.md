@@ -2,6 +2,12 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.23 — Academy Focus
+
+- Replace stacked simulation panels with focused activity states, explicit phase indicators, compact wallet context and in-place completion. Keep the desktop lesson rail, add a mobile lesson chooser and contextual help with a wide-screen sidebar or responsive modal/sheet. Keep restart/help and the next-lesson action near the exercise; step-specific controls remain in the active panel.
+- Preserve all 17 simulated lessons, role tracks, guided/quick settings and browser-local progress. Close and dispose Academy dialogs on session reset. Shared stylesheet and controller used by both Academy entry points.
+- JavaScript syntax checked and 26 mock-DOM assertions passed, including six complete simulated workflows, opening all 17 lessons, incorrect wallet selection, batch back navigation, help and lesson selection, remount and role filtering. Real desktop/mobile browser layout, focus and interaction acceptance remain pending. No backend changes.
+
 ## V0.10.22 — Academy & Quick Guide Refresh
 
 - Align staff quick guides and training with the current wallet directory, catalog checkout, product editor, staged rewards, user management tabs, report filters/details, sign-in and settings navigation.
