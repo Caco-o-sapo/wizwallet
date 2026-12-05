@@ -1,17 +1,17 @@
 "use strict";
 const mobileMedia=matchMedia("(max-width: 760px)");
 const mobileTabs={
- wallet:["walletTab","Wallet"],history:["studentHistoryTab","History"],card:["studentCardTab","WizCard"],batch:["batchTab","Rewards"],users:["usersTab","Users"],codes:["codesTab","Access codes"],reports:["reportsTab","Reports & history"],play:["playTab","Play"],support:["supportTab","Support"],store:["storeTab","Store"],settings:["settingsTab","Settings"]
+ wallet:["walletTab","Wallet"],history:["studentHistoryTab","History"],card:["studentCardTab","WizCard"],batch:["batchTab","Rewards"],users:["usersTab","Users"],codes:["codesTab","Access codes"],reports:["reportsTab","Reports & history"],play:["playTab","Play"],support:["supportTab","Support"],store:["storeTab","Store"],academy:["academyTab","Training"],settings:["settingsTab","Settings"]
 };
 const navigationSets={
  student:{primary:["wallet","store","play"],groups:[["Learning",["wallet","history","card","store","play"]],["Preferences",["settings"]]]},
- teacher:{primary:["wallet","batch"],groups:[["Atendimento",["wallet","batch"]],["Preferências",["settings"]]]},
- cashier:{primary:["wallet","store"],groups:[["Atendimento",["wallet","store"]],["Preferências",["settings"]]]},
- admin:{primary:["wallet","store","users"],groups:[["Atendimento",["wallet","store","batch"]],["Gestão",["users","codes","reports"]],["Preferências",["support","settings"]]]}
+ teacher:{primary:["wallet","batch","academy"],groups:[["Atendimento",["wallet","batch"]],["Equipe",["academy"]],["Preferências",["settings"]]]},
+ cashier:{primary:["wallet","store","academy"],groups:[["Atendimento",["wallet","store"]],["Equipe",["academy"]],["Preferências",["settings"]]]},
+ admin:{primary:["wallet","store","users"],groups:[["Atendimento",["wallet","store","batch"]],["Gestão",["users","codes","reports"]],["Equipe",["academy","support"]],["Preferências",["settings"]]]}
 };
 let navCollapsed=false;
 try{navCollapsed=localStorage.getItem("wizwallet-nav-collapsed")==="1";}catch{}
-function navText(name){const labels={wallet:["Wallet","Carteiras"],history:["History","Histórico"],card:["WizCard","WizCard"],batch:["Rewards","Recompensas"],users:["Users","Usuários"],codes:["Invites","Convites"],reports:["Reports","Relatórios"],play:["WizPlay","WizPlay"],support:["Support","Suporte"],store:["WizStore","WizStore"],settings:["Settings","Configurações"]};return labels[name][staffPortuguese?1:0];}
+function navText(name){const labels={wallet:["Wallet","Carteiras"],history:["History","Histórico"],card:["WizCard","WizCard"],batch:["Rewards","Recompensas"],users:["Users","Usuários"],codes:["Invites","Convites"],reports:["Reports","Relatórios"],play:["WizPlay","WizPlay"],support:["Support","Suporte"],store:["WizStore","WizStore"],academy:["Training","Treinamento"],settings:["Settings","Configurações"]};return labels[name][staffPortuguese?1:0];}
 function renderDesktopNav(page,config){
  const nav=$("adminNav"),label=$("staffNavLabel");
  nav.querySelectorAll(".nav-group-heading,.nav-collapse,.desktop-brand,.desktop-account").forEach(node=>node.remove());
