@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.20 — User Management Refresh
+**Current implementation milestone: V0.10.21 — Staff Workspace Refresh
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -165,6 +165,10 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.20 — User Management Refresh
 
 - Responsive account directory with 12 accounts per page, grouped filters and focused account management dialog. Lazy loading of recovery and history sections. Existing admin-only RPCs, account protection, review confirmations and recovery identity verification unchanged. Browser and role-specific validation pending.
+
+### V0.10.21 — Staff Workspace Refresh
+
+- Focused staff wallet directory and student workspace, staged group rewards, compact reporting metrics, modal filters and transaction detail views. Existing authorization, ledger and stock operations, review confirmations and retry safeguards unchanged. Authenticated desktop/mobile regression testing pending.
 
 ## Product decisions and safeguards
 
