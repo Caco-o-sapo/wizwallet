@@ -2,6 +2,13 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.22 — Academy & Quick Guide Refresh
+
+- Align staff quick guides and training with the current wallet directory, catalog checkout, product editor, staged rewards, user management tabs, report filters/details, sign-in and settings navigation.
+- Add five guide topics and simulated lessons: product management, account management, password recovery, reports, and reading/accessibility. Total: 15 guide topics and 17 Academy lessons (teacher: 8; cashier: 10; administrator: 17).
+- Replace unsupported participation reward category with Homework/Tarefa; simulate individual reward confirmation and the two-stage group workflow. Recovery training remains hypothetical and does not enable issuance. Existing browser-local training progress and role tracks retained.
+- Static JavaScript syntax and guide-to-lesson role mappings checked. Authenticated and standalone browser interaction testing pending. No backend changes.
+
 ## V0.10.21 — Staff Workspace Refresh
 
 - Focused staff wallets, staged group rewards, report filter modal and compact transaction records with detail dialogs. Existing backend rules preserved; browser validation pending.
