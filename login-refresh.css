@@ -45,3 +45,6 @@
 :root[data-text-size=larger] .pilot #login.login-layout{grid-template-columns:minmax(0,1fr);max-width:600px}
 :root[data-text-size=larger] .pilot #login .login-hero{display:block}
 :root[data-text-size=larger] .pilot #login .wallet-art.wally-login{width:76px;margin:8px auto}
+
+.pilot #login.login-layout[hidden]{display:none!important}
+#login .login-session-details summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
