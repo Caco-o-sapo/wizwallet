@@ -48,3 +48,5 @@ Private pilot, fictional accounts only. A feature implemented in code is not nec
 
 ## Decisions
 No real money or transfers. No personal email required for students. Keep credentials and invitation codes private. Only authorized school staff manage accounts; no production data until school approval and security review.
+
+- V0.9.11 — Navigation Refresh: grouped collapsible desktop sidebar, role-specific mobile navigation and More menu (including student history and WizCard), compact workspace tabs. Existing page handlers and role gates retained. Browser/device and accessibility regression tests pending.
