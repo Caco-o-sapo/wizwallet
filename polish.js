@@ -108,6 +108,20 @@ function appendStudentOverview(host){
  shortcut("WizTalk","Today's conversation","Let's talk","talkTab","…","Responda à pergunta do dia.");
  appendWalletTour(grid);
  host.append(grid);if(typeof wizHomeMotion==="function")wizHomeMotion(grid);
+ appendOfficialResources(host);
+}
+// External school resources: direct links, no credentials or wallet information shared.
+function appendOfficialResources(host){
+ const section=el("section",undefined,"panel official-resources"),head=el("div",undefined,"official-resources-head"),copy=el("div"),grid=el("div",undefined,"official-resources-grid");
+ copy.append(el("span","WIZARD RESOURCES","eyebrow"),el("h2","Keep learning"),el("p","Access the official Wizard platforms.","muted"),ptGuide("Acesse as plataformas oficiais da Wizard. Os links abrem em outra página."));
+ head.append(copy);section.append(head);
+ const entries=[["Learning Hub","Online classes","https://wizardlearninghub.com/","class","Sistema de aulas online"],["Wiz.Me","Official school app","https://app.newwizme.com.br/","app","Aplicativo oficial da escola"]];
+ for(const [name,desc,url,kind,pt] of entries){
+ const link=el("a",undefined,"official-resource-link");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.referrerPolicy="no-referrer";link.setAttribute("aria-label",name+" — "+desc+" (opens in a new tab)");
+ const icon=el("span",undefined,"official-resource-icon");icon.setAttribute("aria-hidden","true");const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.7");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");const path=document.createElementNS(svg.namespaceURI,"path");path.setAttribute("d",kind==="class"?"M3 4h18v13H3z M8 21h8 M12 17v4 M10 8l5 3-5 3z":"M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M10 18h4");svg.append(path);icon.append(svg);
+ const text=el("span",undefined,"official-resource-copy");text.append(el("strong",name),el("small",desc),ptGuide(pt));const arrow=el("span","↗","official-resource-arrow");arrow.setAttribute("aria-hidden","true");link.append(icon,text,arrow);grid.append(link);
+ }
+ section.append(grid);host.append(section);
 }
 const prefDefaults={font:"system",size:"normal",spacing:"normal",contrast:false,motion:false,palette:"default"};
 let reading={...prefDefaults};
