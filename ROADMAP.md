@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.9 — WizPlay Gameplay Update**
+**Current implementation milestone: V0.10.10 — Wizard Resources
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -125,6 +125,14 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.9 — WizPlay Gameplay Update
 
 - Added 275 original thematic vocabulary/sentence entries across 11 book collections; 500 distinct placements within collections for matching/building. Supplementary material is not an official lesson glossary. Separate local rotation cycles for each free-practice game and collection. Added game-specific letter, reveal, flip, matching, retry and completion animations, including confirmed daily guesses. Five-letter bank and server daily schedule unchanged. Browser, mobile and pedagogical alignment tests pending.
+
+### V0.10.9.1 — Collection counts
+
+- Dynamic eligible-item counts per game and book, replacing hardcoded labels.
+
+### V0.10.10 — Wizard Resources
+
+- Compact responsive student-home shortcuts to Learning Hub and Wiz.Me. External navigation only; no account integration or data exchange. Browser and destination checks pending.
 
 ## Product decisions and safeguards
 
