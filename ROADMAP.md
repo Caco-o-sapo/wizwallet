@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.2 — WizTalk Notifications & Learning Support**
+**Current implementation milestone: V0.10.3 — Meet Wally, Again!**
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -17,6 +17,8 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 | P2 | Further learning and UX improvements based on pilot feedback | Backlog |
 
 ## Release milestones
+
+- **V0.10.3 (implemented):** expanded mascot presence, compact mobile layouts and additional WizTalk/help appearances. Visual acceptance pending.
 
 - **V0.10.2 (implemented):** WizTalk prompt bank, learning support, community interactions and notification infrastructure. Actual device delivery is not yet verified.
 - **V1.0 RC (planned):** school authorization, fictional-account acceptance suite, security and privacy review, recovery validation, backup/restore and paper balance reconciliation.
@@ -83,6 +85,10 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 - V0.10.0.1: responsive two-column conversation workspace, community feed, improved composer and Portuguese help. All initial prompts translated.
 - V0.10.1: expand to 365 unique prompts across 15 categories, all translated into Brazilian Portuguese (database counts verified). Teacher's Pick for approved answers and personal streak based on consecutive days with approved answers. No competitive ranking.
 - V0.10.2: question-pattern sentence starters, three curated bilingual vocabulary items for each bank question (1,095 total; coverage verified in repository), generic help for manual prompts, per-account/browser unread indicator, device-specific opt-in Web Push settings, service worker notification and deep link, server dispatcher with private subscription storage, protected keys and scheduled delivery. Initialization returned HTTP 200 with no subscribed devices; both Cron jobs confirmed active. Delivery, permissions, cancellation and browser/device acceptance remain unverified. This is an implementation milestone, not a production release.
+
+### V0.10.3 — Meet Wally, Again!
+
+- Expanded responsive mascot presence across login, balance, store, Academy, WizTalk, guide and help panels. Compact artwork replaces narrow-screen hiding rules; enlarged-text layouts wrap artwork to preserve content. Original six poses and decorative semantics retained. Browser/device acceptance pending; no backend changes.
 
 ## Product decisions and safeguards
 
