@@ -5,7 +5,7 @@ const mobileTabs={
 };
 const navigationSets={
  student:{primary:["wallet","store","play"],groups:[["Learning",["wallet","history","card","store","play"]],["Preferences",["settings"]]]},
- teacher:{primary:["wallet","batch","academy"],groups:[["Atendimento",["wallet","batch"]],["Equipe",["guide","academy"]],["Preferências",["settings"]]]},
+ teacher:{primary:["wallet","batch","store"],groups:[["Atendimento",["wallet","batch","store"]],["Equipe",["guide","academy"]],["Preferências",["settings"]]]},
  cashier:{primary:["wallet","store","academy"],groups:[["Atendimento",["wallet","store"]],["Equipe",["guide","academy"]],["Preferências",["settings"]]]},
  admin:{primary:["wallet","store","users"],groups:[["Atendimento",["wallet","store","batch"]],["Gestão",["users","codes","reports"]],["Equipe",["guide","academy","support"]],["Preferências",["settings"]]]}
 };
