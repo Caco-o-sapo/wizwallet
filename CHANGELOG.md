@@ -2,6 +2,10 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.20 — User Management Refresh
+
+- Responsive user directory, focused account dialog and lazy history/recovery sections. Existing admin-only authorization and confirmation flows preserved. Browser validation pending.
+
 ## V0.10.19 — Login Experience Refresh
 
 - Simplified responsive sign-in screen, expandable session guidance and clearer recovery/enrollment actions. Preserve Wally and existing authentication behavior. Browser validation pending.
