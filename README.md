@@ -8,7 +8,7 @@
 
 A digital school rewards wallet, physical school store companion, English practice hub and moderated school community.
 
-[![Version](https://img.shields.io/badge/version-0.10.18.1-142e4b?style=flat-square)](ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-0.10.19-142e4b?style=flat-square)](ROADMAP.md)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-087da9?style=flat-square)](https://wizwallet.pages.dev)
 [![Backend](https://img.shields.io/badge/backend-Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
 [![Status](https://img.shields.io/badge/status-Pre--release-eabf55?style=flat-square)](ROADMAP.md)
@@ -195,3 +195,7 @@ Default typography is self-hosted Open Sans (regular and italic, SIL OFL), with 
 ### V0.10.18.1 — Product Editor Refresh
 
 - Responsive create/edit dialog with grouped fields, live student-facing preview, visibility and stock guidance, and sticky header/actions. Existing product RPCs, revision checks and separate inventory adjustments preserved. Browser validation pending.
+
+### V0.10.19 — Login Experience Refresh
+
+- Compact responsive login layout, clear primary action, password recovery next to password controls, expandable session guidance, invitation explanation and desktop benefit panel with Wally. Header installation entry retained; duplicate login promo hidden. Existing authentication, registration and session handlers unchanged. Browser and mobile acceptance pending.
