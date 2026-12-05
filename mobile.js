@@ -4,7 +4,7 @@ const mobileTabs={
  wallet:["walletTab","Wallet"],history:["studentHistoryTab","History"],card:["studentCardTab","WizCard"],batch:["batchTab","Rewards"],users:["usersTab","Users"],codes:["codesTab","Access codes"],reports:["reportsTab","Reports & history"],play:["playTab","Play"],support:["supportTab","Support"],store:["storeTab","Store"],talk:["talkTab","WizTalk"],guide:["guideTab","Quick guide"],academy:["academyTab","Training"],settings:["settingsTab","Settings"]
 };
 const navigationSets={
- student:{primary:["wallet","play","talk"],groups:[["Learning",["wallet","history","card","store","play","talk"]],["Preferences",["settings"]]]},
+ student:{primary:["wallet","play","talk"],groups:[["Learning",["wallet","history","store","play","talk"]],["Preferences",["settings"]]]},
  teacher:{primary:["wallet","batch","store"],groups:[["Atendimento",["wallet","batch","store"]],["Equipe",["talk","guide","academy"]],["Preferências",["settings"]]]},
  cashier:{primary:["wallet","store","academy"],groups:[["Atendimento",["wallet","store"]],["Equipe",["guide","academy"]],["Preferências",["settings"]]]},
  admin:{primary:["wallet","store","users"],groups:[["Atendimento",["wallet","store","batch"]],["Gestão",["users","codes","reports"]],["Equipe",["talk","guide","academy","support"]],["Preferências",["settings"]]]}
