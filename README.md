@@ -8,7 +8,7 @@
 
 A digital school rewards wallet, physical school store companion, English practice hub and moderated school community.
 
-[![Version](https://img.shields.io/badge/version-0.10.5-142e4b?style=flat-square)](ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-0.10.6-142e4b?style=flat-square)](ROADMAP.md)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-087da9?style=flat-square)](https://wizwallet.pages.dev)
 [![Backend](https://img.shields.io/badge/backend-Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
 [![Status](https://img.shields.io/badge/status-Pre--release-eabf55?style=flat-square)](ROADMAP.md)
@@ -83,6 +83,7 @@ Permissions are enforced by the backend, not simply by hiding navigation items.
 - **Access:** invitation-based registration, password authentication, account settings and optional remembered sessions.
 - **Guided onboarding:** eight bilingual student steps with Wally, optional avatar/book choices, module previews and replay from Settings.
 - **Personalization:** book-specific accents, avatars, light/dark/system themes, reading controls, high contrast, reduced motion and alternative color palettes.
+- **Motion:** finite page, dialog, dashboard and onboarding transitions, tactile controls and mascot greetings with reduced-motion support.
 - **Responsive experience:** collapsible desktop sidebar, mobile bottom navigation and contextual menus.
 - **Language support:** English-first student experience, Portuguese staff interface and optional Portuguese learning guidance.
 - **Support:** structured technical reports and an administrator inbox.
