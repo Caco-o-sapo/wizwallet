@@ -7,6 +7,6 @@ Wally is an original anthropomorphic blue wallet with a gold W$ coin, card, clas
 - brand.css: responsive sizing, monochrome alternative for accessibility palettes.
 - assets/wiz-pattern.svg: repeat motif with coins, wallet and sparkles.
 
-Use art within existing space, not extra cards or navigation. Keep actual feedback in text and do not add animated distractions. Mascot is decorative (aria-hidden); never replace functional icons, avatars, balances, QR codes, warnings or instructions. Staff surfaces stay restrained. Do not recolor semantic credit/debit or puzzle statuses. Existing app logo and PWA icons are retained.
+Use art within existing space, not extra cards or navigation. Keep compact mascot artwork visible on narrow screens; wrap or stack when enlarged text needs more room. Use contextual poses in module headers and relevant empty states, without floating overlays. Keep actual feedback in text and do not add animated distractions. Mascot is decorative (aria-hidden); never replace functional icons, avatars, balances, QR codes, warnings or instructions. Staff surfaces stay restrained. Do not recolor semantic credit/debit or puzzle statuses. Existing app logo and PWA icons are retained.
 
 Review browser/device layout, high contrast, font enlargement and small screens. No changes to accounts, auth, ledger, or school release requirements.
