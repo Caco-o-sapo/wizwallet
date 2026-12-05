@@ -15,12 +15,24 @@ $("openStaffGuide").onclick=()=>{if(busy||!profile||profile.role==="student")ret
 $("closeStaffGuide").onclick=()=> $("staffGuideDialog").close();
 $("guideGoWallet").onclick=()=>{$("staffGuideDialog").close();if(profile&&!busy)$("walletTab").click();};
 
-const academyTracks={teacher:[["Consultar carteiras","balance"],["Recompensar um aluno","reward"],["Recompensas em grupo","batch"]],cashier:[["Consultar carteiras","balance"],["Venda pelo catálogo","checkout"],["Saldo insuficiente","insufficient"],["WizCard","card"],["Estoque","stock"],["Compra manual","manual"],["Corrigir erros","error"]],admin:[["Recompensas","reward"],["Venda pelo catálogo","checkout"],["Estoque","stock"],["Convites","invite"],["Estornos","reversal"],["Segurança e suporte","support"]]};
-function renderAcademyHub(){
- const role=profile?.role;if(!academyTracks[role])return;
- $("academyRoleDescription").textContent=({teacher:"Exercícios para professores: recompensas e acompanhamento.",cashier:"Exercícios para secretaria: atendimento, compras e estoque.",admin:"Exercícios para administradores: operação, gestão e correções."})[role];
- $("academyLaunch").href="/academy/?track="+role;
- const host=$("academyTrackLinks");host.replaceChildren();for(const [title,id] of academyTracks[role]){const a=el("a",title+" ↗","quiet academy-link");a.href="/academy/?track="+role+"&lesson="+id;a.target="_blank";a.rel="noopener noreferrer";host.append(a);}
+let academyInstance=null,academyRole=null;
+const academyRoleDescriptions={teacher:"Exercícios para professores: recompensas e acompanhamento.",cashier:"Exercícios para secretaria: atendimento, compras e estoque.",admin:"Exercícios para administradores: operação, gestão e correções."};
+function resetAcademyHub(){
+ academyInstance=null;academyRole=null;
+ const root=$("academyEmbedded");
+ for(const id of ["lessons","tracks","exercise","feedback"])root.querySelector('[data-academy-id="'+id+'"]').replaceChildren();
+ root.querySelector('[data-academy-id="lobby"]').hidden=false;root.querySelector('[data-academy-id="practice"]').hidden=true;
 }
-$("academyTab").onclick=()=>{if(!busy&&academyTracks[profile?.role])showPage("academy");};
+function renderAcademyHub(){
+ const role=profile?.role;if(!Object.hasOwn(academyRoleDescriptions,role))return;
+ $("academyRoleDescription").textContent=academyRoleDescriptions[role];
+ if(!academyInstance||academyRole!==role){academyRole=role;academyInstance=window.WizAcademy.mount($("academyEmbedded"),{role});}
+}
+function openAcademyHub(){
+ if(busy||!Object.hasOwn(academyRoleDescriptions,profile?.role))return;
+ if($("staffGuideDialog").open)$("staffGuideDialog").close();
+ showPage("academy");window.scrollTo({top:0,behavior:"auto"});
+}
+$("academyTab").onclick=openAcademyHub;
+for(const button of document.querySelectorAll("[data-open-academy]"))button.onclick=openAcademyHub;
 $("academyQuickGuide").onclick=()=>$("openStaffGuide").click();
