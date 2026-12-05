@@ -1,5 +1,7 @@
 "use strict";
-const $=id=>document.getElementById(id);
+(()=>{
+function mountAcademy(root,{role=null,lesson=null}={}){
+const $=id=>root.querySelector('[data-academy-id="'+id+'"]')||root.querySelector('[id="'+id+'"]');
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 function button(text,fn,cls="quiet"){const b=el("button",text,cls);b.type="button";b.addEventListener("click",fn);return b;}
 const lessons=[
@@ -23,7 +25,7 @@ for(const [id,title,icon,desc,task,hint] of extraLessons){lessonIds.push(id);les
 lessons[1]={title:"Compra manual (exceção)",icon:"−",desc:"Registre um item fora do catálogo.",task:"A Aluna Exemplo A compra um caderno que não está no catálogo por W$ 20.",hint:"A compra manual desconta pontos, mas não movimenta estoque. Prefira o catálogo para produtos cadastrados."};
 const tracks={all:{name:"Todas as lições",ids:lessonIds},teacher:{name:"Professor",ids:["balance","reward","batch","error","support"]},cashier:{name:"Secretaria",ids:["balance","checkout","insufficient","card","stock","manual","error","support"]},admin:{name:"Administrador",ids:lessonIds}};
 const params=new URLSearchParams(location.search);
-let track=Object.hasOwn(tracks,params.get("track"))?params.get("track"):"all";
+let track=role&&Object.hasOwn(tracks,role)?role:Object.hasOwn(tracks,params.get("track"))?params.get("track"):"all";
 const students=[{name:"Aluna Exemplo A",id:"A",balance:100,card:"CARTÃO DEMO A"},{name:"Aluno Exemplo B",id:"B",balance:10,card:"CARTÃO DEMO B"}];
 let completed=new Set(),current=-1,selected=null,finished=false,simBalance=100;
 try{const saved=JSON.parse(localStorage.getItem("wizwallet-academy-v2")||"[]");if(Array.isArray(saved))completed=new Set(saved.filter(id=>lessonIds.includes(id)));}catch{}
@@ -32,7 +34,7 @@ function activeLessons(){return tracks[track].ids.map(id=>lessonIds.indexOf(id))
 function renderLobby(){
  $("lobby").hidden=false;$("practice").hidden=true;const active=activeLessons(),done=active.filter(i=>completed.has(lessonIds[i])).length;
  $("progress").textContent=done+" de "+active.length+" lições concluídas · "+tracks[track].name;$("progressBar").max=active.length;$("progressBar").value=done;
- const picker=$("tracks");picker.replaceChildren();for(const [id,t] of Object.entries(tracks)){const b=button(t.name,()=>{track=id;renderLobby();$("tracks").querySelector('[aria-pressed="true"]')?.focus();},"track-button");b.setAttribute("aria-pressed",String(id===track));picker.append(b);}
+ const picker=$("tracks");picker.replaceChildren();for(const [id,t] of Object.entries(tracks)){if(role&&id!==role)continue;const b=button(t.name,()=>{track=id;renderLobby();$("tracks").querySelector('[aria-pressed="true"]')?.focus();},"track-button");b.setAttribute("aria-pressed",String(id===track));picker.append(b);}
  const host=$("lessons");host.replaceChildren();active.forEach((i,pos)=>{const l=lessons[i],b=button("",()=>start(i),"lesson"),copy=el("div");copy.append(el("small","LIÇÃO "+(pos+1)),el("h3",l.title),el("p",l.desc),el("span",completed.has(lessonIds[i])?"✓ Concluída":"Começar →","lesson-status"));b.append(el("span",l.icon,"symbol"),copy);host.append(b);});
 }
 function notice(text,kind="info"){const box=$("feedback");box.className="feedback "+kind;box.textContent=text;}
@@ -67,4 +69,9 @@ function drawExtra(host,id){
  if(id==="reversal"){host.append(el("h3","Movimentação original: − W$ 20 · Caderno"),el("p","Saldo atual: W$ 80 · Estoque atual: 4"));verifyChoice(host,"Qual procedimento está correto?",[["Confirmar devolução física, informar motivo e estornar",true],["Apagar a movimentação original",false],["Adicionar W$ 20 sem registrar a correção",false]],"Correto! O estorno mantém o histórico original, devolve W$ 20 e repõe o caderno: saldo W$ 100, estoque 5.");return;}
  verifyChoice(host,"A compra foi confirmada, mas a conexão caiu.",[["Conferir histórico e, se pendente, repetir a mesma solicitação",true],["Registrar outra compra com novo identificador",false],["Compartilhar a senha do aluno com o suporte",false]],"Correto! Evite duplicidade e relate problemas técnicos sem informações pessoais.");
 }
-$("back").onclick=renderLobby;$("next").onclick=()=>{const a=activeLessons(),n=a.indexOf(current)+1;if(n>=a.length)renderLobby();else start(a[n]);};$("reset").onclick=()=>{if(!confirm("Apagar o progresso de treinamento deste navegador?"))return;completed.clear();saveProgress();renderLobby();};renderLobby();const requested=lessonIds.indexOf(params.get("lesson"));if(activeLessons().includes(requested))start(requested);
+$("back").onclick=renderLobby;$("next").onclick=()=>{const a=activeLessons(),n=a.indexOf(current)+1;if(n>=a.length)renderLobby();else start(a[n]);};$("reset").onclick=()=>{if(!confirm("Apagar o progresso de treinamento deste navegador?"))return;completed.clear();saveProgress();renderLobby();};renderLobby();const requested=lessonIds.indexOf(lesson??(role?null:params.get("lesson")));if(activeLessons().includes(requested))start(requested);
+return {openLesson(id){const i=lessonIds.indexOf(id);if(activeLessons().includes(i))start(i);else renderLobby();},showLobby:renderLobby};
+}
+window.WizAcademy={mount:mountAcademy};
+if(document.body.querySelector("main > #lobby"))mountAcademy(document.body);
+})();
