@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.18 — WizStore Retail Experience
+**Current implementation milestone: V0.10.18.1 — Product Editor Refresh
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -153,6 +153,10 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.18 — WizStore Retail Experience
 
 - Responsive storefront with stock filters, sorting, available-first default order, compact metrics, stronger product imagery and stock indicators. Staff operations shortcuts, product management dialog, grouped product form with live preview and clearer checkout rows. Existing server permissions, stock/ledger atomicity and manual purchase safeguards unchanged. Browser and role-specific checkout validation pending.
+
+### V0.10.18.1 — Product Editor Refresh
+
+- Responsive create/edit dialog with grouped fields, live student-facing preview, visibility and stock guidance, and sticky header/actions. Existing product RPCs, revision checks and separate inventory adjustments preserved. Browser validation pending.
 
 ## Product decisions and safeguards
 
