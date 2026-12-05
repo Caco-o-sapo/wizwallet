@@ -79,43 +79,61 @@ syncBookPack();
 
 function wordFeedback(en,pt=""){ $("wordFeedback").textContent=en; $("wordFeedbackPT").textContent=pt; }
 
-function openPracticeSetup(mode="word"){if(busy||profile?.role!=="student")return;resetDaily();resetMini();practiceMode=mode;$("practiceTitle").textContent=mode==="scramble"?"WizScramble":mode==="quiz"?"WizQuiz":"WizWord · Free Practice";$("playLobby").hidden=true;$("playHero").hidden=true;$("wordGame").hidden=true;$("practiceSetup").hidden=false;$("practiceBack").focus();}
+function openPracticeSetup(mode="word"){if(busy||profile?.role!=="student")return;resetDaily();resetMini();practiceMode=mode;$("practiceTitle").textContent=mode==="scramble"?"WizMatch":mode==="quiz"?"WizBuilder":"WizWord · Free Practice";$("playLobby").hidden=true;$("playHero").hidden=true;$("wordGame").hidden=true;$("practiceSetup").hidden=false;$("practiceBack").focus();}
 $("practiceOpen").onclick=()=>openPracticeSetup("word");
 $("scrambleOpen").onclick=()=>openPracticeSetup("scramble");
 $("quizOpen").onclick=()=>openPracticeSetup("quiz");
 $("practiceBack").onclick=()=>{if(busy)return;$("practiceSetup").hidden=true;$("playLobby").hidden=false;$("playHero").hidden=false;$("practiceOpen").focus();};
 
 function miniShuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function miniScramble(word){let letters=miniShuffle([...word]);for(let i=0;i<8&&letters.join("")===word;i++)letters=miniShuffle([...word]);if(letters.join("")===word){const j=letters.findIndex(c=>c!==letters[0]);if(j>0)[letters[0],letters[j]]=[letters[j],letters[0]];}return letters;}
-function resetMini(){miniState=null;$("miniGame").hidden=true;for(const id of ["miniQuestion","miniChoices","miniActions"])$(id).replaceChildren();$("miniFeedback").textContent="";}
+
+function resetMini(){if(miniState?.timer)clearTimeout(miniState.timer);miniState=null;$("miniGame").hidden=true;for(const id of ["miniQuestion","miniChoices","miniActions"])$(id).replaceChildren();$("miniChoices").className="mini-choices";$("miniFeedback").textContent="";}
 function miniButton(label,action,cls="quiet"){const b=el("button",label,cls);b.type="button";b.onclick=action;return b;}
 function miniGuard(){return !!miniState&&!busy&&profile?.role==="student"&&!$("miniGame").hidden&&!$("playPage").hidden;}
 function startMini(){
  if(busy||profile?.role!=="student")return;
- const {pack,level,list}=selectedCollection();const pool=[...new Map((list??[]).filter(e=>Array.isArray(e)&&e.length>=4&&typeof e[0]==="string"&&/^[A-Z]{5}$/.test(e[0])&&typeof e[2]==="string").map(e=>[e[0],e])).values()];
- if(pool.length<4){say("This collection needs at least four words.","warning");return;}
- resetDaily();wordState=null;$("wordGame").hidden=true;
- miniState={mode:practiceMode,pool,rounds:miniShuffle(pool).slice(0,10),label:pack?.label??wordLevels[level],index:0,score:0,answered:false,chosen:[],letters:[],options:[]};
- $("miniTitle").textContent=practiceMode==="scramble"?"WizScramble":"WizQuiz";$("playLobby").hidden=true;$("playHero").hidden=true;$("practiceSetup").hidden=true;$("miniGame").hidden=false;prepareMini();
+ const {pack,level,list}=selectedCollection();
+ const pool=[...new Map((list??[]).filter(e=>Array.isArray(e)&&e.length>=4&&e.every(x=>typeof x==="string")).map(e=>[e[0],e])).values()];
+ const memory=practiceMode==="scramble";
+ const unique=miniShuffle(pool).filter((e,i,a)=>a.findIndex(x=>x[1].trim().toLowerCase()===e[1].trim().toLowerCase())===i);
+ const sentences=miniShuffle(pool).filter((e,i,a)=>e[3].trim().split(/\s+/).length>=4&&a.findIndex(x=>x[3]===e[3])===i);
+ if((memory?unique:sentences).length<4){say("Choose a collection with more practice items.","warning");return;}
+ resetMini();resetDaily();wordState=null;$("wordGame").hidden=true;
+ const pairs=unique.slice(0,level==="beginner"?4:6);
+ miniState={mode:practiceMode,label:pack?.label??wordLevels[level],rounds:sentences.slice(0,8),index:0,score:0,answered:false,chosen:[],moves:0,matched:new Set(),open:[],locked:false,timer:null,cards:miniShuffle(pairs.flatMap((e,i)=>[{pair:i,text:e[0],lang:"EN"},{pair:i,text:e[1],lang:"PT"}])),pairCount:pairs.length};
+ $("miniTitle").textContent=memory?"WizMatch":"WizBuilder";$("playLobby").hidden=true;$("playHero").hidden=true;$("practiceSetup").hidden=true;$("miniGame").hidden=false;
+ if(memory)renderMemory();else prepareSentence();
+ $("miniExit").focus();
 }
-function prepareMini(){const s=miniState,e=s.rounds[s.index];s.answered=false;s.chosen=[];s.letters=miniScramble(e[0]);s.options=miniShuffle([e,...miniShuffle(s.pool.filter(x=>x[0]!==e[0]&&x[2]!==e[2])).slice(0,3)]);$("miniFeedback").textContent="";renderMini();}
-function renderMini(){
- const s=miniState,e=s.rounds[s.index],question=$("miniQuestion"),choices=$("miniChoices"),actions=$("miniActions");
- question.replaceChildren();choices.replaceChildren();actions.replaceChildren();
- $("miniRound").textContent=s.label+" · Round "+(s.index+1)+" / "+s.rounds.length;
- $("miniProgress").max=s.rounds.length;$("miniProgress").value=s.index+(s.answered?1:0);$("miniScore").textContent=s.score+" / "+s.rounds.length+" correct";
- question.append(el("h2",s.mode==="quiz"?"Which word matches this definition?":"Put the letters in the correct order."),el("p",e[2],"mini-clue"));
- if(s.mode==="scramble"){
-  const draft=el("div",undefined,"mini-letter-row");draft.setAttribute("aria-label","Your answer");
-  for(let i=0;i<e[0].length;i++){const tile=miniButton(s.chosen[i]===undefined?"·":s.letters[s.chosen[i]],()=>{if(miniGuard()&&!s.answered){s.chosen.splice(i,1);renderMini();}},"mini-letter");tile.disabled=s.answered||s.chosen[i]===undefined;tile.setAttribute("aria-label",s.chosen[i]===undefined?"Empty slot":"Remove "+s.letters[s.chosen[i]]);draft.append(tile);}question.append(draft);
-  const letters=el("div",undefined,"mini-letter-row");for(const [i,c] of s.letters.entries()){const btn=miniButton(c,()=>{if(miniGuard()&&!s.answered&&!s.chosen.includes(i)){s.chosen.push(i);renderMini();}},"mini-letter");btn.disabled=s.answered||s.chosen.includes(i);letters.append(btn);}choices.append(letters);
-  if(!s.answered){const check=miniButton("Check answer",()=>finishMini(s.chosen.map(i=>s.letters[i]).join("")),"primary");check.disabled=s.chosen.length!==e[0].length;actions.append(miniButton("Clear",()=>{if(miniGuard()){s.chosen=[];renderMini();}}),check,miniButton("Skip",()=>finishMini("")));}
- }else{
-  for(const option of s.options){const btn=miniButton(option[0],()=>finishMini(option[0]),"mini-option");btn.disabled=s.answered;if(s.answered&&option[0]===e[0])btn.classList.add("mini-correct");if(s.answered&&option[0]===s.answer&&s.answer!==e[0])btn.classList.add("mini-incorrect");choices.append(btn);}
- }
- if(s.answered){question.append(el("p",e[0]+" · "+e[1],"mini-translation"),el("p",e[3],"mini-example"));actions.append(miniButton(s.index+1===s.rounds.length?"See results":"Next question →",()=>{if(!miniGuard())return;if(s.index+1===s.rounds.length)miniResults();else{s.index++;prepareMini();}},"primary"));}
+function renderMemory(){
+ const s=miniState,q=$("miniQuestion"),board=$("miniChoices"),actions=$("miniActions");
+ q.replaceChildren(el("h2","Find the matching pairs"),el("p","Flip one English card and its Portuguese meaning.","muted"));
+ $("miniRound").textContent=s.label+" · Memory match";$("miniProgress").max=s.pairCount;$("miniProgress").value=s.matched.size;$("miniScore").textContent=s.matched.size+" / "+s.pairCount+" pairs · "+s.moves+" moves";
+ board.className="mini-choices memory-board";board.replaceChildren();actions.replaceChildren();
+ s.cards.forEach((c,i)=>{const matched=s.matched.has(c.pair),open=s.open.includes(i),revealed=matched||open;const b=miniButton(undefined,()=>flipMemory(i),"memory-card");b.classList.toggle("revealed",revealed);b.classList.toggle("matched",matched);b.setAttribute("aria-label",revealed?c.lang+": "+c.text+(matched?", matched":""):"Hidden card "+(i+1));b.setAttribute("aria-disabled",String(matched||open||s.locked));b.append(el("span",revealed?c.lang:"W","memory-card-label"),el("strong",revealed?c.text:"?", "memory-card-text"));if(matched)b.append(el("span","✓","memory-check"));board.append(b);});
+ if(s.matched.size===s.pairCount){$("miniFeedback").textContent="All pairs found in "+s.moves+" moves!";actions.append(miniButton("Play again",startMini,"primary"),miniButton("Back to games",exitMini));}
 }
-function finishMini(answer){if(!miniGuard()||miniState.answered)return;const s=miniState,e=s.rounds[s.index];if(s.mode==="scramble"&&answer&&answer.length!==e[0].length)return;s.answer=answer;s.answered=true;const correct=answer===e[0];if(correct)s.score++;renderMini();$("miniFeedback").textContent=correct?"✓ Correct! / Certo!":"The answer is "+e[0]+". / A resposta é "+e[0]+".";}
-function miniResults(){const s=miniState;if(!miniGuard())return;$("miniQuestion").replaceChildren(createWally(s.score>=s.rounds.length/2?"celebrate":"encourage","wally-result"),el("h2","Round complete!"),el("p",s.score+" out of "+s.rounds.length+" correct.","mini-result-score"),el("p","Practice again to improve your score. No WizDollars are awarded.","muted"));$("miniChoices").replaceChildren();$("miniFeedback").textContent="";$("miniActions").replaceChildren(miniButton("Play again",startMini,"primary"),miniButton("Choose another collection",()=>openPracticeSetup(s.mode)),miniButton("Back to games",exitMini));}
+function flipMemory(i){
+ if(!miniGuard())return;const s=miniState,c=s.cards[i];if(s.locked||s.matched.has(c.pair)||s.open.includes(i))return;
+ s.open.push(i);if(s.open.length===1){renderMemory();$("miniChoices").children[i]?.focus();return;}
+ s.moves++;const [a,b]=s.open.map(n=>s.cards[n]);if(a.pair===b.pair){s.matched.add(a.pair);s.open=[];$("miniFeedback").textContent="✓ Match found!";renderMemory();$("miniChoices").children[i]?.focus();return;}
+ s.locked=true;$("miniFeedback").textContent="Not a match. Try again.";renderMemory();$("miniChoices").children[i]?.focus();s.timer=setTimeout(()=>{if(miniState!==s)return;s.open=[];s.locked=false;s.timer=null;const focus=$("miniChoices").contains(document.activeElement);renderMemory();if(focus)$("miniChoices").children[i]?.focus();},1100);
+}
+function prepareSentence(){
+ const s=miniState,e=s.rounds[s.index];s.answered=false;s.chosen=[];s.expected=e[3].trim().split(/\s+/);s.tiles=miniShuffle(s.expected.map((word,id)=>({word,id})));if(s.tiles.map(x=>x.word).join(" ")===s.expected.join(" "))s.tiles.push(s.tiles.shift());$("miniFeedback").textContent="";renderSentence();
+}
+function renderSentence(){
+ const s=miniState,e=s.rounds[s.index],q=$("miniQuestion"),board=$("miniChoices"),actions=$("miniActions");
+ q.replaceChildren(el("h2","Build the sentence"),el("p","Use the words to create a complete English sentence. Vocabulary: "+e[0]+" · "+e[1],"muted"));
+ $("miniRound").textContent=s.label+" · Sentence "+(s.index+1)+" / "+s.rounds.length;$("miniProgress").max=s.rounds.length;$("miniProgress").value=s.index+(s.answered?1:0);$("miniScore").textContent=s.score+" / "+s.rounds.length+" correct";
+ const draft=el("div",undefined,"sentence-draft");draft.setAttribute("aria-label","Your sentence");if(!s.chosen.length)draft.append(el("span","Tap words below to begin.","muted"));
+ s.chosen.forEach((id,pos)=>{const t=s.tiles.find(x=>x.id===id);const b=miniButton(t.word,()=>{if(miniGuard()&&!s.answered){s.chosen.splice(pos,1);renderSentence();$("miniChoices").querySelector("button:not(:disabled)")?.focus();}},"sentence-token");b.disabled=s.answered;draft.append(b);});q.append(draft);
+ board.className="mini-choices sentence-bank";board.replaceChildren();actions.replaceChildren();
+ s.tiles.forEach(t=>{const b=miniButton(t.word,()=>{if(miniGuard()&&!s.answered&&!s.chosen.includes(t.id)){s.chosen.push(t.id);renderSentence();($("miniChoices").querySelector("button:not(:disabled)")||$("miniActions").querySelector(".primary"))?.focus();}},"sentence-token");b.disabled=s.answered||s.chosen.includes(t.id);board.append(b);});
+ if(!s.answered){const check=miniButton("Check sentence",()=>finishSentence(false),"primary");check.disabled=s.chosen.length!==s.tiles.length;actions.append(miniButton("Clear",()=>{if(miniGuard()){s.chosen=[];renderSentence();}}),check,miniButton("Show example",()=>finishSentence(true)));}
+ else{q.append(el("p",e[3],"mini-translation"));actions.append(miniButton(s.index+1===s.rounds.length?"See results":"Next sentence →",()=>{if(!miniGuard())return;if(s.index+1===s.rounds.length)miniResults();else{s.index++;prepareSentence();$("miniChoices").querySelector("button")?.focus();}},"primary"));}
+}
+function finishSentence(reveal){if(!miniGuard()||miniState.answered)return;const s=miniState;if(!reveal&&s.chosen.length!==s.tiles.length)return;const answer=s.chosen.map(id=>s.tiles.find(x=>x.id===id).word).join(" "),correct=!reveal&&answer===s.expected.join(" ");s.answered=true;if(correct)s.score++;renderSentence();$("miniFeedback").textContent=correct?"✓ Correct!":reveal?"Here is the example sentence.":"Compare your sentence with this example. Other word orders may also be valid.";$("miniActions").querySelector("button")?.focus();}
+function miniResults(){const s=miniState;if(!miniGuard())return;$("miniQuestion").replaceChildren(createWally(s.score>=s.rounds.length/2?"celebrate":"encourage","wally-result"),el("h2","Round complete!"),el("p",s.score+" out of "+s.rounds.length+" matched the examples.","mini-result-score"));$("miniChoices").replaceChildren();$("miniFeedback").textContent="";$("miniActions").replaceChildren(miniButton("Play again",startMini,"primary"),miniButton("Choose another collection",()=>openPracticeSetup(s.mode)),miniButton("Back to games",exitMini));$("miniActions").querySelector("button")?.focus();}
 function exitMini(){if(busy)return;resetMini();$("practiceSetup").hidden=true;$("playHero").hidden=false;$("playLobby").hidden=false;$("practiceOpen").focus();}
 $("miniExit").onclick=exitMini;
