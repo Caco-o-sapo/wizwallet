@@ -131,3 +131,24 @@
 :root[data-text-size=larger] .mini-choices.memory-board{grid-template-columns:repeat(2,minmax(0,1fr))}
 :root[data-contrast=high] .memory-card:not(.revealed),:root[data-palette]:not([data-palette=default]) .memory-card:not(.revealed){background:var(--bg);color:var(--ink);border-color:var(--ink)}
 :root[data-contrast=high] .memory-card:not(.revealed) .memory-card-text,:root[data-palette]:not([data-palette=default]) .memory-card:not(.revealed) .memory-card-text{color:var(--ink)}
+
+/* Game-specific feedback; no animation blocks input or changes scores. */
+@keyframes game-letter-pop{0%{scale:.88;opacity:.65}65%{scale:1.08}100%{scale:1;opacity:1}}
+@keyframes game-tile-reveal{0%{rotate:x 75deg;opacity:.4}100%{rotate:x 0deg;opacity:1}}
+@keyframes game-card-flip{0%{rotate:y 80deg;opacity:.5}100%{rotate:y 0deg;opacity:1}}
+@keyframes game-match-pop{0%,100%{scale:1}45%{scale:1.045;box-shadow:0 0 0 3px #08764d45}}
+@keyframes game-try-again{0%,100%{translate:0 0}25%,75%{translate:-3px 0}50%{translate:3px 0}}
+@keyframes game-result-pop{from{opacity:.35;translate:0 8px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+.game-letter-pop{animation:game-letter-pop 160ms ease-out both}
+.game-tile-reveal{animation:game-tile-reveal 260ms ease-out both;animation-delay:var(--wiz-delay,0ms)}
+.game-card-flip{animation:game-card-flip 240ms ease-out both}
+.game-match-pop{animation:game-match-pop 420ms ease-in-out}
+.game-try-again{animation:game-try-again 280ms ease-out}
+.game-result-pop{animation:game-result-pop 300ms ease-out both}
+.memory-card-text{overflow-wrap:anywhere;hyphens:auto;font-size:clamp(12px,2.1vw,17px)}
+.memory-card{min-width:0}
+.memory-card,.sentence-token,.word-key{transition:background-color .18s,border-color .18s,scale .16s}
+.memory-card:not([aria-disabled=true]):active,.sentence-token:not(:disabled):active,.word-key:not(:disabled):active{scale:.96}
+@media(prefers-reduced-motion:reduce){.game-letter-pop,.game-tile-reveal,.game-card-flip,.game-match-pop,.game-try-again,.game-result-pop{animation:none!important}.memory-card,.sentence-token,.word-key{scale:1!important;transition:none!important}}
+:root[data-motion=reduce] :is(.game-letter-pop,.game-tile-reveal,.game-card-flip,.game-match-pop,.game-try-again,.game-result-pop){animation:none!important}
+:root[data-motion=reduce] :is(.memory-card,.sentence-token,.word-key){scale:1!important;transition:none!important}
