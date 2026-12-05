@@ -1,0 +1,65 @@
+/* V0.10.18 — storefront and counter operations */
+#storePage{max-width:1280px;margin-inline:auto}
+#storePage .store-hero{padding:20px 24px;min-height:110px}
+#storePage .store-wally{width:100px;display:block}
+#storePage .store-metrics{gap:10px}
+#storePage .store-metric{padding:12px 16px;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+#storePage .store-metric strong{font-size:1.2rem}
+#storePage .store-toolbar{padding:14px;display:grid;gap:10px;margin-top:12px}
+#storePage .store-toolbar .row{margin:0}
+#storePage .store-toolbar p{margin:0}
+#storePage .store-search-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:10px}
+#storePage .store-filter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#storePage .store-filters{gap:5px;margin:0}
+#storePage .store-filters button{padding:7px 12px}
+.store-stock-filter{display:flex;gap:7px;align-items:center;font-size:.875rem;min-height:44px}
+.store-stock-filter input{width:18px;height:18px;accent-color:var(--cyan)}
+#storePage .store-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));align-items:stretch;gap:14px}
+#storePage .store-product{display:flex;flex-direction:column;border-radius:18px}
+#storePage .store-product-art{height:148px;isolation:isolate;overflow:hidden}
+#storePage .store-product-art:before{content:"";position:absolute;z-index:-1;width:104px;height:104px;background:#ffffff55;border-radius:50%;box-shadow:0 0 0 12px #ffffff30}
+#storePage .store-product-art>svg{width:65px;height:65px;stroke-width:1.7;filter:drop-shadow(0 5px 3px #102b4b20)}
+#storePage .store-product-body{flex:1;display:flex;flex-direction:column;gap:6px;padding:15px}
+#storePage .store-product-body h3{font-size:1.0625rem}
+#storePage .store-price{font-size:1.25rem}
+#storePage .store-savings,#storePage .store-product-actions{margin-top:auto}
+.store-stock-tag{position:absolute;left:9px;bottom:9px;max-width:calc(100% - 18px);font-size:.75rem;font-weight:700;border-radius:7px;background:#fff;color:#176044;padding:4px 7px;line-height:1.35}
+.store-product[data-stock=empty] .store-stock-tag{color:#536171}
+#storePage .store-product[data-stock=empty] .store-product-art>svg{opacity:.65}
+#storePage .store-staff-actions{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);display:grid;gap:10px}
+#storePage .store-staff-actions[hidden],#storePage [hidden]{display:none!important}
+#storePage .store-staff-actions h2,#storePage .store-staff-actions p{margin:0}
+.store-action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}
+.store-action-grid button{min-height:48px}
+.store-manage-summary,.store-edit-preview{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.store-manage-summary svg,.store-edit-preview svg{width:42px;height:42px;flex:none}
+.store-manage-summary p{margin:0}
+#storeDialogBody .store-manage-action{display:grid;text-align:left;gap:4px;width:100%;margin-top:8px;border-radius:12px;padding:12px}
+.store-edit-form .eyebrow{margin:10px 0 0}
+.checkout-item-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:8px;background:var(--bg);color:var(--ink)}
+.checkout-item-icon svg{width:25px;height:25px}
+.checkout-product>div{flex:1}
+@media(hover:hover) and (pointer:fine){#storePage .store-product{transition:transform .18s,box-shadow .18s}#storePage .store-product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}}
+@media(max-width:760px){
+ #storePage .store-hero{padding:14px;min-height:0}
+ #storePage .store-wally{width:68px}
+ #storePage .store-metric{padding:10px;display:flex;flex-direction:column;align-items:flex-start}
+ #storePage .store-toolbar{padding:10px;gap:8px}
+ #storePage .store-search-row{grid-template-columns:minmax(0,1fr) minmax(110px,42%);gap:6px}
+ #storePage .store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #storePage .store-product-art{height:108px}
+ #storePage .store-product-art:before{width:65px;height:65px}
+ #storePage .store-product-art>svg{width:47px;height:47px}
+ #storePage .store-product-body{padding:10px;gap:5px}
+ #storePage .store-product-body h3{font-size:1rem}
+ #storePage .store-product-body .muted{font-size:.875rem}
+ #storePage .store-stock-tag{left:5px;bottom:5px;font-size:.75rem}
+ #storePage .store-staff-actions{padding:12px}
+ #storePage .store-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #storePage .store-action-grid #storeSell{grid-column:1/-1}
+ #storePage .store-action-grid button{padding:7px}
+}
+@media(max-width:310px){#storePage .store-grid,#storePage .store-search-row,#storePage .store-action-grid{grid-template-columns:minmax(0,1fr)}}
+:root[data-text-size=larger] #storePage .store-grid,:root[data-text-size=larger] #storePage .store-search-row,:root[data-text-size=larger] #storePage .store-action-grid{grid-template-columns:minmax(0,1fr)}
+@media(prefers-reduced-motion:reduce){#storePage .store-product{transform:none!important;transition:none!important}}
+:root[data-motion=reduce] #storePage .store-product{transform:none!important;transition:none!important}
