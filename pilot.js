@@ -126,7 +126,7 @@ async function showSelected(balances){
  const balance=el("div",undefined,"selected-balance");balance.append(el("span",tr("Available balance"),"muted"),el("div",money(b.balance),"metric"));
  summary.append(identity,balance);$("staff").append(summary);
  const actions=el("div",undefined,"action-grid spaced");
- if(profile.role==="admin")buildWalletActions(actions,b);else if(profile.role==="teacher")actions.append(actionForm(b,false),checkoutPanel(b));else if(profile.role==="cashier")actions.append(checkoutPanel(b));
+ if(["admin","teacher"].includes(profile.role))buildWalletActions(actions,b);else if(profile.role==="cashier")actions.append(checkoutPanel(b));
  $("staff").append(actions);help();await loadHistory(b.id,b.display_name);
 }
 async function loadHistory(id,label){
