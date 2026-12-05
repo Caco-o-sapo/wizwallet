@@ -1,0 +1,52 @@
+/* V0.10.11 — readable defaults, without requiring accessibility opt-in. */
+:root{--read-small:.875rem;--read-body:1rem;--read-label:.9375rem}
+:root[data-text-size=large]{font-size:112.5%}
+:root[data-text-size=larger]{font-size:125%}
+body,:root[data-text-size=large] body,:root[data-text-size=larger] body{font-size:1rem;line-height:1.6}
+:root[data-spacing=roomy] body{line-height:1.8}
+:root:not([data-theme=dark]):not([data-contrast=high]){--muted:#465a70}
+.pilot :is(p,li,dd,dt,label,summary){overflow-wrap:anywhere}
+.pilot :is(.muted,.translation,.pt,.pt-guide,.caption,small,.sub,.field,.check,.invite-dates,.appearance-note,.talk-pt-help,.onboard-note,.onboard-pt){font-size:var(--read-small);line-height:1.5}
+.pilot :is(.eyebrow,.hero-label,.tag,.invite-badge,.onboard-kicker,.talk-prompt-kicker,.talk-prompt-meta){font-size:.8125rem;letter-spacing:.045em;line-height:1.4}
+.pilot :is(button,input,select,textarea){font-family:inherit}
+.pilot :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:1rem;line-height:1.5}
+.pilot :is(.primary,.quiet,.wizcard-wallet-button,.install-promo-button){font-size:var(--read-label);line-height:1.4;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.pilot :is(.panel h2,.overview-tile h2){font-size:1.125rem;line-height:1.35}
+.pilot :is(.workspace-choice strong,.official-resource-copy strong,.appearance-choice strong){font-size:var(--read-label)}
+.pilot :is(.workspace-choice small,.official-resource-copy small,.directory-selection-note,.directory-pager .muted){font-size:var(--read-small);line-height:1.45}
+#dashboard[data-role=student] .student-home-grid :is(h2,h3){font-size:1.0625rem;line-height:1.3}
+#dashboard[data-role=student] .student-home-grid p{font-size:var(--read-small);line-height:1.5}
+#dashboard[data-role=student] .student-home-grid .quiet{font-size:var(--read-small);line-height:1.35}
+.pilot .mobile-nav-option{font-size:.8125rem;line-height:1.3;overflow-wrap:anywhere}
+.pilot .official-resource-copy small{font-size:var(--read-small)}
+.pilot :is(.talk-stats span,.talk-count,.talk-popover>summary,.talk-toolbar select){font-size:var(--read-small)}
+.pilot #talkRoot .talk-compose p{font-size:var(--read-small);line-height:1.5}
+.pilot .talk-body{font-size:1rem;line-height:1.65}
+.pilot .onboard-content>p,.pilot .onboard-module-item{font-size:var(--read-label);line-height:1.5}
+.pilot .onboarding-dialog .onboard-pt{font-size:var(--read-small)!important}
+.pilot :is(.collection-meta small,.play-level small,.word-feedback,.mini-feedback,.word-example,.word-translation){font-size:var(--read-label);line-height:1.5}
+.pilot .memory-card-text{font-size:clamp(.875rem,2.1vw,1.0625rem);line-height:1.3;overflow-wrap:anywhere}
+.pilot .sentence-token{font-size:1rem;line-height:1.4}
+.pilot .word-key{font-size:clamp(.875rem,2.7vw,1rem)}
+.pilot .word-marker{font-size:.75rem}
+.pilot :is(.wizcard-label,.wizcard-footer,.wizcard-top p,.wizcard-id-block>span){font-size:.8125rem;letter-spacing:.035em}
+.pilot .wizcard-id-block code{font-size:var(--read-small)}
+.pilot .wizcard-qr-label{font-size:var(--read-label)}
+.pilot :is(.staff-help-link small,.guide-index label,.guide-workspace small,.academy-embedded .muted,.academy-embedded .hint){font-size:var(--read-small);line-height:1.5}
+.pilot .academy-embedded :is(p,li){line-height:1.6}
+.pilot :is(.code-stat .muted,.student-money,.role-cards button,.invite-mode-card small){font-size:var(--read-small)}
+.pilot #adminNav :is(.nav-group-heading,.nav-label,.desktop-account-details small){font-size:.8125rem;line-height:1.4;color:#c7d5e5}
+.pilot #dashboard:not(.nav-collapsed) #adminNav button.quiet{font-size:var(--read-label)}
+.pilot #dashboard.nav-collapsed #adminNav button.quiet{font-size:0}
+.pilot #dashboard.nav-collapsed #adminNav button.quiet .nav-icon{font-size:20px}
+.pilot .desktop-breadcrumb{font-size:var(--read-small)}
+.pilot .review-dialog{overflow-wrap:anywhere}
+@media(max-width:600px){
+ .pilot .student-home-grid .panel{padding:12px!important}
+ .pilot .official-resource-link{align-items:flex-start}
+ .pilot .official-resource-copy{min-width:0}
+ .pilot .word-key{padding-inline:2px}
+ .pilot .mobile-nav-option{min-height:60px}
+ .pilot .workspace-choice{min-width:0}
+}
+:root[data-text-size=larger] .pilot .mobile-nav-option{font-size:.75rem}
