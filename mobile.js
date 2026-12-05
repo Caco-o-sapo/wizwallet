@@ -1,17 +1,17 @@
 "use strict";
 const mobileMedia=matchMedia("(max-width: 760px)");
 const mobileTabs={
- wallet:["walletTab","Wallet"],history:["studentHistoryTab","History"],card:["studentCardTab","WizCard"],batch:["batchTab","Rewards"],users:["usersTab","Users"],codes:["codesTab","Access codes"],reports:["reportsTab","Reports & history"],play:["playTab","Play"],support:["supportTab","Support"],store:["storeTab","Store"],guide:["guideTab","Quick guide"],academy:["academyTab","Training"],settings:["settingsTab","Settings"]
+ wallet:["walletTab","Wallet"],history:["studentHistoryTab","History"],card:["studentCardTab","WizCard"],batch:["batchTab","Rewards"],users:["usersTab","Users"],codes:["codesTab","Access codes"],reports:["reportsTab","Reports & history"],play:["playTab","Play"],support:["supportTab","Support"],store:["storeTab","Store"],talk:["talkTab","WizTalk"],guide:["guideTab","Quick guide"],academy:["academyTab","Training"],settings:["settingsTab","Settings"]
 };
 const navigationSets={
- student:{primary:["wallet","store","play"],groups:[["Learning",["wallet","history","card","store","play"]],["Preferences",["settings"]]]},
- teacher:{primary:["wallet","batch","store"],groups:[["Atendimento",["wallet","batch","store"]],["Equipe",["guide","academy"]],["Preferências",["settings"]]]},
+ student:{primary:["wallet","play","talk"],groups:[["Learning",["wallet","history","card","store","play","talk"]],["Preferences",["settings"]]]},
+ teacher:{primary:["wallet","batch","store"],groups:[["Atendimento",["wallet","batch","store"]],["Equipe",["talk","guide","academy"]],["Preferências",["settings"]]]},
  cashier:{primary:["wallet","store","academy"],groups:[["Atendimento",["wallet","store"]],["Equipe",["guide","academy"]],["Preferências",["settings"]]]},
- admin:{primary:["wallet","store","users"],groups:[["Atendimento",["wallet","store","batch"]],["Gestão",["users","codes","reports"]],["Equipe",["guide","academy","support"]],["Preferências",["settings"]]]}
+ admin:{primary:["wallet","store","users"],groups:[["Atendimento",["wallet","store","batch"]],["Gestão",["users","codes","reports"]],["Equipe",["talk","guide","academy","support"]],["Preferências",["settings"]]]}
 };
 let navCollapsed=false;
 try{navCollapsed=localStorage.getItem("wizwallet-nav-collapsed")==="1";}catch{}
-function navText(name){const labels={wallet:["Wallet","Carteiras"],history:["History","Histórico"],card:["WizCard","WizCard"],batch:["Rewards","Recompensas"],users:["Users","Usuários"],codes:["Invites","Convites"],reports:["Reports","Relatórios"],play:["WizPlay","WizPlay"],support:["Support","Suporte"],store:["WizStore","WizStore"],guide:["Quick guide","Guia rápido"],academy:["Training","Treinamento"],settings:["Settings","Configurações"]};return labels[name][staffPortuguese?1:0];}
+function navText(name){const labels={wallet:["Wallet","Carteiras"],history:["History","Histórico"],card:["WizCard","WizCard"],batch:["Rewards","Recompensas"],users:["Users","Usuários"],codes:["Invites","Convites"],reports:["Reports","Relatórios"],play:["WizPlay","WizPlay"],support:["Support","Suporte"],store:["WizStore","WizStore"],talk:["WizTalk","WizTalk"],guide:["Quick guide","Guia rápido"],academy:["Training","Treinamento"],settings:["Settings","Configurações"]};return labels[name][staffPortuguese?1:0];}
 function renderDesktopNav(page,config){
  const nav=$("adminNav"),label=$("staffNavLabel");
  nav.querySelectorAll(".nav-group-heading,.nav-collapse,.desktop-brand,.desktop-account").forEach(node=>node.remove());
