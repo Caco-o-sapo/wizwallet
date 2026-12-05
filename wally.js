@@ -20,6 +20,16 @@ function createWally(pose="welcome",size=""){
  const parsed=new DOMParser().parseFromString(source,"image/svg+xml");
  const svg=document.importNode(parsed.documentElement,true);
  svg.setAttribute("class","wally-vector"+(size?" "+size:""));svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");svg.setAttribute("preserveAspectRatio","xMidYMid meet");
+ svg.dataset.wallyPose=pose;
  return svg;
 }
 for(const host of document.querySelectorAll("[data-wally]"))host.replaceChildren(createWally(host.dataset.wally));
+
+/* Animate visible mascots once per visit, including dynamically rendered games. */
+const wallyVisible=new WeakMap();
+const wallyObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
+ for(const entry of entries){const svg=entry.target;if(!entry.isIntersecting){wallyVisible.set(svg,false);continue;}if(wallyVisible.get(svg))continue;wallyVisible.set(svg,true);svg.classList.remove("wally-alive");requestAnimationFrame(()=>{if(svg.isConnected)svg.classList.add("wally-alive");});}
+},{threshold:.35}):null;
+function observeWally(root){if(root.nodeType!==1&&root.nodeType!==9)return;const nodes=root.matches?.(".wally-vector")?[root]:root.querySelectorAll(".wally-vector");for(const svg of nodes){if(!wallyVisible.has(svg)){wallyVisible.set(svg,false);wallyObserver?.observe(svg);}}}
+observeWally(document);
+new MutationObserver(records=>{for(const record of records){for(const node of record.removedNodes){if(node.nodeType!==1)continue;const svgs=node.matches(".wally-vector")?[node]:node.querySelectorAll(".wally-vector");for(const svg of svgs)if(!svg.isConnected){wallyObserver?.unobserve(svg);wallyVisible.delete(svg);}}for(const node of record.addedNodes)observeWally(node);}}).observe(document.body,{childList:true,subtree:true});
