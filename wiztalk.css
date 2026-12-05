@@ -26,3 +26,5 @@
 .talk-stats{display:flex;flex-wrap:wrap;gap:12px}.talk-stats span,.talk-pick{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:.85em;font-weight:650}.talk-pick{margin-top:10px;border-color:#b08420}.talk-stats span{flex:1 1 180px}
 
 #talkTab[data-talk-new] .nav-icon,[data-talk-new] .nav-icon{position:relative} [data-talk-new] .nav-icon::after{content:"";position:absolute;right:-3px;top:-3px;width:9px;height:9px;background:#eabf55;border:1px solid #142e4b;border-radius:50%;pointer-events:none}
+
+.talk-push{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.talk-push>div{display:grid;gap:4px;flex:1 1 160px}.talk-push button{min-height:44px}
