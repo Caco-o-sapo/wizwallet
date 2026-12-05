@@ -205,7 +205,7 @@ function showPage(page){
  for(const [name,id] of Object.entries(map))$(id).hidden=name!==page;
  const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",settings:"settingsTab",play:"playTab",support:"supportTab",store:"storeTab",academy:"academyTab",guide:"guideTab",talk:"talkTab"};
  for(const [name,id] of Object.entries(tabs)){$(id).hidden=!allowed.includes(name);$(id).setAttribute("aria-pressed",String(name===page));}
- $("studentCardTab").hidden=!student;
+ $("studentCardTab").hidden=true;
  $("walletTabLabel").textContent=student?"My wallet":tr("Wallet management");
  $("staffNavLabel").textContent=tr(admin?"ADMINISTRATION":student?"STUDENT AREA":staff?"TEACHER TOOLS":"SCHOOL STORE");
  $("dashboard").dataset.role=profile?.role??"";$("staffGuideCard").hidden=!profile||student;const guideTitle=$("staffGuideCard").querySelector("h2"),guideDesc=$("staffGuideCard").querySelector("p");guideTitle.textContent="Precisa de ajuda?";guideDesc.textContent="Consulte os procedimentos ou pratique antes de operar.";
