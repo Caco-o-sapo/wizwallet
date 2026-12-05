@@ -126,7 +126,7 @@ async function showSelected(balances){
  const balance=el("div",undefined,"selected-balance");balance.append(el("span",tr("Available balance"),"muted"),el("div",money(b.balance),"metric"));
  summary.append(identity,balance);$("staff").append(summary);
  const actions=el("div",undefined,"action-grid spaced");
- if(profile.role==="admin")buildWalletActions(actions,b);else if(profile.role==="teacher")actions.append(actionForm(b,false));else if(profile.role==="cashier")actions.append(checkoutPanel(b));
+ if(profile.role==="admin")buildWalletActions(actions,b);else if(profile.role==="teacher")actions.append(actionForm(b,false),checkoutPanel(b));else if(profile.role==="cashier")actions.append(checkoutPanel(b));
  $("staff").append(actions);help();await loadHistory(b.id,b.display_name);
 }
 async function loadHistory(id,label){
@@ -199,7 +199,7 @@ let generatedCodes=[];
 function showPage(page){
  const admin=profile?.role==="admin",student=profile?.role==="student",staff=admin||profile?.role==="teacher";
  const map={wallet:"walletPage",codes:"codesPage",users:"usersPage",batch:"batchPage",reports:"reportsPage",history:"studentHistoryPage",settings:"settingsPage",play:"playPage",support:"supportPage",store:"storePage",academy:"academyPage",guide:"guidePage"};
- const allowed=["wallet","settings",...(["admin","teacher","cashier"].includes(profile?.role)?["academy","guide"]:[]),...(student?["history","play","store"]:[]),...(["cashier","admin"].includes(profile?.role)?["store"]:[]),...(staff?["batch"]:[]),...(admin?["codes","users","reports","support"]:[])];
+ const allowed=["wallet","settings",...(["admin","teacher","cashier"].includes(profile?.role)?["academy","guide"]:[]),...(student?["history","play","store"]:[]),...(["teacher","cashier","admin"].includes(profile?.role)?["store"]:[]),...(staff?["batch"]:[]),...(admin?["codes","users","reports","support"]:[])];
  if(!allowed.includes(page))page="wallet";
  for(const [name,id] of Object.entries(map))$(id).hidden=name!==page;
  const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",settings:"settingsTab",play:"playTab",support:"supportTab",store:"storeTab",academy:"academyTab",guide:"guideTab"};
