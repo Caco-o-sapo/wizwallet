@@ -106,3 +106,28 @@
 @media(max-width:760px){#practiceSetup .book-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#practiceSetup .collection-card{gap:7px;padding:6px;min-height:68px}#practiceSetup .collection-cover{width:40px;height:54px}}
 @media(max-width:350px){#practiceSetup .book-collection-grid{grid-template-columns:1fr}}
 :root[data-text-size=larger] #practiceSetup .book-collection-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+
+/* Distinct practice game layouts */
+.game-library-cover.scramble-cover{background:linear-gradient(125deg,#244e40,#168068)}
+.game-library-cover.quiz-cover{background:linear-gradient(125deg,#473775,#7857a2)}
+.game-library-tiles.memory-cover-tiles span{width:auto;min-width:34px;padding:5px;font-size:12px}
+.sentence-cover-tiles{display:flex;gap:6px;flex-wrap:wrap}
+.sentence-cover-tiles span{padding:8px 12px;background:#fff;color:#473775;border-radius:8px;font-weight:800;box-shadow:0 4px 0 #ffffff40}
+.mini-choices.memory-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.memory-card{position:relative;min-height:105px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#163c5d,#205d7e);color:white;text-align:center}
+.memory-card-label{font-size:10px;font-weight:750;letter-spacing:.12em}
+.memory-card-text{font-size:clamp(13px,2vw,20px);overflow-wrap:anywhere;max-width:100%}
+.memory-card:not(.revealed) .memory-card-text{font-size:30px;color:#f8d477}
+.memory-card.revealed{background:var(--panel);color:var(--ink);border-color:var(--cyan)}
+.memory-card.matched{background:var(--bg);border-color:var(--green);color:var(--ink)}
+.memory-check{position:absolute;right:7px;top:5px;color:var(--green);font-weight:800}
+.sentence-draft,.mini-choices.sentence-bank{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;padding:18px;border-radius:14px}
+.sentence-draft{min-height:115px;border:2px dashed var(--line);background:var(--bg)}
+.sentence-bank{background:var(--panel);border:1px solid var(--line)}
+.sentence-token{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:750}
+.sentence-draft .sentence-token{border-color:var(--cyan);background:var(--panel)}
+.sentence-bank .sentence-token:disabled{opacity:.22}
+@media(max-width:760px){.mini-choices.memory-board{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.memory-card{min-height:85px;padding:6px 4px}.sentence-draft,.mini-choices.sentence-bank{padding:10px;gap:6px}.sentence-token{padding:8px 10px}}
+:root[data-text-size=larger] .mini-choices.memory-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-contrast=high] .memory-card:not(.revealed),:root[data-palette]:not([data-palette=default]) .memory-card:not(.revealed){background:var(--bg);color:var(--ink);border-color:var(--ink)}
+:root[data-contrast=high] .memory-card:not(.revealed) .memory-card-text,:root[data-palette]:not([data-palette=default]) .memory-card:not(.revealed) .memory-card-text{color:var(--ink)}
