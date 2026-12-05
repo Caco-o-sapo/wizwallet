@@ -46,6 +46,8 @@ Private pilot, fictional accounts only. A feature implemented in code is not nec
 - Backlog: school-approved report retention policy and restore drill.
 - V1.0: school approval, privacy and safeguarding review, test role isolation and session revocation, verify public signup restrictions, compromised password protection, production readiness, deployment and launch.
 
+- V0.9.11.1 — Desktop Redesign: full-height fixed desktop sidebar with branding, grouped navigation, account footer, breadcrumb header and wallet-only welcome banner. Mobile navigation and existing role checks retained. Authenticated browser/device verification pending.
+
 ## Decisions
 No real money or transfers. No personal email required for students. Keep credentials and invitation codes private. Only authorized school staff manage accounts; no production data until school approval and security review.
 
