@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.10 — Wizard Resources
+**Current implementation milestone: V0.10.11 — Readability & Accessibility Update
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -133,6 +133,10 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.10 — Wizard Resources
 
 - Compact responsive student-home shortcuts to Learning Hub and Wiz.Me. External navigation only; no account integration or data exchange. Browser and destination checks pending.
+
+### V0.10.11 — Readability & Accessibility Update
+
+- Shared typography stylesheet loaded after module styles; larger default body, supporting text, labels, buttons and game instructions, clearer light-theme secondary text and scalable font preferences. Responsive card grids retained. Visual regression, zoom and contrast acceptance pending; no backend changes.
 
 ## Product decisions and safeguards
 
