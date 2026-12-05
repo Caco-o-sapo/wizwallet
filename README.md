@@ -8,7 +8,7 @@
 
 A digital school rewards wallet, physical school store companion, English practice hub and moderated school community.
 
-[![Version](https://img.shields.io/badge/version-0.10.2-142e4b?style=flat-square)](ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-0.10.3-142e4b?style=flat-square)](ROADMAP.md)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-087da9?style=flat-square)](https://wizwallet.pages.dev)
 [![Backend](https://img.shields.io/badge/backend-Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
 [![Status](https://img.shields.io/badge/status-Pre--release-eabf55?style=flat-square)](ROADMAP.md)
@@ -85,7 +85,7 @@ Permissions are enforced by the backend, not simply by hiding navigation items.
 - **Responsive experience:** collapsible desktop sidebar, mobile bottom navigation and contextual menus.
 - **Language support:** English-first student experience, Portuguese staff interface and optional Portuguese learning guidance.
 - **Support:** structured technical reports and an administrator inbox.
-- **Wally:** the original wallet mascot, encouraging students throughout their learning journey.
+- **Wally:** the original wallet mascot, with expanded responsive appearances across login, wallet, WizPlay, WizStore, WizTalk, Academy and help areas.
 
 ## Install WizWallet
 
