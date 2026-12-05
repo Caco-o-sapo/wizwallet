@@ -2,6 +2,14 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.10 — Wizard Resources
+
+- Add grouped official platform shortcuts to Learning Hub and Wiz.Me on student home, with external-tab navigation and no credential sharing. Browser and destination checks pending.
+
+## V0.10.9.1 — Collection Counts
+
+- Calculate book card counts dynamically from the eligible pool of each game.
+
 ## V0.10.9 — WizPlay Gameplay Update
 
 - Added 275 original supplementary vocabulary and sentence entries across 11 book collections; 500 placements after per-collection deduplication for WizMatch and WizBuilder.
