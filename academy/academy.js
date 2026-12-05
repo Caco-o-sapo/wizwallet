@@ -27,7 +27,35 @@ const tracks={all:{name:"Todas as lições",ids:lessonIds},teacher:{name:"Profes
 const params=new URLSearchParams(location.search);
 let track=role&&Object.hasOwn(tracks,role)?role:Object.hasOwn(tracks,params.get("track"))?params.get("track"):"all";
 const students=[{name:"Aluna Exemplo A",id:"A",balance:100,card:"CARTÃO DEMO A"},{name:"Aluno Exemplo B",id:"B",balance:10,card:"CARTÃO DEMO B"}];
-let completed=new Set(),current=-1,selected=null,finished=false,simBalance=100;
+let completed=new Set(),current=-1,selected=null,finished=false,simBalance=100,mode="guided";
+try{if(localStorage.getItem("wizwallet-academy-mode")==="quick")mode="quick";}catch{}
+const guidance={
+ balance:["Escolha a carteira","Confira o saldo","Responda à pergunta"],
+ manual:["Escolha a carteira","Informe o valor e item","Confira e confirme"],
+ insufficient:["Confira o saldo","Compare com o preço","Escolha o procedimento"],
+ card:["Localize o cartão","Confira a identidade","Confirme a identificação"],
+ error:["Leia o ocorrido","Escolha a correção"],
+ checkout:["Escolha a carteira","Monte o carrinho","Confira e confirme"],
+ stock:["Confira a quantidade atual","Informe o ajuste e motivo","Confirme"],
+ reward:["Escolha a carteira","Confira categoria e valor","Registre a recompensa"],
+ batch:["Selecione os alunos","Informe o valor individual","Confira e confirme"],
+ invite:["Leia a necessidade da turma","Escolha o convite"],
+ reversal:["Confira a venda e devolução","Escolha o procedimento"],
+ support:["Leia o problema","Escolha a ação segura"]
+};
+root.classList.add("academy-learning");
+const modeBar=el("div",undefined,"academy-mode-bar"),modeCopy=el("div"),modeButtons=el("div",undefined,"academy-mode-buttons");
+modeCopy.append(el("strong","Como prefere aprender?"),el("p","Escolha o formato que funciona melhor para você.","muted"));modeBar.append(modeCopy,modeButtons);
+$("lobby").before(modeBar);
+const modeOptions=[["guided","Guiado"],["quick","Rápido"]];
+for(const [id,label] of modeOptions){const b=button(label,()=>{mode=id;try{localStorage.setItem("wizwallet-academy-mode",mode);}catch{}syncMode();},"academy-mode-button");b.dataset.mode=id;modeButtons.append(b);}
+const lessonTop=el("div",undefined,"academy-lesson-top"),lessonProgress=el("progress"),lessonMeta=el("p",undefined,"academy-lesson-meta");lessonProgress.setAttribute("aria-label","Lições concluídas no percurso");lessonTop.append(lessonMeta,lessonProgress);$("practice").querySelector(".workspace").before(lessonTop);
+const steps=el("ol",undefined,"academy-step-list"),hintToggle=button("Mostrar dica",()=>{const hint=$("missionHint");hint.hidden=!hint.hidden;hintToggle.setAttribute("aria-expanded",String(!hint.hidden));hintToggle.textContent=hint.hidden?"Mostrar dica":"Ocultar dica";},"academy-hint-toggle");$("missionHint").before(steps,hintToggle);
+const exerciseHead=el("div",undefined,"academy-exercise-head"),exerciseTitle=el("strong","Área de prática"),exerciseSubtitle=el("p","Faça as escolhas como se estivesse no WizWallet.","muted");exerciseHead.append(el("span","✦","academy-exercise-icon"),exerciseTitle,exerciseSubtitle);$("exercise").before(exerciseHead);
+const exerciseWrap=el("div",undefined,"academy-exercise-wrap");exerciseHead.before(exerciseWrap);exerciseWrap.append(exerciseHead,$("exercise"),$("feedback"),$("next"));
+function syncMode(){root.dataset.learningMode=mode;for(const b of modeButtons.children)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));$("missionHint").hidden=mode==="quick";hintToggle.setAttribute("aria-expanded",String(mode==="guided"));hintToggle.textContent=mode==="guided"?"Ocultar dica":"Mostrar dica";}
+function syncLesson(){const active=activeLessons(),done=active.filter(i=>completed.has(lessonIds[i])).length;lessonProgress.max=active.length;lessonProgress.value=done;lessonMeta.textContent=tracks[track].name+" · "+done+" de "+active.length+" lições concluídas · "+Math.round(done/active.length*100)+"%";steps.replaceChildren(...(guidance[lessonIds[current]]??[]).map(t=>el("li",t)));syncMode();}
+syncMode();
 try{const saved=JSON.parse(localStorage.getItem("wizwallet-academy-v2")||"[]");if(Array.isArray(saved))completed=new Set(saved.filter(id=>lessonIds.includes(id)));}catch{}
 function saveProgress(){try{localStorage.setItem("wizwallet-academy-v2",JSON.stringify([...completed]));}catch{}}
 function activeLessons(){return tracks[track].ids.map(id=>lessonIds.indexOf(id));}
@@ -35,13 +63,13 @@ function renderLobby(){
  $("lobby").hidden=false;$("practice").hidden=true;const active=activeLessons(),done=active.filter(i=>completed.has(lessonIds[i])).length;
  $("progress").textContent=done+" de "+active.length+" lições concluídas · "+tracks[track].name;$("progressBar").max=active.length;$("progressBar").value=done;
  const picker=$("tracks");picker.replaceChildren();for(const [id,t] of Object.entries(tracks)){if(role&&id!==role)continue;const b=button(t.name,()=>{track=id;renderLobby();$("tracks").querySelector('[aria-pressed="true"]')?.focus();},"track-button");b.setAttribute("aria-pressed",String(id===track));picker.append(b);}
- const host=$("lessons");host.replaceChildren();active.forEach((i,pos)=>{const l=lessons[i],b=button("",()=>start(i),"lesson"),copy=el("div");copy.append(el("small","LIÇÃO "+(pos+1)),el("h3",l.title),el("p",l.desc),el("span",completed.has(lessonIds[i])?"✓ Concluída":"Começar →","lesson-status"));b.append(el("span",l.icon,"symbol"),copy);host.append(b);});
+ const host=$("lessons");host.replaceChildren();active.forEach((i,pos)=>{const l=lessons[i],b=button("",()=>start(i),"lesson"),copy=el("div");b.classList.toggle("academy-completed",completed.has(lessonIds[i]));copy.append(el("small","LIÇÃO "+(pos+1)),el("h3",l.title),el("p",l.desc),el("span",completed.has(lessonIds[i])?"✓ Concluída":"Começar →","lesson-status"));b.append(el("span",l.icon,"symbol"),copy);host.append(b);});
 }
-function notice(text,kind="info"){const box=$("feedback");box.className="feedback "+kind;box.textContent=text;}
-function pass(message){if(finished)return;finished=true;completed.add(lessonIds[current]);saveProgress();notice(message,"success");$("next").hidden=false;$("next").textContent=activeLessons().at(-1)===current?"Concluir percurso":"Próxima lição →";$("exercise").querySelectorAll("button,input").forEach(b=>b.disabled=true);}
-function start(i){current=i;selected=null;finished=false;simBalance=100;const l=lessons[i];$("lobby").hidden=true;$("practice").hidden=false;$("stepLabel").textContent="Lição "+(activeLessons().indexOf(i)+1)+" de "+activeLessons().length;$("missionTitle").textContent=l.title;$("missionText").textContent=l.task;$("missionHint").textContent=l.hint;$("feedback").textContent="";$("feedback").className="";$("next").hidden=true;draw();$("missionTitle").setAttribute("tabindex","-1");$("missionTitle").focus();}
-function studentPicker(host){host.append(el("h3","Selecione a carteira"));const grid=el("div",undefined,"choices");for(const s of students){const b=button(s.name,()=>{selected=s;draw();},"choice");b.setAttribute("aria-pressed",String(selected?.id===s.id));grid.append(b);}host.append(grid);}
-function balance(host,s){const b=el("div",undefined,"balance");b.append(el("small","SALDO DISPONÍVEL · FICTÍCIO"),el("strong","W$ "+s.balance),el("p",s.name));host.append(b);}
+function notice(text,kind="info"){const box=$("feedback");box.className="feedback "+kind;box.replaceChildren(el("strong",kind==="success"?"✓ Lição concluída":kind==="warning"?"! Confira e tente novamente":"Informação"),el("p",text));}
+function pass(message){if(finished)return;finished=true;completed.add(lessonIds[current]);saveProgress();syncLesson();notice(message,"success");$("next").hidden=false;$("next").textContent=activeLessons().at(-1)===current?"Concluir percurso":"Próxima lição →";$("exercise").querySelectorAll("button,input,select").forEach(b=>b.disabled=true);$("next").focus({preventScroll:true});}
+function start(i){current=i;selected=null;finished=false;simBalance=100;const l=lessons[i];$("lobby").hidden=true;$("practice").hidden=false;$("stepLabel").textContent="Lição "+(activeLessons().indexOf(i)+1)+" de "+activeLessons().length;$("missionTitle").textContent=l.title;$("missionText").textContent=l.task;$("missionHint").textContent=l.hint;$("feedback").textContent="";$("feedback").className="";$("next").hidden=true;syncLesson();draw();$("missionTitle").setAttribute("tabindex","-1");$("missionTitle").focus();}
+function studentPicker(host){host.append(el("h3","Selecione a carteira"),el("p","Toque no nome do aluno indicado na missão.","academy-action-help"));const grid=el("div",undefined,"choices academy-student-choices");for(const s of students){const b=button(undefined,()=>{selected=s;draw();const target=host.querySelector(".balance");if(target){target.tabIndex=-1;target.focus({preventScroll:true});}},"choice academy-student-choice");const copy=el("span",undefined,"academy-student-copy");copy.append(el("strong",s.name),el("small","Carteira simulada"));b.append(el("span",s.id,"academy-student-avatar"),copy,el("span","›","academy-student-arrow"));b.setAttribute("aria-pressed",String(selected?.id===s.id));grid.append(b);}host.append(grid);}
+function balance(host,s){const b=el("div",undefined,"balance");b.append(el("small","SALDO DISPONÍVEL · FICTÍCIO"),el("strong","W$ "+s.balance),el("p",s.name),el("span","SIMULAÇÃO · SEM ALTERAÇÃO REAL","academy-balance-label"));host.append(b);}
 function options(host,items){const group=el("div",undefined,"choices");for(const [label,fn] of items)group.append(button(label,fn,"choice"));host.append(group);}
 function draw(){if(finished)return;const host=$("exercise");host.replaceChildren();if(current>=5){drawExtra(host,lessonIds[current]);return;}if(current===0||current===1){studentPicker(host);if(!selected)return;balance(host,selected);if(selected.id!=="A"){notice("Essa é outra carteira. Confira o nome indicado na missão.","warning");return;}if(current===0){host.append(el("h3","Qual é o saldo disponível?"));options(host,[["W$ 10",()=>notice("Confira o saldo mostrado na carteira.","warning")],["W$ 100",()=>pass("Correto! Você consultou o saldo sem alterar nenhuma movimentação.")],["W$ 120",()=>notice("Confira o saldo mostrado na carteira.","warning")]]);}else purchase(host);return;}
 if(current===2){balance(host,students[1]);host.append(el("h3","Compra solicitada: W$ 30"),el("p","Escolha o procedimento."));options(host,[["Não registrar e informar o saldo insuficiente",()=>pass("Correto! Nenhuma compra foi registrada. O saldo permanece W$ 10.")],["Registrar mesmo assim",()=>notice("O sistema não permite saldo negativo. Escolha outra opção.","warning")],["Registrar outra movimentação para compensar",()=>notice("Não faça ajustes por conta própria. Informe a situação à equipe responsável.","warning")]]);return;}
