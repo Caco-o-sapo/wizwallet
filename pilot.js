@@ -202,7 +202,9 @@ function showPage(page){
  const map={wallet:"walletPage",codes:"codesPage",users:"usersPage",batch:"batchPage",reports:"reportsPage",history:"studentHistoryPage",settings:"settingsPage",play:"playPage",support:"supportPage",store:"storePage",academy:"academyPage",guide:"guidePage",talk:"talkPage"};
  const allowed=["wallet","settings",...((student||staff)?["talk"]:[]),...(["admin","teacher","cashier"].includes(profile?.role)?["academy","guide"]:[]),...(student?["history","play","store"]:[]),...(["teacher","cashier","admin"].includes(profile?.role)?["store"]:[]),...(staff?["batch"]:[]),...(admin?["codes","users","reports","support"]:[])];
  if(!allowed.includes(page))page="wallet";
+ const changed=$(map[page]).hidden;
  for(const [name,id] of Object.entries(map))$(id).hidden=name!==page;
+ if(changed&&typeof wizPageMotion==="function")wizPageMotion($(map[page]));
  const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",settings:"settingsTab",play:"playTab",support:"supportTab",store:"storeTab",academy:"academyTab",guide:"guideTab",talk:"talkTab"};
  for(const [name,id] of Object.entries(tabs)){$(id).hidden=!allowed.includes(name);$(id).setAttribute("aria-pressed",String(name===page));}
  $("studentCardTab").hidden=true;
