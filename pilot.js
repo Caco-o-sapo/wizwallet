@@ -198,11 +198,11 @@ $("refresh").onclick=async()=>{if(busy||!profile)return;if(pending){say(tr("Retr
 let generatedCodes=[];
 function showPage(page){
  const admin=profile?.role==="admin",student=profile?.role==="student",staff=admin||profile?.role==="teacher";
- const map={wallet:"walletPage",codes:"codesPage",users:"usersPage",batch:"batchPage",reports:"reportsPage",history:"studentHistoryPage",settings:"settingsPage",play:"playPage",support:"supportPage",store:"storePage"};
- const allowed=["wallet","settings",...(student?["history","play","store"]:[]),...(["cashier","admin"].includes(profile?.role)?["store"]:[]),...(staff?["batch"]:[]),...(admin?["codes","users","reports","support"]:[])];
+ const map={wallet:"walletPage",codes:"codesPage",users:"usersPage",batch:"batchPage",reports:"reportsPage",history:"studentHistoryPage",settings:"settingsPage",play:"playPage",support:"supportPage",store:"storePage",academy:"academyPage"};
+ const allowed=["wallet","settings",...(["admin","teacher","cashier"].includes(profile?.role)?["academy"]:[]),...(student?["history","play","store"]:[]),...(["cashier","admin"].includes(profile?.role)?["store"]:[]),...(staff?["batch"]:[]),...(admin?["codes","users","reports","support"]:[])];
  if(!allowed.includes(page))page="wallet";
  for(const [name,id] of Object.entries(map))$(id).hidden=name!==page;
- const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",settings:"settingsTab",play:"playTab",support:"supportTab",store:"storeTab"};
+ const tabs={wallet:"walletTab",codes:"codesTab",users:"usersTab",batch:"batchTab",reports:"reportsTab",history:"studentHistoryTab",settings:"settingsTab",play:"playTab",support:"supportTab",store:"storeTab",academy:"academyTab"};
  for(const [name,id] of Object.entries(tabs)){$(id).hidden=!allowed.includes(name);$(id).setAttribute("aria-pressed",String(name===page));}
  $("studentCardTab").hidden=!student;
  $("walletTabLabel").textContent=student?"My wallet":tr("Wallet management");
@@ -211,6 +211,7 @@ function showPage(page){
  if(student)$("studentHistoryHost").append($("historyPanel"));else $("staffHistoryDrawer").append($("historyPanel"));
  $("staffGuideDrawer").hidden=!profile||student;$("staffHistoryDrawer").hidden=student||!selectedId;
  if(page==="settings"&&profile){renderSettings();$("adminSupportShortcut").hidden=!admin;}
+ if(page==="academy")renderAcademyHub();
  renderMobileNav(page);
 }
 // Friendly codes encode to the existing enrollment protocol; the server still validates the hashed invitation.
