@@ -2,6 +2,10 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.17 — Settings Redesign
+
+- Task-oriented settings navigation, six categories, responsive layouts, staff translations and mobile sign-out shortcut. Existing preference and security handlers preserved; browser validation pending.
+
 ## V0.10.16 — WizPlay Collection Library
 
 - Responsive centered book picker, larger covers, numbered steps, contextual mascot and game-specific start labels. Browser validation pending.
