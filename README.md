@@ -1,8 +1,151 @@
-# WizWallet — authenticated app
+<div align="center">
 
-WizWallet is a school rewards and learning companion. See [ROADMAP.md](ROADMAP.md) for implementation status, release criteria and pending work.
+<img src="assets/app-192.png" alt="WizWallet logo" width="104">
 
-The app uses Supabase Auth password login with in-memory sessions by default, optional short-lived access token in sessionStorage for the current private tab and a publishable key; usernames map to internal addresses, not real inboxes. Role and transaction authorization is enforced in the database. Invitations, individual and group rewards, user management, avatars, and authenticated password changes are implemented. Administrative recovery by code is implemented but issuance is disabled pending native Auth configuration and end-to-end testing. See the roadmap. The authenticated app now lives at `/`. Legacy `/pilot/` links redirect to the root. The old manifest identity is retained to support migration of installed PWAs. No real student data until school authorization and security review.
+# WizWallet
 
+**Your progress pays off.**
 
-PWA: install from a supported browser. Offline fallback contains no account data; all wallet operations require internet.
+A digital school rewards wallet, physical school store companion and English practice hub.
+
+[![Version](https://img.shields.io/badge/version-0.9.15.1-142e4b?style=flat-square)](ROADMAP.md)
+[![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-087da9?style=flat-square)](https://wizwallet.pages.dev)
+[![Backend](https://img.shields.io/badge/backend-Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
+[![Status](https://img.shields.io/badge/status-Pre--release-eabf55?style=flat-square)](ROADMAP.md)
+
+[**Open WizWallet**](https://wizwallet.pages.dev) · [Staff Academy](https://wizwallet.pages.dev/academy/) · [Roadmap](ROADMAP.md)
+
+</div>
+
+---
+
+## About
+
+WizWallet brings a school's rewards program into a single digital experience. Students earn **WizDollars (W$)** through school activities, follow their progress, discover products available in the physical school store and practice English through interactive games.
+
+Staff can manage rewards, purchases, accounts and inventory in a role-specific workspace.
+
+> WizDollars are fictional educational reward points, not real money. WizWallet is not a bank, payment service or online marketplace.
+
+## Explore the ecosystem
+
+| Module | What it does |
+| :--- | :--- |
+| **WizWallet** | View balances, rewards, purchases and transaction history. |
+| **WizCard** | Private student identification card with QR code for authorized staff lookup. |
+| **WizStore** | Browse the school catalog, save favorites and estimate savings goals. Staff manage stock and record purchases. |
+| **WizPlay** | Practice English with interactive games and book-inspired vocabulary collections. |
+| **WizProfile** | Personalize the experience with avatars, current book and appearance preferences. |
+| **WizWallet Academy** | Practice staff procedures in a separate simulated training environment. |
+
+## WizPlay
+
+Learning doesn't have to end when class is over.
+
+| Game | Challenge |
+| :--- | :--- |
+| **WizWord** | Discover a five-letter English word in six attempts, with optional hints. |
+| **WizWord Daily** | Solve the shared daily puzzle, resume saved progress and optionally share a solved result on the daily leaderboard under a generated alias. |
+| **WizMatch** | Flip cards and match English words with their Portuguese meanings. |
+| **WizBuilder** | Arrange word tiles to reconstruct complete English example sentences. |
+
+Practice collections include general English at three difficulty levels, Wizard W2–W12, Pre-Teens and Teens 2–8 (even-numbered volumes). Collections are book-inspired, not official glossaries. Games do not award WizDollars. Free-practice game scores are temporary; the daily challenge has separate saved progress.
+
+## Designed for the school
+
+| Role | Workspace |
+| :--- | :--- |
+| **Student** | Personal wallet, history, WizCard, store, wishlist, games and preferences. |
+| **Teacher** | Individual and group rewards, student wallet lookup and staff guidance. |
+| **Reception / Cashier** | Student lookup, physical store purchases, catalog and inventory management. |
+| **Administrator** | Account management, invitations, rewards, store, reports, audited corrections and technical support. |
+
+Permissions are enforced by the backend, not simply by hiding navigation items.
+
+## Features
+
+- **Rewards and ledger:** individual and group credits, purchases, transaction history and administrator-only reversals.
+- **Inventory:** product catalog, categories, stock movements, audit records and atomic catalog checkout. Manual purchases remain separate from stock-linked purchases.
+- **Access:** invitation-based registration, password authentication, account settings and optional remembered sessions.
+- **Personalization:** book-specific accents, avatars, light/dark/system themes, reading controls, high contrast, reduced motion and alternative color palettes.
+- **Responsive experience:** collapsible desktop sidebar, mobile bottom navigation and contextual menus.
+- **Language support:** English-first student experience, Portuguese staff interface and optional Portuguese learning guidance.
+- **Support:** structured technical reports and an administrator inbox.
+- **Wally:** the original wallet mascot, encouraging students throughout their learning journey.
+
+## Install WizWallet
+
+WizWallet is a Progressive Web App (PWA). No app store download is required.
+
+1. Open [wizwallet.pages.dev](https://wizwallet.pages.dev).
+2. Select **Install app** on the sign-in screen, header or account settings.
+3. Follow the instructions for your device, or use the native installation prompt when available.
+
+| Device | Alternative installation method |
+| :--- | :--- |
+| Android | Chrome menu → Install app / Add to Home screen. |
+| iPhone / iPad | Safari → Share → Add to Home Screen. |
+| Computer | Chrome or Edge → installation icon or browser app menu. |
+
+Installation depends on browser support. An internet connection is required to access accounts and perform wallet operations. Offline fallback does not contain account data.
+
+On supported browsers, students may opt to remember their session on a personal device for up to seven days. Staff remembered sessions remain limited to a private tab for up to 30 minutes or token expiry. These flows still require device and end-to-end verification.
+
+## Technology
+
+| Layer | Technology |
+| :--- | :--- |
+| Frontend | HTML, CSS and vanilla JavaScript |
+| Authentication | Supabase Auth |
+| Database | PostgreSQL / Supabase, RLS and RPCs |
+| Server-side operations | Supabase Edge Functions |
+| Hosting | Cloudflare Pages |
+| Installation | Web App Manifest and Service Worker |
+
+The frontend is served as static files. Sensitive operations are authorized by the backend. No service-role or secret key belongs in client-side code.
+
+### Repository guide
+
+| Path | Purpose |
+| :--- | :--- |
+| `index.html` | Main authenticated application |
+| `pilot.js`, `polish.js`, `security.js` | Core app, session and account security logic |
+| `mobile.js`, `mobile.css`, `workspace.js` | Navigation and workspace behavior |
+| `store.js`, `checkout.js` | Catalog, inventory and purchase interface |
+| `wizplay.js`, `wizwords.js`, `wizpacks.js`, `daily.js` | English practice and daily challenges |
+| `pwa.js`, `sw.js`, `manifest.webmanifest` | Installation, updates and offline fallback |
+| `assets/`, `wally.js`, `brand.css` | Brand assets and mascot |
+| `academy/` | Standalone staff training simulation |
+
+## Security & release status
+
+WizWallet is under active development. A feature being implemented does not mean it has passed all production acceptance tests.
+
+- School authorization and privacy/safeguarding review are required before real student data is used.
+- Role isolation, session renewal/revocation, browser/device regression, backup/restore and concurrency checks remain release gates.
+- Administrative recovery-code issuance remains disabled pending native Auth configuration and end-to-end validation.
+- Keep passwords, access codes and authentication tokens private. Remember sessions only on personal devices.
+
+Do not publish credentials, personal student information or private school data in GitHub issues or commits.
+
+## Documentation
+
+| Document | Details |
+| :--- | :--- |
+| [Roadmap](ROADMAP.md) | Implementation history and release criteria |
+| [Security review](SECURITY-REVIEW.md) | Initial security checks and outstanding risks |
+| [Account recovery](ACCOUNT-RECOVERY.md) | Recovery workflow and release gates |
+| [Maintenance](MAINTENANCE.md) | Support, backup and operational procedures |
+| [Brand guidelines](BRAND.md) | Visual identity and Wally mascot |
+
+---
+
+<div align="center">
+
+**Learn. Earn. Repeat.**
+
+Built for school life, one achievement at a time.
+
+[Back to top](#wizwallet)
+
+</div>
