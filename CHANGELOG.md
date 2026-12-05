@@ -2,6 +2,10 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.18.1 — Product Editor Refresh
+
+- Responsive product create/edit modal, live storefront preview and sticky actions. Existing save and inventory rules unchanged; browser validation pending.
+
 ## V0.10.18 — WizStore Retail Experience
 
 - Redesigned catalog presentation, stock filtering and sorting, staff operations shortcuts, product management menu and live edit preview. Clearer checkout rows and cart quantities. Existing permissions and backend unchanged; browser validation pending.
