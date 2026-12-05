@@ -3,3 +3,48 @@
 
 
 .academy-hub-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px;border-radius:18px;background:linear-gradient(125deg,#102b4b,#17658b);color:white}.academy-hub-hero>div:first-child{min-width:0}.academy-hub-hero .eyebrow,.academy-hub-hero p{color:#d5e8f6}.academy-hub-hero p{margin:10px 0 18px}.academy-hub-hero .academy-link{display:inline-flex;min-height:44px;padding:10px 16px;border-radius:10px;background:#eabf55;color:#102b4b}.academy-track-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}.academy-track-links a{min-height:48px}#staffGuideDrawer:not([hidden]){border-left:4px solid var(--cyan)}@media(max-width:760px){.academy-hub-hero{padding:18px}.academy-hub-hero .wally-academy{display:none}.academy-hub-hero .academy-link{display:flex}.academy-track-links{grid-template-columns:1fr}}:root[data-contrast=high] .academy-hub-hero,:root[data-palette]:not([data-palette=default]) .academy-hub-hero{background:var(--panel);color:var(--ink);border:1px solid var(--line)}:root[data-contrast=high] .academy-hub-hero :is(p,.eyebrow),:root[data-palette]:not([data-palette=default]) .academy-hub-hero :is(p,.eyebrow){color:var(--ink)}
+/* Academy lives in the staff workspace; keep simulation styles scoped. */
+#academyPage .academy-hub-hero .quiet{min-height:44px}
+.academy-embedded{min-width:0}
+.academy-embedded .simulation{padding:12px 15px;margin-bottom:18px;border:1px solid var(--line);border-left:4px solid #b08420;border-radius:12px;background:var(--panel);color:var(--ink);font-weight:650;font-size:.88em}
+.academy-embedded .academy-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0}
+.academy-embedded .track-picker{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.academy-embedded .track-button,.academy-embedded .lesson,.academy-embedded .choice{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0;cursor:pointer}
+.academy-embedded .track-button{padding:8px 15px;min-height:44px}
+.academy-embedded .track-button[aria-pressed=true],.academy-embedded .choice[aria-pressed=true]{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+.academy-embedded .academy-progress{margin:12px 0 20px}
+.academy-embedded progress{width:100%;height:12px;accent-color:var(--cyan,#087da9)}
+.academy-embedded .lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.academy-embedded .lesson{display:flex;align-items:flex-start;text-align:left;gap:12px;padding:16px;min-height:128px;overflow-wrap:anywhere}
+.academy-embedded .lesson>div{min-width:0}
+.academy-embedded .lesson h3{font-size:1.04em;margin:5px 0}
+.academy-embedded .lesson p{font-size:.85em;color:var(--muted);margin:4px 0}
+.academy-embedded .lesson small{color:var(--muted);font-size:.73em}
+.academy-embedded .lesson-status{display:block;margin-top:9px;color:var(--cyan);font-size:.85em;font-weight:750}
+.academy-embedded .symbol{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:11px;background:var(--bg);color:var(--cyan);font-size:22px;font-weight:800}
+.academy-embedded .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:16px;margin:15px 0}
+.academy-embedded .workspace>.panel{margin:0;min-width:0;padding:20px}
+.academy-embedded .mission p{margin:0 0 12px}
+.academy-embedded .hint{padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-weight:650}
+.academy-embedded .choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.academy-embedded .choice{flex:1 1 135px;text-align:left;padding:11px;min-height:44px}
+.academy-embedded .balance{min-height:0;padding:18px;background:#142e4b;color:#fff;border-radius:12px;margin:12px 0;display:block}
+.academy-embedded .balance strong{display:block;color:#eabf55;font-size:28px}
+.academy-embedded .balance small{color:#d5e8f6}
+.academy-embedded .feedback{padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:10px;margin:12px 0;color:var(--ink)}
+.academy-embedded .feedback.success{border-left:4px solid var(--green)}
+.academy-embedded .feedback.warning{border-left:4px solid #b08420}
+.academy-embedded [data-academy-id=feedback]:empty{display:none}
+.academy-embedded [data-academy-id=exercise]>.primary,.academy-embedded [data-academy-id=exercise]>.quiet{margin:6px 7px 6px 0;min-height:44px}
+.academy-embedded [data-academy-id=next]{width:100%;min-height:44px}
+.academy-embedded .sim-cart{display:grid;gap:10px;margin:12px 0}
+.academy-embedded .sim-cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px}
+.academy-embedded .sim-cart-row input{width:76px}
+.academy-embedded [data-academy-id=exercise] input,.academy-embedded [data-academy-id=exercise] select{min-height:44px;max-width:100%;font:inherit}
+.academy-embedded [data-academy-id=exercise]>label{display:grid;gap:6px;margin:12px 0}
+.academy-embedded button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+:root[data-contrast=high] .academy-embedded .balance,:root[data-palette]:not([data-palette=default]) .academy-embedded .balance{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+:root[data-contrast=high] .academy-embedded .balance :is(strong,small),:root[data-palette]:not([data-palette=default]) .academy-embedded .balance :is(strong,small){color:var(--ink)}
+@media(max-width:760px){.academy-embedded .workspace{grid-template-columns:minmax(0,1fr)}.academy-embedded .workspace>.panel{padding:14px}.academy-embedded .lessons{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.academy-embedded .lesson{flex-direction:column;padding:12px;gap:8px}.academy-embedded .choice{flex-basis:100%}}
+@media(max-width:380px){.academy-embedded .lessons{grid-template-columns:1fr}}
+:root[data-text-size=larger] .academy-embedded .workspace,:root[data-text-size=larger] .academy-embedded .lessons{grid-template-columns:minmax(0,1fr)}
