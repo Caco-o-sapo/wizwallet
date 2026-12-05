@@ -36,7 +36,7 @@ function renderDesktopNav(page,config){
  const avatar=el("span",(profile?.display_name||"W").slice(0,1).toUpperCase(),"desktop-account-avatar"),details=el("span",undefined,"desktop-account-details");details.append(el("strong",profile?.display_name||""),el("small",$("roleLabel").textContent));accountButton.append(avatar,details);accountButton.onclick=()=>{if(!busy&&profile)$("settingsTab").click();};account.append(accountButton);
  const exit=el("button",undefined,"desktop-signout");exit.type="button";exit.title=staffPortuguese?"Sair":"Sign out";exit.setAttribute("aria-label",exit.title);
  const exitIcon=document.createElementNS(ns,"svg"),exitPath=document.createElementNS(ns,"path");exitIcon.setAttribute("viewBox","0 0 24 24");exitIcon.setAttribute("aria-hidden","true");exitPath.setAttribute("d","M10 17l5-5-5-5 M15 12H3 M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5");exitPath.setAttribute("fill","none");exitPath.setAttribute("stroke","currentColor");exitPath.setAttribute("stroke-width","1.8");exitPath.setAttribute("stroke-linecap","round");exitPath.setAttribute("stroke-linejoin","round");exitIcon.append(exitPath);exit.append(exitIcon,el("span",exit.title));exit.onclick=()=>{if(!busy&&profile)$("logout").click();};account.append(exit);nav.append(account);
- $("dashboard").classList.toggle("nav-collapsed",navCollapsed);
+ $("dashboard").classList.toggle("nav-collapsed",navCollapsed);if(typeof paintTalkUnread==="function")paintTalkUnread();
 }
 
 let mobilePage="wallet",mobileFocusPage=null;
@@ -61,7 +61,7 @@ function mobileNavigate(name,source){
 }
 function mobileNavButton(name,menu=false){
  const [id,label]=mobileTabs[name],button=el("button",undefined,menu?"mobile-menu-option":"mobile-nav-option");button.type="button";
- button.append(iconCopy(id),el("span",navText(name),"mobile-nav-text"));
+ button.dataset.navKey=name;button.append(iconCopy(id),el("span",navText(name),"mobile-nav-text"));
  if(mobilePage===name)button.setAttribute("aria-current","page");
  if(name==="card"){button.setAttribute("aria-haspopup","dialog");button.setAttribute("aria-controls","wizCardDialog");}
  button.onclick=()=>mobileNavigate(name,button);
@@ -77,13 +77,14 @@ function renderMobileNav(page){
  if(!list){$("mobileMenuItems").replaceChildren();return;}
  for(const name of list){
  if(name!=="more"){nav.append(mobileNavButton(name));continue;}
- const button=el("button",undefined,"mobile-nav-option");button.type="button";button.setAttribute("aria-haspopup","dialog");button.setAttribute("aria-controls","mobileMenu");
+ const button=el("button",undefined,"mobile-nav-option");button.type="button";button.setAttribute("aria-haspopup","dialog");button.setAttribute("aria-controls","mobileMenu");button.dataset.navKey="more";
  const icon=el("span",undefined,"nav-icon mobile-more-icon");icon.setAttribute("aria-hidden","true");
  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),path=document.createElementNS(ns,"path");svg.setAttribute("viewBox","0 0 24 24");path.setAttribute("d","M4 6h16 M4 12h16 M4 18h16");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","2");path.setAttribute("stroke-linecap","round");svg.append(path);icon.append(svg);button.append(icon,el("span",staffPortuguese?"Mais":"More","mobile-nav-text"));
  if(moreTabs.includes(page))button.setAttribute("aria-current","page");
  button.onclick=()=>{if(busy||profile?.role!==role||$("mobileMenu").open)return;$("mobileMenuTitle").textContent=staffPortuguese?"Mais opções":"More options";$("mobileMenu").querySelector(".eyebrow").textContent=$("staffNavLabel").textContent;$("mobileMenuItems").replaceChildren(...moreTabs.filter(name=>!$(mobileTabs[name][0]).hidden).map(name=>mobileNavButton(name,true)));$("mobileMenu").showModal();};
  nav.append(button);
  }
+ if(typeof paintTalkUnread==="function")paintTalkUnread();
 }
 $("mobileMenuClose").onclick=()=>$("mobileMenu").close();
 $("mobileMenu").addEventListener("close",()=>$("mobileMenuItems").replaceChildren());
