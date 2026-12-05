@@ -1,8 +1,9 @@
 "use strict";
+let batchDirectoryPage=1;
 let batchStudents=[],batchSelected=new Set(),batchOverrides=new Map(),batchPending=null;
 const canBatch=()=>["admin","teacher"].includes(profile?.role);
 function resetBatch(){
- batchStudents=[];batchSelected.clear();batchOverrides.clear();batchPending=null;
+ batchDirectoryPage=1;batchStudents=[];batchSelected.clear();batchOverrides.clear();batchPending=null;
  $("batchForm").reset();$("batchSearch").value="";$("batchDirectory").replaceChildren();$("batchAmounts").replaceChildren();$("batchReceipt").hidden=true; $("batchPage").hidden=true;syncBatch();
 }
 function visibleBatch(){const q=fold($("batchSearch").value.trim());return batchStudents.filter(s=>fold(s.display_name+" "+s.username).includes(q));}
@@ -28,7 +29,8 @@ function renderBatchAmounts(){
 }
 function drawBatch(){
  const host=$("batchDirectory");host.replaceChildren();
- for(const s of visibleBatch()){
+ const paged=directoryPage(visibleBatch(),batchDirectoryPage);batchDirectoryPage=paged.page;directoryPager($("batchDirectoryPager"),paged,n=>{batchDirectoryPage=n;drawBatch();});
+ for(const s of paged.rows){
  const row=el("label",undefined,"batch-student"),check=el("input");check.type="checkbox";check.checked=batchSelected.has(s.id);
  check.onchange=()=>{if(busy){check.checked=batchSelected.has(s.id);return;}if(check.checked){if(batchSelected.size>=50){check.checked=false;say(tr("Select at most 50 students per batch."),"warning");return;}batchSelected.add(s.id);}else{batchSelected.delete(s.id);batchOverrides.delete(s.id);}row.classList.toggle("chosen",check.checked);renderBatchAmounts();};
  row.classList.toggle("chosen",check.checked);const avatar=el("span",s.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name");name.append(el("strong",s.display_name),el("small","@"+s.username,"muted"));row.append(check,avatar,name,el("strong",money(s.balance),"student-money"));host.append(row);
@@ -42,7 +44,7 @@ async function refreshBatch(){
 }
 $("batchTab").onclick=()=>{if(!busy&&canBatch()){showPage("batch");refreshBatch();}};
 $("batchRefresh").onclick=refreshBatch;
-$("batchSearch").oninput=drawBatch;
+$("batchSearch").oninput=()=>{batchDirectoryPage=1;drawBatch();};
 $("batchSelectAll").onchange=()=>{if(busy){syncBatch();return;}if($("batchSelectAll").checked){for(const s of visibleBatch()){if(batchSelected.size>=50&&!batchSelected.has(s.id)){say(tr("Only 50 students can be selected in one batch."),"warning");break;}batchSelected.add(s.id);}}else for(const s of visibleBatch()){batchSelected.delete(s.id);batchOverrides.delete(s.id);}drawBatch();};
 $("batchClear").onclick=()=>{if(busy)return;batchSelected.clear();batchOverrides.clear();drawBatch();};
 $("batchCustom").onchange=renderBatchAmounts;$("batchAmount").oninput=renderBatchAmounts;$("batchCategory").onchange=syncBatch;$("batchNote").oninput=syncBatch;
