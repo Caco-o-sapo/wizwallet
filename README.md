@@ -6,9 +6,9 @@
 
 **Your progress pays off.**
 
-A digital school rewards wallet, physical school store companion and English practice hub.
+A digital school rewards wallet, physical school store companion, English practice hub and moderated school community.
 
-[![Version](https://img.shields.io/badge/version-0.9.17-142e4b?style=flat-square)](ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-0.10.2-142e4b?style=flat-square)](ROADMAP.md)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-087da9?style=flat-square)](https://wizwallet.pages.dev)
 [![Backend](https://img.shields.io/badge/backend-Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
 [![Status](https://img.shields.io/badge/status-Pre--release-eabf55?style=flat-square)](ROADMAP.md)
@@ -35,6 +35,7 @@ Staff can manage rewards, purchases, accounts and inventory in a role-specific w
 | **WizCard** | Private student identification card with QR code for authorized staff lookup. |
 | **WizStore** | Browse the school catalog, save favorites and estimate savings goals. Staff manage stock and record purchases. |
 | **WizPlay** | Practice English with interactive games and book-inspired vocabulary collections. |
+| **WizTalk** | Daily English conversation wall with bilingual learning support, moderated answers, positive reactions, teacher highlights and optional device notifications. |
 | **WizProfile** | Personalize the experience with avatars, current book and appearance preferences. |
 | **WizWallet Academy** | Practice staff procedures in a separate simulated training environment. |
 
@@ -51,14 +52,27 @@ Learning doesn't have to end when class is over.
 
 Practice collections include general English at three difficulty levels, Wizard W2–W12, Pre-Teens and Teens 2–8 (even-numbered volumes). Collections are book-inspired, not official glossaries. Games do not award WizDollars. Free-practice game scores are temporary; the daily challenge has separate saved progress.
 
+## WizTalk
+
+**One question a day. Everyone can join.**
+
+- 365 original English prompts across 15 topics, each with a Brazilian Portuguese translation and three curated vocabulary items (1,095 entries in total).
+- Shared daily question at 08:00 America/Sao_Paulo; automatic selection avoids previously used prompts and prefers a different topic from the preceding day. Teachers and administrators may publish manually; administrators control automation.
+- Optional Portuguese help and sentence starters adapted to question patterns; manual prompts use fallback guidance.
+- One answer per participant per day (up to 300 characters), staff approval before publication, generated daily aliases, positive reactions, reporting, withdrawal of today's answer and paginated archive of recent questions.
+- Teacher's Pick highlights approved answers; personal participation streak counts consecutive days with approved answers. No WizDollar rewards, public ranking, private messages or image attachments.
+- Unread indicator and optional Web Push notifications on compatible devices. Notifications contain only a generic bilingual reminder; no student content or wallet data.
+
+Push infrastructure and scheduling are configured; successful service initialization is verified. Real device subscription, delivery, cancellation, browser compatibility and safeguarding acceptance tests remain pending. Notifications are opt-in per device and may require PWA installation (particularly on iOS).
+
 ## Designed for the school
 
 | Role | Workspace |
 | :--- | :--- |
-| **Student** | Personal wallet, history, WizCard, store, wishlist, games and preferences. |
-| **Teacher** | Individual and group rewards, student wallet lookup, visible catalog and stock consultation, catalog checkout and staff guidance. Catalog administration remains restricted. |
+| **Student** | Personal wallet, history, WizCard, store, wishlist, games, WizTalk and preferences. |
+| **Teacher** | Individual and group rewards, student wallet lookup, visible catalog and stock consultation, catalog checkout, WizTalk publication/moderation and staff guidance. Catalog administration remains restricted. |
 | **Reception / Cashier** | Student lookup, physical store purchases, catalog and inventory management. |
-| **Administrator** | Account management, invitations, rewards, store, reports, audited corrections and technical support. |
+| **Administrator** | Account management, invitations, rewards, store, reports, audited corrections, WizTalk moderation and automation, and technical support. |
 
 Permissions are enforced by the backend, not simply by hiding navigation items.
 
@@ -98,9 +112,9 @@ On supported browsers, students may opt to remember their session on a personal 
 | Frontend | HTML, CSS and vanilla JavaScript |
 | Authentication | Supabase Auth |
 | Database | PostgreSQL / Supabase, RLS and RPCs |
-| Server-side operations | Supabase Edge Functions |
+| Server-side operations | Supabase Edge Functions, Cron, pg_net and Vault |
 | Hosting | Cloudflare Pages |
-| Installation | Web App Manifest and Service Worker |
+| Installation and notifications | Web App Manifest, Service Worker and Web Push |
 
 The frontend is served as static files. Sensitive operations are authorized by the backend. No service-role or secret key belongs in client-side code.
 
@@ -113,7 +127,9 @@ The frontend is served as static files. Sensitive operations are authorized by t
 | `mobile.js`, `mobile.css`, `workspace.js` | Navigation and workspace behavior |
 | `store.js`, `checkout.js` | Catalog, inventory and purchase interface |
 | `wizplay.js`, `wizwords.js`, `wizpacks.js`, `daily.js` | English practice and daily challenges |
-| `pwa.js`, `sw.js`, `manifest.webmanifest` | Installation, updates and offline fallback |
+| `wiztalk.js`, `wiztalk.css`, `wiztalk-questions.json` | Community wall, bilingual prompt bank and learning support |
+| `supabase/functions/wiztalk-push/index.ts` | Server-side Web Push dispatcher |
+| `pwa.js`, `sw.js`, `manifest.webmanifest` | Installation, updates, notifications and offline fallback |
 | `assets/`, `wally.js`, `brand.css` | Brand assets and mascot |
 | `academy/` | Standalone staff training simulation |
 
@@ -124,6 +140,7 @@ WizWallet is under active development. A feature being implemented does not mean
 - School authorization and privacy/safeguarding review are required before real student data is used.
 - Role isolation, session renewal/revocation, browser/device regression, backup/restore and concurrency checks remain release gates.
 - Administrative recovery-code issuance remains disabled pending native Auth configuration and end-to-end validation.
+- WizTalk moderation, reporting, privacy, retention, notification consent and device unsubscribe behavior require school approval and authenticated end-to-end validation.
 - Keep passwords, access codes and authentication tokens private. Remember sessions only on personal devices.
 
 Do not publish credentials, personal student information or private school data in GitHub issues or commits.
@@ -132,7 +149,8 @@ Do not publish credentials, personal student information or private school data 
 
 | Document | Details |
 | :--- | :--- |
-| [Roadmap](ROADMAP.md) | Implementation history and release criteria |
+| [Roadmap](ROADMAP.md) | Current priorities, implementation history and release criteria |
+| [Changelog](CHANGELOG.md) | Versioned release notes |
 | [Security review](SECURITY-REVIEW.md) | Initial security checks and outstanding risks |
 | [Account recovery](ACCOUNT-RECOVERY.md) | Recovery workflow and release gates |
 | [Maintenance](MAINTENANCE.md) | Support, backup and operational procedures |
