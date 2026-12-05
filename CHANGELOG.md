@@ -2,6 +2,16 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.8 — Wally Comes Alive!
+
+- Expand Wally into student and staff submenus, active games and embedded Academy missions.
+- Trigger contextual finite mascot animations when visible, including dynamically generated SVGs; retain reduced-motion support.
+- Responsive art within existing headings instead of new panels. No backend changes; browser/mobile testing pending.
+
+## V0.10.7 — WizTalk Community Refresh
+
+- Question-first layout, integrated composer, compact notification settings, community statistics and secondary archive controls. Existing functionality retained; visual acceptance pending.
+
 ## V0.10.6 — WizWallet in Motion
 
 - Shared lightweight page, dialog, dashboard and onboarding animations, tactile button feedback, card hover and finite mascot greetings.
