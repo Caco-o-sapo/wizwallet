@@ -58,21 +58,31 @@ document.addEventListener("keydown",e=>{
 
 $("playDictionaryCount").textContent=wizDictionary.size.toLocaleString("en-US")+" words";
 
+function practicePool(level,pack=null){
+ const base=pack?pack.words:wizWords[level];const extra=typeof wizExtraPractice!=="undefined"?wizExtraPractice[level]??[]:[];
+ const pool=[...new Map([...(practiceMode==="word"?[]:extra),...(base??[])].filter(e=>Array.isArray(e)&&e.length>=4&&e.every(x=>typeof x==="string")).map(e=>[e[0],e])).values()];
+ if(practiceMode==="word")return pool.filter(e=>/^[A-Z]{5}$/.test(e[0]));
+ if(practiceMode==="scramble")return pool.filter((e,i,a)=>a.findIndex(x=>x[1].trim().toLowerCase()===e[1].trim().toLowerCase())===i);
+ return pool.filter((e,i,a)=>e[3].trim().split(/\s+/).length>=4&&a.findIndex(x=>x[3]===e[3])===i);
+}
+function practiceCountLabel(list){return list.length+(practiceMode==="word"?" words":practiceMode==="quiz"?" sentences":" pairs");}
 function selectedCollection(){
  const mode=document.querySelector('input[name="playCollection"]:checked')?.value??"general";
  const field=mode==="wizard"?$("wizardCollections"):mode==="teens"?$("teensCollections"):$("playLevel");
  const choice=field.querySelector("input:checked")?.value;
  const pack=mode==="general"?null:wizBookPacks.find(p=>p.id===choice);
  const level=mode==="general"?choice:pack?.id;
- const base=pack?pack.words:wizWords[level];const extra=typeof wizExtraPractice!=="undefined"?wizExtraPractice[level]??[]:[];const list=practiceMode==="word"?base:[...new Map([...extra,...(base??[])].map(e=>[e[0],e])).values()];return {mode,pack,level,list};
+ return {mode,pack,level,list:practicePool(level,pack)};
 }
 function syncBookPack(){
  const {mode,pack,level,list}=selectedCollection();
  for(const [value,id] of [["general","playLevel"],["wizard","wizardCollections"],["teens","teensCollections"]]){$(id).hidden=mode!==value;$(id).disabled=mode!==value;}
  $("playPackTitle").textContent=pack?pack.label+" Collection":"General English · "+(wordLevels[level]??"");
  $("playPackDescription").textContent=pack?pack.desc+". Book-inspired practice, not an official glossary.":({beginner:"Everyday words",intermediate:"Common vocabulary",advanced:"More challenging words"}[level]??"Choose a difficulty.");
- $("playPackCount").textContent=(list?.length??0)+(practiceMode==="word"?" five-letter words":practiceMode==="quiz"?" sentence examples":" vocabulary items");
- $("playStart").disabled=!list?.length;
+ $("playPackCount").textContent=practiceCountLabel(list);
+ for(const card of document.querySelectorAll(".collection-card")){const id=card.querySelector("input")?.value,p=wizBookPacks.find(x=>x.id===id),label=card.querySelector(".collection-meta small");if(p&&label)label.textContent=practiceCountLabel(practicePool(id,p));}
+ $("playPackCount").title=practiceMode==="word"?"Five-letter answer pool":practiceMode==="quiz"?"Available sentence examples":"Available English–Portuguese pairs";
+ $("playStart").disabled=list.length<(practiceMode==="word"?1:4);
 }
 for(const control of document.querySelectorAll('.play-pack-picker input[type="radio"]'))control.addEventListener("change",syncBookPack);
 syncBookPack();
