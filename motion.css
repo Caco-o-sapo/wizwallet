@@ -23,3 +23,13 @@
 @media(prefers-reduced-motion:reduce){.pilot *,.pilot *::before,.pilot *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pilot button:not(:disabled):active,.pilot :is(.home-shortcut,.book-overview,.wallet-tour-card,.store-product):hover{transform:none!important}}
 :root[data-motion=reduce] .pilot *,:root[data-motion=reduce] .pilot *::before,:root[data-motion=reduce] .pilot *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 :root[data-motion=reduce] .pilot button:not(:disabled):active,:root[data-motion=reduce] .pilot :is(.home-shortcut,.book-overview,.wallet-tour-card,.store-product):hover{transform:none!important}
+
+/* Wally comes alive on entry, without perpetual motion. */
+@keyframes wally-hello{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-5deg)}55%{transform:translateY(-2px) rotate(4deg)}80%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes wally-think{0%,100%{transform:rotate(0)}35%,65%{transform:rotate(-5deg)}}
+@keyframes wally-cheer{0%,100%{transform:translateY(0)}32%{transform:translateY(-9px)}62%{transform:translateY(-3px)}}
+@keyframes wally-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.pilot .wally-vector.wally-alive{transform-origin:50% 80%;animation:wally-float 1.8s ease-in-out 2}
+.pilot .wally-vector.wally-alive[data-wally-pose=welcome],.pilot .wally-vector.wally-alive[data-wally-pose=guide]{animation:wally-hello 850ms ease-in-out 1}
+.pilot .wally-vector.wally-alive[data-wally-pose=thinking]{animation:wally-think 1.2s ease-in-out 1}
+.pilot .wally-vector.wally-alive[data-wally-pose=celebrate]{animation:wally-cheer 650ms ease-out 2}
