@@ -1,0 +1,42 @@
+/* V0.10.17 — task-oriented settings */
+#settingsPage{max-width:1140px;margin-inline:auto}
+#settingsPage .settings-shell{display:grid;grid-template-columns:minmax(210px,250px) minmax(0,1fr);gap:20px;align-items:start}
+.pilot #settingsSections{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;background:var(--panel);padding:8px}
+.pilot #settingsSections .workspace-choice{display:flex;justify-content:flex-start;align-items:center;text-align:left;gap:10px;min-height:66px;padding:10px;border:1px solid transparent;min-width:0}
+.pilot #settingsSections .workspace-choice>span:last-child{min-width:0;flex:1}
+.pilot #settingsSections .workspace-choice strong{display:block;font-size:.9375rem;line-height:1.35}
+.pilot #settingsSections .workspace-choice small{display:block;font-size:.875rem;line-height:1.4;margin-top:3px}
+.pilot #settingsSections .workspace-choice[aria-pressed=true]{background:var(--bg);border-color:var(--cyan);box-shadow:inset 3px 0 var(--cyan)}
+#settingsPage .settings-content{min-width:0}
+#settingsPage .settings-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+#settingsPage .settings-grid[hidden]{display:none!important}
+#settingsPage .settings-grid>.panel{margin:0;min-width:0;padding:20px}
+#settingsPage .settings-profile-head{margin-bottom:12px;flex-wrap:wrap}
+#settingsPage .settings-profile button{width:auto;min-width:140px;margin:5px 8px 0 0}
+#settingsPage .settings-book{grid-column:auto}
+#settingsPage .appearance-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#settingsPage .appearance-options{grid-template-columns:minmax(0,1fr)}
+#settingsPage .appearance-choice{min-height:52px}
+#settingsPage .visual-adjustments{display:grid;gap:16px;margin-top:16px}
+#settingsPage .visual-adjustments .appearance-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+#settingsPage .appearance-preview{grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);padding-top:16px}
+#settingsPage .appearance-preview button{justify-self:start}
+#settingsPage .settings-app-info>section{margin:12px 0}
+#settingsPage .settings-app-info>section[hidden]{display:none!important}
+#settingsPage .settings-wally{width:66px;max-width:25%;margin-left:auto}
+#settingsPage .settings-wally svg{display:block;width:100%;height:auto}
+@media(max-width:760px){
+ #settingsPage .settings-shell{grid-template-columns:minmax(0,1fr);gap:12px}
+ .pilot #settingsSections{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}
+ .pilot #settingsSections .workspace-choice{min-height:68px;padding:8px;gap:6px}
+ .pilot #settingsSections .workspace-choice strong{font-size:.875rem}
+ .pilot #settingsSections .workspace-choice small{font-size:.8125rem}
+ .pilot #settingsSections .workspace-icon{width:20px;flex:none}
+ #settingsPage .settings-grid>.panel{padding:14px}
+ #settingsPage .appearance-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+ #settingsPage .visual-adjustments .appearance-options{grid-template-columns:minmax(0,1fr)}
+ #settingsPage .settings-profile button{min-width:0;max-width:100%;margin-right:4px}
+}
+@media(max-width:320px){.pilot #settingsSections{grid-template-columns:minmax(0,1fr)}}
+:root[data-text-size=larger] #settingsPage .settings-shell{grid-template-columns:minmax(0,1fr)}
+:root[data-text-size=larger] #settingsPage .appearance-layout,:root[data-text-size=larger] #settingsPage .visual-adjustments .appearance-options{grid-template-columns:minmax(0,1fr)}
