@@ -83,3 +83,26 @@
 #miniQuestion .wally-result{margin-inline:auto}
 @media(max-width:760px){#playLobby .game-library-grid{grid-template-columns:minmax(0,1fr)}.mini-arena{gap:16px}.mini-letter-row{gap:5px}.mini-actions button{flex:1 1 auto}.mini-clue{padding:12px}}
 :root[data-text-size=larger] .mini-choices{grid-template-columns:minmax(0,1fr)}
+
+/* Compact, book-specific collection picker */
+#practiceSetup .book-collection-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:9px}
+#practiceSetup .collection-card{display:flex;flex-direction:row;align-items:center;gap:10px;padding:8px;min-height:76px}
+#practiceSetup .collection-cover{width:48px;height:62px;min-height:0;aspect-ratio:auto;flex:none;padding:7px 4px 5px 8px;background:var(--collection-color,#155b9e);border-radius:5px 8px 8px 5px}
+#practiceSetup .collection-book-label{font-size:12px;line-height:1.1;overflow-wrap:anywhere}
+#practiceSetup .collection-book-art{font-size:10px}
+#practiceSetup .collection-meta{min-width:0}
+#practiceSetup .collection-check{top:4px;right:4px}
+#practiceSetup .collection-card:has(input[value="w2"]){--collection-color:#155b9e}
+#practiceSetup .collection-card:has(input[value="w4"]){--collection-color:#087051}
+#practiceSetup .collection-card:has(input[value="w6"]){--collection-color:#a74409}
+#practiceSetup .collection-card:has(input[value="w8"]){--collection-color:#87364b}
+#practiceSetup .collection-card:has(input[value="w10"]){--collection-color:#216b6c}
+#practiceSetup .collection-card:has(input[value="w12"]){--collection-color:#69456e}
+#practiceSetup .collection-card:has(input[value="pre"]){--collection-color:#006f79}
+#practiceSetup .collection-card:has(input[value="t2"]){--collection-color:#923873}
+#practiceSetup .collection-card:has(input[value="t4"]){--collection-color:#176b89}
+#practiceSetup .collection-card:has(input[value="t6"]){--collection-color:#28684f}
+#practiceSetup .collection-card:has(input[value="t8"]){--collection-color:#99421b}
+@media(max-width:760px){#practiceSetup .book-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#practiceSetup .collection-card{gap:7px;padding:6px;min-height:68px}#practiceSetup .collection-cover{width:40px;height:54px}}
+@media(max-width:350px){#practiceSetup .book-collection-grid{grid-template-columns:1fr}}
+:root[data-text-size=larger] #practiceSetup .book-collection-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
