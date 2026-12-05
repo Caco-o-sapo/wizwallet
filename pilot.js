@@ -84,7 +84,7 @@ async function load(){
  if(profile.role==="student"){
  const card=el("section",undefined,"panel balance wally-balance"),b=balances.find(b=>b.id===profile.id);const copy=el("div",undefined,"wally-balance-copy");
  if(!b)throw new Error("Wallet unavailable");
- copy.append(el("span","AVAILABLE BALANCE","eyebrow"),el("div",money(b.balance),"amount"),el("p","WizDollars · Spend at the physical school store.","muted"));const wiz=el("button","Show my WizCard","wizcard-wallet-button");wiz.type="button";wiz.setAttribute("aria-haspopup","dialog");wiz.setAttribute("aria-controls","wizCardDialog");wiz.onclick=()=>openWizCard(wiz);copy.append(ptGuide("Saldo disponível em pontos da escola. Use na lojinha física. Show my WizCard = mostrar meu cartão."),wiz);const art=el("div",undefined,"wally-balance-art");art.append(createWally("celebrate"));card.append(copy,art);$("wallet").append(card);appendStudentOverview($("wallet"));
+ copy.append(el("span","AVAILABLE BALANCE","eyebrow"),el("div",money(b.balance),"amount"),el("p","WizDollars · Spend at the physical school store.","muted"));const wiz=el("button","Show my WizCard","wizcard-wallet-button");wiz.type="button";wiz.setAttribute("aria-haspopup","dialog");wiz.setAttribute("aria-controls","wizCardDialog");wiz.onclick=()=>openWizCard(wiz);copy.append(ptGuide("Saldo disponível em pontos da escola. Use na lojinha física. Show my WizCard = mostrar meu cartão."),wiz);const art=el("div",undefined,"wally-balance-art");art.append(createWally("celebrate"));card.append(copy,art);$("wallet").append(card);appendStudentOverview($("wallet"));appendWalletTour($("wallet"));
  await loadHistory(profile.id,"Your wallet");
  }else{
  if(!balances.some(b=>b.id===selectedId))selectedId=null;
