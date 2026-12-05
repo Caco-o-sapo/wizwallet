@@ -9,9 +9,9 @@ function renderDailyRank(data){
  if(!data.rows.length)host.append(el("p","No players on the leaderboard yet.","muted"));
  else {const table=el("table",undefined,"daily-rank-table"),head=el("thead"),header=el("tr");for(const t of ["Rank","Player","Tries","Time"]){const cell=el("th",t);cell.scope="col";header.append(cell);}head.append(header);table.append(head);const body=el("tbody");for(const row of data.rows){const tr=el("tr");if(row.mine)tr.className="rank-mine";tr.append(el("td",String(row.position)),el("td",row.alias+(row.mine?" (you)":"")),el("td",row.attempts+"/6"),el("td",rankDuration(row.seconds)));body.append(tr);}table.append(body);const wrap=el("div",undefined,"daily-rank-scroll");wrap.append(table);host.append(wrap);}
  if(data.published&&data.my_rank!=null)host.append(el("p","Your rank: "+data.my_rank+" · "+data.total+" shared results","muted"));
- $("dailyRankingShare").hidden=!data.eligible;
- $("dailyRankingChoice").textContent=data.published?"Your result is shared as "+data.my_alias+". You can remove it.":"Your result is hidden. You can share it again.";
- $("dailyPublish").textContent=data.published?"Remove my result":"Share my result";
+ $("dailyRankingShare").hidden=!data.published;
+ $("dailyRankingChoice").textContent=data.published?"Your result is shared as "+data.my_alias+". You can remove it.":"Your result is not listed.";
+ $("dailyPublish").textContent="Remove my result";
 }
 async function fetchDailyRanking(change=null){
  if(busy||profile?.role!=="student"||!$("dailyRankingDialog").open)return;
@@ -24,4 +24,4 @@ $("openDailyRanking").onclick=()=>{if(busy||profile?.role!=="student"||$("dailyR
 $("closeDailyRanking").onclick=()=>{if(!busy)$("dailyRankingDialog").close();};
 $("dailyRankingDialog").addEventListener("cancel",e=>{if(busy)e.preventDefault();});
 $("refreshDailyRanking").onclick=()=>fetchDailyRanking();
-$("dailyPublish").onclick=()=>{if(dailyRankData?.eligible&&dailyRankData.day===localDailyDate())fetchDailyRanking(!dailyRankData.published);};
+$("dailyPublish").onclick=()=>{if(dailyRankData?.published&&dailyRankData.day===localDailyDate())fetchDailyRanking(false);};
