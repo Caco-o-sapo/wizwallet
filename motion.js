@@ -7,8 +7,8 @@ function wizMotionOnce(node,cls,delay=0){
  node.style.setProperty("--wiz-delay",delay+"ms");
  void node.offsetWidth;
  node.classList.add(cls);
- const finish=()=>{node.classList.remove(cls);node.style.removeProperty("--wiz-delay");};
- node.addEventListener("animationend",finish,{once:true});
+ const finish=e=>{if(e.target!==node)return;node.classList.remove(cls);node.style.removeProperty("--wiz-delay");node.removeEventListener("animationend",finish);node.removeEventListener("animationcancel",finish);};
+ node.addEventListener("animationend",finish);node.addEventListener("animationcancel",finish);
 }
 function wizPageMotion(node){
  if(!node||wizMotionReduced()||node.hidden||document.getElementById("dashboard")?.hidden)return;
