@@ -97,10 +97,17 @@ $("settingsHelp").onclick=()=>$("help").click();
 $("avatarDialog").addEventListener("close",()=>{if(profile&&!$("settingsPage").hidden)renderSettings();});
 $("onboardingDialog").addEventListener("close",()=>{if(profile&&!$("settingsPage").hidden)renderSettings();});
 function appendStudentOverview(host){
- const grid=el("div",undefined,"student-overview spaced");
- const activity=el("section",undefined,"panel overview-tile"),button=el("button","View history","quiet");button.type="button";button.onclick=()=>{if(!busy)$("studentHistoryTab").click();};
- activity.append(el("h2","Your activity"),el("p","See the rewards you've earned and what you've spent.","muted"),ptGuide("Veja seu extrato de recompensas e compras."),button);grid.append(activity);appendBookOverview(grid);
- const play=el("section",undefined,"panel overview-tile overview-earn"),playButton=el("button","Explore WizPlay","quiet");playButton.type="button";playButton.onclick=()=>{if(!busy)$("playTab").click();};play.append(el("h2","WizPlay"),el("p","Practice English at your own pace.","muted"),ptGuide("Pratique inglês no seu ritmo."),playButton);grid.append(play);host.append(grid);
+ const grid=el("div",undefined,"student-overview student-home-grid");
+ function shortcut(title,description,action,tab,icon,pt){
+ const tile=el("section",undefined,"panel overview-tile home-shortcut"),mark=el("span",icon,"home-shortcut-icon"),button=el("button",action,"quiet");mark.setAttribute("aria-hidden","true");button.type="button";button.onclick=()=>{if(!busy)$(tab).click();};tile.append(mark,el("h2",title),el("p",description,"muted"),ptGuide(pt),button);grid.append(tile);
+ }
+ shortcut("Your activity","Rewards & purchases","View history","studentHistoryTab","↗","Veja seu extrato.");
+ appendBookOverview(grid);
+ shortcut("WizStore","Find your next reward","Explore store","storeTab","◇","Explore os produtos.");
+ shortcut("WizPlay","Practice English","Play now","playTab","Aa","Pratique inglês.");
+ shortcut("WizTalk","Today's conversation","Let's talk","talkTab","…","Responda à pergunta do dia.");
+ appendWalletTour(grid);
+ host.append(grid);
 }
 const prefDefaults={font:"system",size:"normal",spacing:"normal",contrast:false,motion:false,palette:"default"};
 let reading={...prefDefaults};
