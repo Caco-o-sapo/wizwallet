@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.5 — Wally's Guided Tour**
+**Current implementation milestone: V0.10.6 — WizWallet in Motion**
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -101,6 +101,14 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.5 — Wally's Guided Tour
 
 - Eight-step student tour: welcome, avatar, book, WizDollars, WizStore, WizPlay, WizTalk and WizCard. Bilingual guidance, contextual mascot illustrations, module previews, adaptive progress segments and sticky mobile navigation. Existing optional profile choices, skip/replay and onboarding RPC retained; save failures remain retryable. No forced repeat for existing students. Browser/device and save-flow tests pending.
+
+### V0.10.5 follow-up — Student home
+
+- Six compact dashboard shortcuts in three desktop or two mobile columns; onboarding replay accessible directly from Wallet. Enlarged-text single-column layout retained.
+
+### V0.10.6 — WizWallet in Motion
+
+- Shared CSS/JS motion layer for page entry, dashboard tile stagger, dialog entry, button feedback, card hover, onboarding and finite Wally greetings. Honors system and app reduced-motion preferences; no navigation or transaction delays. Browser and mobile visual regression pending.
 
 ## Product decisions and safeguards
 
