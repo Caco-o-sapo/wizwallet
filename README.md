@@ -8,7 +8,7 @@
 
 A digital school rewards wallet, physical school store companion and English practice hub.
 
-[![Version](https://img.shields.io/badge/version-0.9.15.1-142e4b?style=flat-square)](ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-0.9.17-142e4b?style=flat-square)](ROADMAP.md)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-087da9?style=flat-square)](https://wizwallet.pages.dev)
 [![Backend](https://img.shields.io/badge/backend-Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
 [![Status](https://img.shields.io/badge/status-Pre--release-eabf55?style=flat-square)](ROADMAP.md)
@@ -56,7 +56,7 @@ Practice collections include general English at three difficulty levels, Wizard 
 | Role | Workspace |
 | :--- | :--- |
 | **Student** | Personal wallet, history, WizCard, store, wishlist, games and preferences. |
-| **Teacher** | Individual and group rewards, student wallet lookup and staff guidance. |
+| **Teacher** | Individual and group rewards, student wallet lookup, visible catalog and stock consultation, catalog checkout and staff guidance. Catalog administration remains restricted. |
 | **Reception / Cashier** | Student lookup, physical store purchases, catalog and inventory management. |
 | **Administrator** | Account management, invitations, rewards, store, reports, audited corrections and technical support. |
 
