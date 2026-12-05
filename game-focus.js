@@ -9,7 +9,7 @@ function gameInfo(title,build,trigger){
 }
 function closeGameInfo(){if($("gameInfoDialog").open)$("gameInfoDialog").close();}
 $("gameInfoClose").onclick=closeGameInfo;
-$("gameInfoDialog").addEventListener("close",()=>{if(gameInfoReturn?.isConnected&&!gameInfoReturn.hidden)gameInfoReturn.focus();gameInfoReturn=null;});
+$("gameInfoDialog").addEventListener("close",()=>{if($("gameInfoDialog").open)return;if(gameInfoReturn?.isConnected&&!gameInfoReturn.hidden&&!document.querySelector("dialog[open]"))gameInfoReturn.focus();gameInfoReturn=null;});
 function gameInfoButton(host,label,action,cls="quiet"){const b=el("button",label,cls);b.type="button";b.onclick=()=>{closeGameInfo();action();};host.append(b);}
 function gameRules(mode){
  const daily=mode==="daily",mini=mode==="mini",memory=mini&&miniState?.mode==="scramble";
@@ -27,7 +27,7 @@ function showWordGameResult(daily=false){
  if(daily&&Number.isFinite(state.elapsed_seconds))body.append(el("p","Time: "+rankDuration(state.elapsed_seconds),"muted"));
  const actions=el("div",undefined,"game-dialog-actions");
  if(daily)gameInfoButton(actions,"View leaderboard",()=>$("openDailyRanking").click(),"primary");else gameInfoButton(actions,"Play again",newWord,"primary");
- gameInfoButton(actions,"Back to games",()=>$(daily?"dailyExit":"wordExit").click());body.append(actions);
+ gameInfoButton(actions,daily?"Back to games":"Choose collection",()=>$(daily?"dailyExit":"wordExit").click());body.append(actions);
  });
 }
 function showMiniGameResult(){
