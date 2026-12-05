@@ -1,6 +1,7 @@
 "use strict";
 (()=>{
 function mountAcademy(root,{role=null,lesson=null}={}){
+if(root._academyCleanup)root._academyCleanup();
 const $=id=>root.querySelector('[data-academy-id="'+id+'"]')||root.querySelector('[id="'+id+'"]');
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 function button(text,fn,cls="quiet"){const b=el("button",text,cls);b.type="button";b.addEventListener("click",fn);return b;}
@@ -43,7 +44,7 @@ const guidance={
  reversal:["Confira a venda e devolução","Escolha o procedimento"],
  support:["Leia o problema","Escolha a ação segura"]
 };
-root.classList.add("academy-learning");
+root.classList.add("academy-learning","academy-course");
 const modeBar=el("div",undefined,"academy-mode-bar"),modeCopy=el("div"),modeButtons=el("div",undefined,"academy-mode-buttons");
 modeCopy.append(el("strong","Como prefere aprender?"),el("p","Escolha o formato que funciona melhor para você.","muted"));modeBar.append(modeCopy,modeButtons);
 $("lobby").before(modeBar);
@@ -53,21 +54,28 @@ const lessonTop=el("div",undefined,"academy-lesson-top"),lessonProgress=el("prog
 const steps=el("ol",undefined,"academy-step-list"),hintToggle=button("Mostrar dica",()=>{const hint=$("missionHint");hint.hidden=!hint.hidden;hintToggle.setAttribute("aria-expanded",String(!hint.hidden));hintToggle.textContent=hint.hidden?"Mostrar dica":"Ocultar dica";},"academy-hint-toggle");$("missionHint").before(steps,hintToggle);
 const exerciseHead=el("div",undefined,"academy-exercise-head"),exerciseTitle=el("strong","Área de prática"),exerciseSubtitle=el("p","Faça as escolhas como se estivesse no WizWallet.","muted");exerciseHead.append(el("span","✦","academy-exercise-icon"),exerciseTitle,exerciseSubtitle);$("exercise").before(exerciseHead);
 const exerciseWrap=el("div",undefined,"academy-exercise-wrap");exerciseHead.before(exerciseWrap);exerciseWrap.append(exerciseHead,$("exercise"),$("feedback"),$("next"));
+const practice=$("practice"),oldWorkspace=practice.querySelector(".workspace"),mission=oldWorkspace.querySelector(".mission"),oldHeading=practice.firstElementChild;
+const shell=el("div",undefined,"academy-course-shell"),rail=el("aside",undefined,"academy-course-rail"),railTitle=el("h3","Seu percurso"),railList=el("nav",undefined,"academy-course-list"),stage=el("div",undefined,"academy-course-stage"),intro=el("div",undefined,"academy-course-intro");
+railList.setAttribute("aria-label","Lições do percurso");rail.append(railTitle,railList);oldWorkspace.before(shell);shell.append(rail,stage);stage.append(intro,exerciseWrap);intro.append(mission);oldWorkspace.hidden=true;
+const missionLabel=mission.querySelector(".eyebrow");if(missionLabel)missionLabel.textContent="OBJETIVO DA LIÇÃO";
+const fictional=mission.querySelector("p.muted");if(fictional)fictional.hidden=true;
+function renderCourseRail(){railList.replaceChildren();activeLessons().forEach((i,pos)=>{const done=completed.has(lessonIds[i]),b=button(undefined,()=>{if(i===current)return;start(i);},"academy-course-item");b.append(el("span",done?"✓":String(pos+1),"academy-course-number"),el("span",lessons[i].title));if(i===current)b.setAttribute("aria-current","step");if(done)b.classList.add("is-done");railList.append(b);});}
+root._academyCleanup=()=>{oldWorkspace.hidden=false;oldWorkspace.append(mission,$("exercise"));practice.append($("feedback"),$("next"));shell.remove();modeBar.remove();lessonTop.remove();steps.remove();hintToggle.remove();if(fictional)fictional.hidden=false;};
 function syncMode(){root.dataset.learningMode=mode;for(const b of modeButtons.children)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));$("missionHint").hidden=mode==="quick";hintToggle.setAttribute("aria-expanded",String(mode==="guided"));hintToggle.textContent=mode==="guided"?"Ocultar dica":"Mostrar dica";}
-function syncLesson(){const active=activeLessons(),done=active.filter(i=>completed.has(lessonIds[i])).length;lessonProgress.max=active.length;lessonProgress.value=done;lessonMeta.textContent=tracks[track].name+" · "+done+" de "+active.length+" lições concluídas · "+Math.round(done/active.length*100)+"%";steps.replaceChildren(...(guidance[lessonIds[current]]??[]).map(t=>el("li",t)));syncMode();}
+function syncLesson(){const active=activeLessons(),done=active.filter(i=>completed.has(lessonIds[i])).length;lessonProgress.max=active.length;lessonProgress.value=done;lessonMeta.textContent=tracks[track].name+" · "+done+" de "+active.length+" lições concluídas · "+Math.round(done/active.length*100)+"%";steps.replaceChildren(...(guidance[lessonIds[current]]??[]).map(t=>el("li",t)));renderCourseRail();syncMode();}
 syncMode();
 try{const saved=JSON.parse(localStorage.getItem("wizwallet-academy-v2")||"[]");if(Array.isArray(saved))completed=new Set(saved.filter(id=>lessonIds.includes(id)));}catch{}
 function saveProgress(){try{localStorage.setItem("wizwallet-academy-v2",JSON.stringify([...completed]));}catch{}}
 function activeLessons(){return tracks[track].ids.map(id=>lessonIds.indexOf(id));}
 function renderLobby(){
- $("lobby").hidden=false;$("practice").hidden=true;const active=activeLessons(),done=active.filter(i=>completed.has(lessonIds[i])).length;
+ $("lobby").hidden=false;$("practice").hidden=true;root.classList.remove("academy-in-lesson");const active=activeLessons(),done=active.filter(i=>completed.has(lessonIds[i])).length;
  $("progress").textContent=done+" de "+active.length+" lições concluídas · "+tracks[track].name;$("progressBar").max=active.length;$("progressBar").value=done;
  const picker=$("tracks");picker.replaceChildren();for(const [id,t] of Object.entries(tracks)){if(role&&id!==role)continue;const b=button(t.name,()=>{track=id;renderLobby();$("tracks").querySelector('[aria-pressed="true"]')?.focus();},"track-button");b.setAttribute("aria-pressed",String(id===track));picker.append(b);}
  const host=$("lessons");host.replaceChildren();active.forEach((i,pos)=>{const l=lessons[i],b=button("",()=>start(i),"lesson"),copy=el("div");b.classList.toggle("academy-completed",completed.has(lessonIds[i]));copy.append(el("small","LIÇÃO "+(pos+1)),el("h3",l.title),el("p",l.desc),el("span",completed.has(lessonIds[i])?"✓ Concluída":"Começar →","lesson-status"));b.append(el("span",l.icon,"symbol"),copy);host.append(b);});
 }
 function notice(text,kind="info"){const box=$("feedback");box.className="feedback "+kind;box.replaceChildren(el("strong",kind==="success"?"✓ Lição concluída":kind==="warning"?"! Confira e tente novamente":"Informação"),el("p",text));}
 function pass(message){if(finished)return;finished=true;completed.add(lessonIds[current]);saveProgress();syncLesson();notice(message,"success");$("next").hidden=false;$("next").textContent=activeLessons().at(-1)===current?"Concluir percurso":"Próxima lição →";$("exercise").querySelectorAll("button,input,select").forEach(b=>b.disabled=true);$("next").focus({preventScroll:true});}
-function start(i){current=i;selected=null;finished=false;simBalance=100;const l=lessons[i];$("lobby").hidden=true;$("practice").hidden=false;$("stepLabel").textContent="Lição "+(activeLessons().indexOf(i)+1)+" de "+activeLessons().length;$("missionTitle").textContent=l.title;$("missionText").textContent=l.task;$("missionHint").textContent=l.hint;$("feedback").textContent="";$("feedback").className="";$("next").hidden=true;syncLesson();draw();$("missionTitle").setAttribute("tabindex","-1");$("missionTitle").focus();}
+function start(i){current=i;selected=null;finished=false;simBalance=100;const l=lessons[i];$("lobby").hidden=true;$("practice").hidden=false;root.classList.add("academy-in-lesson");$("stepLabel").textContent="Lição "+(activeLessons().indexOf(i)+1)+" de "+activeLessons().length;$("missionTitle").textContent=l.title;$("missionText").textContent=l.task;$("missionHint").textContent=l.hint;$("feedback").textContent="";$("feedback").className="";$("next").hidden=true;syncLesson();draw();$("missionTitle").setAttribute("tabindex","-1");$("missionTitle").focus();}
 function studentPicker(host){host.append(el("h3","Selecione a carteira"),el("p","Toque no nome do aluno indicado na missão.","academy-action-help"));const grid=el("div",undefined,"choices academy-student-choices");for(const s of students){const b=button(undefined,()=>{selected=s;draw();const target=host.querySelector(".balance");if(target){target.tabIndex=-1;target.focus({preventScroll:true});}},"choice academy-student-choice");const copy=el("span",undefined,"academy-student-copy");copy.append(el("strong",s.name),el("small","Carteira simulada"));b.append(el("span",s.id,"academy-student-avatar"),copy,el("span","›","academy-student-arrow"));b.setAttribute("aria-pressed",String(selected?.id===s.id));grid.append(b);}host.append(grid);}
 function balance(host,s){const b=el("div",undefined,"balance");b.append(el("small","SALDO DISPONÍVEL · FICTÍCIO"),el("strong","W$ "+s.balance),el("p",s.name),el("span","SIMULAÇÃO · SEM ALTERAÇÃO REAL","academy-balance-label"));host.append(b);}
 function options(host,items){const group=el("div",undefined,"choices");for(const [label,fn] of items)group.append(button(label,fn,"choice"));host.append(group);}
