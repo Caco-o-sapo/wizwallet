@@ -45,7 +45,7 @@ function storeField(host,label,input){const l=el("label",label,"field");l.append
 function storeInput(type,value,props={}){const n=el("input");Object.assign(n,{type,value,...props});return n;}
 function storeSelect(entries,value){const s=el("select");for(const [k,v] of entries)s.add(new Option(v,k));s.value=value;return s;}
 function storeDialog(title){if(busy||!storeStaff()||document.querySelector("dialog[open]"))return null;$("storeDialogTitle").textContent=title;$("storeDialogFeedback").textContent="";const body=$("storeDialogBody");body.replaceChildren();$("storeDialog").showModal();return body;}
-$("storeClose").onclick=()=>{if(!busy)$("storeDialog").close();};$("storeDialog").addEventListener("cancel",e=>{if(busy)e.preventDefault();});$("storeDialog").addEventListener("close",()=>{$("storeDialogBody").replaceChildren();$("storeDialogFeedback").textContent="";storeDraftId=null;});
+$("storeClose").onclick=()=>{if(!busy)$("storeDialog").close();};$("storeDialog").addEventListener("cancel",e=>{if(busy)e.preventDefault();});$("storeDialog").addEventListener("close",()=>{$("storeDialog").classList.remove("store-editor-dialog");$("storeDialogBody").replaceChildren();$("storeDialogFeedback").textContent="";storeDraftId=null;});
 async function storeMutation(rpc,payload,button){
  if(busy||!storeStaff()||!$("storeDialog").open)return;
  const who=profile;busy=true;button.disabled=true;$("storeDialogFeedback").textContent="Salvando…";
@@ -54,15 +54,29 @@ async function storeMutation(rpc,payload,button){
  finally{busy=false;button.disabled=false;}
 }
 function openStoreEdit(p=null){
- const body=storeDialog(p?"Editar produto":"Cadastrar produto");if(!body)return;storeDraftId=p?.id??crypto.randomUUID();const form=el("form",undefined,"form store-edit-form");form.append(el("p","1. Identificação do produto","eyebrow"));
- const pt=storeField(form,"Nome em português",storeInput("text",p?.name_pt??"",{required:true,maxLength:80}));
- const en=storeField(form,"Nome em inglês",storeInput("text",p?.name_en??"",{required:true,maxLength:80}));
- const category=storeField(form,"Categoria",storeSelect(Object.entries(storeCategories).map(([k,v])=>[k,v[1]]),p?.category??"stationery"));
- const icon=storeField(form,"Ícone",storeSelect(Object.entries(storeIcons).map(([k,v])=>[k,v[0]]),p?.icon??"notebook"));
- form.append(el("p","2. Preço e disponibilidade","eyebrow"));const price=storeField(form,"Preço em W$",storeInput("number",String(p?.price??""),{required:true,min:1,max:1000000,step:1}));
- const visible=storeInput("checkbox","",{checked:p?.visible??true}),label=el("label",undefined,"check");label.append(visible,el("span","Mostrar na vitrine dos alunos"));form.append(label);
- if(!p)form.append(el("p","O produto começa com estoque zero. Use Estoque para registrar a quantidade inicial.","muted"));
- const preview=el("div",undefined,"store-edit-preview");function refreshPreview(){preview.replaceChildren(storeIcon(icon.value),el("strong",pt.value.trim()||"Nome do produto"),el("span",price.value?money(Number(price.value)):"W$ —","store-price"));}for(const field of [pt,icon,price])field.addEventListener("input",refreshPreview);refreshPreview();form.append(el("p","3. Prévia da vitrine","eyebrow"),preview);const save=el("button","Salvar produto","primary");save.type="submit";form.append(save);body.append(form);
+ const body=storeDialog(p?"Editar produto":"Cadastrar produto");if(!body)return;
+ $("storeDialog").classList.add("store-editor-dialog");storeDraftId=p?.id??crypto.randomUUID();
+ const form=el("form",undefined,"form store-editor-form"),layout=el("div",undefined,"store-editor-layout"),fields=el("div",undefined,"store-editor-fields");
+ const identity=el("section",undefined,"store-editor-group");identity.append(el("h3","Informações do produto"),el("p","Nomes usados pela equipe e na vitrine em inglês.","muted"));
+ const pt=storeField(identity,"Nome em português",storeInput("text",p?.name_pt??"",{required:true,maxLength:80,placeholder:"Ex.: Caderno"}));
+ const en=storeField(identity,"Nome em inglês",storeInput("text",p?.name_en??"",{required:true,maxLength:80,placeholder:"Ex.: Notebook"}));
+ const pair=el("div",undefined,"store-editor-pair");
+ const category=storeField(pair,"Categoria",storeSelect(Object.entries(storeCategories).map(([k,v])=>[k,v[1]]),p?.category??"stationery"));
+ const icon=storeField(pair,"Ícone",storeSelect(Object.entries(storeIcons).map(([k,v])=>[k,v[0]]),p?.icon??"notebook"));identity.append(pair);
+ const settings=el("section",undefined,"store-editor-group");settings.append(el("h3","Preço e visibilidade"));
+ const price=storeField(settings,"Preço em W$",storeInput("number",String(p?.price??""),{required:true,min:1,max:1000000,step:1,placeholder:"0"}));
+ const visible=storeInput("checkbox","",{checked:p?.visible??true}),label=el("label",undefined,"check store-editor-visibility"),copy=el("span");copy.append(el("strong","Mostrar na vitrine"),el("small","Os alunos poderão consultar este produto.","muted"));label.append(visible,copy);settings.append(label);
+ settings.append(el("p",p?"Estoque atual: "+p.stock+" un. Ajustes são feitos separadamente.":"O estoque inicial é zero. Após salvar, use Gerenciar produto → Ajustar estoque para adicionar unidades.","muted store-editor-note"));
+ fields.append(identity,settings);
+ const aside=el("aside",undefined,"store-editor-preview"),preview=el("article",undefined,"store-editor-card"),art=el("div",undefined,"store-product-art"),info=el("div",undefined,"store-product-body"),visibility=el("p",undefined,"muted");
+ aside.append(el("span","PRÉVIA DA VITRINE","eyebrow"),preview,visibility);preview.append(art,info);
+ function refreshPreview(){
+ art.dataset.category=category.value;art.replaceChildren(storeIcon(icon.value),el("span",(p?.stock??0)>0?"In stock":"Sold out","store-stock-tag"));
+ info.replaceChildren(el("small",storeCategories[category.value][0],"muted"),el("h3",en.value.trim()||"Product name"),el("strong",price.value&&Number(price.value)>0?money(Number(price.value)):"W$ —","store-price"));
+ visibility.textContent=visible.checked?"Visível para os alunos após salvar.":"Produto oculto da vitrine.";
+ }
+ for(const field of [pt,en,icon,price,category,visible]){field.addEventListener("input",refreshPreview);field.addEventListener("change",refreshPreview);}refreshPreview();
+ layout.append(fields,aside);const actions=el("div",undefined,"store-editor-footer"),cancel=storeButton("Cancelar",()=>{if(!busy)$("storeDialog").close();}),save=el("button",p?"Salvar alterações":"Cadastrar produto","primary");save.type="submit";actions.append(cancel,save);form.append(layout,actions);body.append(form);
  form.onsubmit=e=>{e.preventDefault();if(!pt.value.trim()||!en.value.trim())return;storeMutation("wiz_store_save",{p_id:storeDraftId,p_revision:p?.revision??0,p_name_pt:pt.value.trim(),p_name_en:en.value.trim(),p_category:category.value,p_icon:icon.value,p_price:Number(price.value),p_visible:visible.checked},save);};
 }
 $("storeNew").onclick=$("storeCreateShortcut").onclick=()=>openStoreEdit();
