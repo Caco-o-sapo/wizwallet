@@ -1,9 +1,10 @@
 "use strict";
 // Admin-only RPCs enforce all permissions independently of this interface.
+let userDirectoryPage=1;
 let userRows=[],userSelected=null,userDetailVersion=0;
 const userRoleLabels={student:"Student",teacher:"Teacher",cashier:"Reception",admin:"Administrator"};
 function resetUsers(){
- userRows=[];userSelected=null;userDetailVersion++;
+ userDirectoryPage=1;userRows=[];userSelected=null;userDetailVersion++;
  $("userMetrics").replaceChildren();$("userDirectory").replaceChildren();$("userDetails").replaceChildren();
  $("userSearch").value="";$("userRoleFilter").value="all";$("userStatusFilter").value="all";$("userCount").textContent="—";
 }
@@ -21,7 +22,8 @@ function userMatch(u){
 }
 function drawUserDirectory(){
  const rows=userRows.filter(userMatch),host=$("userDirectory");host.replaceChildren();$("userCount").textContent=rows.length+" / "+userRows.length;
- for(const u of rows){
+ const paged=directoryPage(rows,userDirectoryPage);userDirectoryPage=paged.page;directoryPager($("userDirectoryPager"),paged,n=>{userDirectoryPage=n;drawUserDirectory();});
+ for(const u of paged.rows){
  const b=el("button",undefined,"user-choice");b.type="button";b.setAttribute("aria-pressed",String(userSelected===u.id));
  const avatar=el("span",u.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name"),meta=el("span",undefined,"user-choice-meta");
  name.append(el("strong",u.display_name),el("small","@"+u.username,"muted"));meta.append(el("span",tr(userRoleLabels[u.role]??u.role),"muted"),el("span",tr(u.active?"Active":"Inactive"),"invite-badge "+(u.active?"available":"expired")));b.append(avatar,name,meta);
@@ -42,7 +44,7 @@ async function refreshUsers(){
 }
 $("usersTab").onclick=()=>{if(!busy&&profile?.role==="admin"){showPage("users");refreshUsers();}};
 $("refreshUsers").onclick=refreshUsers;
-for(const id of ["userSearch","userRoleFilter","userStatusFilter"])$(id).addEventListener(id==="userSearch"?"input":"change",drawUserDirectory);
+for(const id of ["userSearch","userRoleFilter","userStatusFilter"])$(id).addEventListener(id==="userSearch"?"input":"change",()=>{userDirectoryPage=1;drawUserDirectory();});
 function drawUserDetails(){
  const host=$("userDetails"),u=selectedUser(),version=++userDetailVersion;
  host.replaceChildren();
