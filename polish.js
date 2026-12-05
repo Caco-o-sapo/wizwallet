@@ -1,23 +1,53 @@
 "use strict";
-const TAB_KEY="wizwallet-tab-v1",PREF_KEY="wizwallet-reading-v1",TAB_MAX=30*60*1000;
-let tabDeadline=0,tabTimer=null;
-function forgetTabSession(){try{sessionStorage.removeItem(TAB_KEY);}catch{}tabDeadline=0;clearTimeout(tabTimer);tabTimer=null;}
+const TAB_KEY="wizwallet-tab-v1",DEVICE_KEY="wizwallet-student-device-v1",PREF_KEY="wizwallet-reading-v1",TAB_MAX=30*60*1000,STUDENT_MAX=7*24*60*60*1000;
+let tabDeadline=0,tabTimer=null,rememberMode="",refreshFlight=null,sessionEpoch=0;
+function readDevice(){try{return JSON.parse(localStorage.getItem(DEVICE_KEY)||"null");}catch{return null;}}
+function forgetTabSession(){sessionEpoch++;try{sessionStorage.removeItem(TAB_KEY);if(rememberMode==="device"&&readDevice()?.uid===session?.user?.id)localStorage.removeItem(DEVICE_KEY);}catch{}rememberMode="";tabDeadline=0;clearTimeout(tabTimer);tabTimer=null;}
 function getExpiry(token){try{const body=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return Number(JSON.parse(atob(body.padEnd(Math.ceil(body.length/4)*4,"="))).exp)*1000;}catch{return 0;}}
+function saveRemembered(){
+ if(rememberMode==="device"){localStorage.setItem(DEVICE_KEY,JSON.stringify({uid:session.user.id,token:session.access_token,refresh:session.refresh_token,deadline:tabDeadline}));}
+ else if(rememberMode==="tab")sessionStorage.setItem(TAB_KEY,JSON.stringify({token:session.access_token,deadline:tabDeadline}));
+}
 function rememberTabSession(){
- const token=session?.access_token,expiry=getExpiry(token??""),deadline=Math.min(expiry,Date.now()+TAB_MAX);
- if(!token||!Number.isFinite(deadline)||deadline<=Date.now())return;
- try{sessionStorage.setItem(TAB_KEY,JSON.stringify({token,deadline}));tabDeadline=deadline;scheduleTabExpiry();}catch{say("This browser cannot remember the session. Sign in again after reloading.","warning");}
+ const expiry=getExpiry(session?.access_token??"");
+ if(!expiry||expiry<=Date.now())return;
+ rememberMode=profile?.role==="student"&&session.refresh_token&&navigator.locks?"device":"tab";
+ tabDeadline=rememberMode==="device"?Date.now()+STUDENT_MAX:Math.min(expiry,Date.now()+TAB_MAX);
+ try{saveRemembered();scheduleTabExpiry();}catch{forgetTabSession();say("This browser cannot remember the session. Sign in again after reloading.","warning");}
 }
 function scheduleTabExpiry(){
  clearTimeout(tabTimer);if(!tabDeadline)return;
- tabTimer=setTimeout(expireTab,Math.max(0,tabDeadline-Date.now()));
+ const next=rememberMode==="device"?Math.min(tabDeadline,getExpiry(session?.access_token??"")-60000):tabDeadline;
+ tabTimer=setTimeout(expireTab,Math.max(1000,next-Date.now()));
+}
+async function renewStudentSession(){
+ if(rememberMode!=="device"||!session?.refresh_token)return;
+ if(refreshFlight)return refreshFlight;
+ const epoch=sessionEpoch,uid=session.user.id;
+ const work=async()=>{
+  if(epoch!==sessionEpoch||rememberMode!=="device")return;
+  const saved=readDevice();
+  if(!saved||saved.uid!==uid||saved.deadline!==tabDeadline||Date.now()>=tabDeadline){const e=Error("Session ended");e.status=401;throw e;}
+  if(getExpiry(saved.token)>Date.now()+60000){session={...session,access_token:saved.token,refresh_token:saved.refresh};scheduleTabExpiry();return;}
+  const next=await api("/auth/v1/token?grant_type=refresh_token","POST",{refresh_token:saved.refresh},null);
+  if(epoch!==sessionEpoch||rememberMode!=="device")return;
+  if(!next?.access_token||!next?.refresh_token||next.user?.id!==uid){const e=Error("Invalid refresh");e.status=401;throw e;}
+  if(readDevice()?.refresh!==saved.refresh)return;
+  session=next;saveRemembered();scheduleTabExpiry();
+ };
+ refreshFlight=navigator.locks.request("wizwallet-student-refresh",work);
+ try{await refreshFlight;}finally{refreshFlight=null;}
 }
 async function expireTab(){
- if(!tabDeadline||Date.now()<tabDeadline)return;
- if(busy){tabTimer=setTimeout(expireTab,1000);return;}
- await signOut();say(tr("Your saved tab session expired. Sign in again."),"info");
+ if(!tabDeadline)return;
+ if(Date.now()>=tabDeadline){if(busy){tabTimer=setTimeout(expireTab,1000);return;}await signOut();say(tr("Your saved tab session expired. Sign in again."),"info");return;}
+ if(rememberMode==="device"&&getExpiry(session?.access_token??"")<=Date.now()+60000){
+  try{await renewStudentSession();}catch(e){if(e.status===400||e.status===401||e.status===403){if(!busy){clear();say(tr("Your saved tab session expired. Sign in again."),"info");}else tabTimer=setTimeout(expireTab,1000);}else tabTimer=setTimeout(expireTab,15000);}
+ }
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)expireTab();});
+window.addEventListener("online",()=>expireTab());
+window.addEventListener("storage",e=>{if(e.key===DEVICE_KEY&&rememberMode==="device"&&session){const saved=readDevice();if(!saved||saved.uid!==session.user.id||saved.deadline!==tabDeadline){clear();say(tr("Your saved tab session expired. Sign in again."),"info");}else if(getExpiry(saved.token)>=getExpiry(session.access_token)){session={...session,access_token:saved.token,refresh_token:saved.refresh};scheduleTabExpiry();}}});
 async function activateSession(){
  if(!session?.access_token||!session?.user?.id)throw Error("Invalid session");
  const rows=await api("/rest/v1/wiz_profiles?select=id,username,display_name,role,active,avatar,onboarding_seen_at,current_book&id=eq."+encodeURIComponent(session.user.id));
@@ -28,18 +58,22 @@ async function activateSession(){
  $("login").hidden=true;$("dashboard").hidden=false;$("adminNav").hidden=false;showPage("wallet");return true;
 }
 async function restoreTab(){
- let saved;try{saved=JSON.parse(sessionStorage.getItem(TAB_KEY)||"null");}catch{forgetTabSession();return;}
+ let saved,device=false;
+ try{saved=JSON.parse(sessionStorage.getItem(TAB_KEY)||"null");if(!saved&&navigator.locks){saved=readDevice();device=!!saved;}}catch{forgetTabSession();return;}
  if(!saved)return;
  const expiry=getExpiry(saved.token??"");
- if(typeof saved.token!=="string"||!Number.isFinite(saved.deadline)||saved.deadline<=Date.now()||expiry<=Date.now()||saved.deadline>expiry||saved.deadline>Date.now()+TAB_MAX){forgetTabSession();return;}
+ if(typeof saved.token!=="string"||!Number.isFinite(saved.deadline)||saved.deadline<=Date.now()||saved.deadline>Date.now()+(device?STUDENT_MAX:TAB_MAX)||(!device&&(expiry<=Date.now()||saved.deadline>expiry))||(device&&(!saved.uid||typeof saved.refresh!=="string"))){try{if(device)localStorage.removeItem(DEVICE_KEY);}catch{}forgetTabSession();return;}
  busy=true;$("loginForm").querySelector('button[type="submit"]').disabled=true;$("openEnroll").disabled=true;say(tr("Restoring your private tab session…"));
  try{
- const user=await api("/auth/v1/user","GET",undefined,saved.token);
- if(!user?.id)throw Error("Session invalid");
- session={access_token:saved.token,user};tabDeadline=saved.deadline;scheduleTabExpiry();
+ rememberMode=device?"device":"tab";tabDeadline=saved.deadline;
+ if(device){session={access_token:saved.token,refresh_token:saved.refresh,user:{id:saved.uid}};await renewStudentSession();}
+ const user=await api("/auth/v1/user","GET",undefined,device?session.access_token:saved.token);
+ if(!user?.id||(device&&user.id!==saved.uid))throw Error("Session invalid");
+ session={...session,access_token:device?session.access_token:saved.token,user};
  if(!await activateSession())return;
- await load();say();
- }catch{clear();say(tr("Your session could not be restored. Sign in again."),"info");}
+ if(device&&profile.role!=="student"){await signOut();return;}
+ scheduleTabExpiry();await load();say();
+ }catch(e){if(device&&(!e.status||e.status>=500||e.status===429)){rememberMode="";clear();say(tr("Your session could not be restored. Sign in again."),"info");}else{clear();say(tr("Your session could not be restored. Sign in again."),"info");}}
  finally{busy=false;$("loginForm").querySelector('button[type="submit"]').disabled=false;$("openEnroll").disabled=false;}
  if(profile?.role==="student"&&!profile.onboarding_seen_at)maybeOnboard();
 }
@@ -51,7 +85,7 @@ function renderSettings(){
  const a=avatars.find(x=>x[0]===profile?.avatar);
  $("settingsAvatar").textContent=a?a[1]:(profile.display_name.slice(0,1).toUpperCase()||"W$");$("settingsAvatar").style.background=a?a[3]:"#dbeafe";
  $("settingsName").textContent=profile.display_name;$("settingsUsername").textContent="@"+profile.username;
- $("sessionInfo").textContent=tr(tabDeadline?"This tab is remembered for up to 30 minutes. Sign out on shared devices.":"This session is not remembered after reloading.");
+ $("sessionInfo").textContent=tr(rememberMode==="device"?"This device is remembered for up to 7 days. Sign out on shared devices.":tabDeadline?"This tab is remembered for up to 30 minutes. Sign out on shared devices.":"This session is not remembered after reloading.");
  $("forgetSession").hidden=!tabDeadline;
 }
 $("forgetSession").onclick=()=>{forgetTabSession();renderSettings();say(tr("This tab will no longer remember your session."),"success");};
