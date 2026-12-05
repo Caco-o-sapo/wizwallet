@@ -9,7 +9,7 @@ function newWord(){
  if(busy||profile?.role!=="student")return;
  resetDaily();
  const {pack,level,list}=selectedCollection();if(!list?.length)return;
- const options=list.filter(w=>w[0]!==wordLast[level]),entry=options[Math.floor(Math.random()*options.length)]??list[0];wordLast[level]=entry[0];
+ const entry=practiceDraw(list,"word:"+level,1)[0];
  wordState={level,label:pack?pack.label:wordLevels[level],entry,rows:[],draft:"",done:false,won:false,hint:false};
  $("playLobby").hidden=true;$("practiceSetup").hidden=true;$("playHero").hidden=true;$("wordGame").hidden=false;buildWordKeys();renderWord();wordFeedback("Enter five letters.","Digite cinco letras.");
 }
@@ -44,9 +44,9 @@ function wordInput(k){
  if(!wizDictionary.has(s.draft)){wordFeedback("This word is not in our practice dictionary. Try another word.","Esta palavra não está no dicionário do jogo. Tente outra.");return;}
  const score=scoreWord(s.draft,s.entry[0]);s.rows.push({guess:s.draft,score});s.won=s.draft===s.entry[0];s.done=s.won||s.rows.length===6;s.draft="";
  wordFeedback(s.done?(s.won?"You found the word.":"All six tries used."):"Guess "+s.rows.length+": "+score.map(x=>wordLabels[x]).join(", ")+".",s.done?(s.won?"Você acertou a palavra!":"Você usou as seis tentativas."):"Tentativa "+s.rows.length+": "+score.map(x=>["ausente","posição diferente","posição correta"][x]).join(", ")+".");
- renderWord();return;
+ renderWord();practiceReveal("wordBoard",s.rows.length-1);if(s.done)practiceEffect($("wordResult"),"game-result-pop");return;
  }
- if(/^[A-Z]$/.test(k)&&s.draft.length<5){s.draft+=k;wordFeedback("");renderWord();}
+ if(/^[A-Z]$/.test(k)&&s.draft.length<5){s.draft+=k;wordFeedback("");renderWord();practiceEffect($("wordBoard").children[s.rows.length]?.children[s.draft.length-1],"game-letter-pop");}
 }
 $("wordHint").onclick=()=>{if(wordState&&!wordState.done){wordState.hint=!wordState.hint;renderWord();}};
 $("wordReveal").onclick=()=>{if(wordState&&!wordState.done){wordState.done=true;wordState.won=false;wordState.draft="";wordFeedback("Word revealed.","Resposta revelada.");renderWord();}};
@@ -64,14 +64,14 @@ function selectedCollection(){
  const choice=field.querySelector("input:checked")?.value;
  const pack=mode==="general"?null:wizBookPacks.find(p=>p.id===choice);
  const level=mode==="general"?choice:pack?.id;
- return {mode,pack,level,list:pack?pack.words:wizWords[level]};
+ const base=pack?pack.words:wizWords[level];const extra=typeof wizExtraPractice!=="undefined"?wizExtraPractice[level]??[]:[];const list=practiceMode==="word"?base:[...new Map([...(base??[]),...extra].map(e=>[e[0],e])).values()];return {mode,pack,level,list};
 }
 function syncBookPack(){
  const {mode,pack,level,list}=selectedCollection();
  for(const [value,id] of [["general","playLevel"],["wizard","wizardCollections"],["teens","teensCollections"]]){$(id).hidden=mode!==value;$(id).disabled=mode!==value;}
  $("playPackTitle").textContent=pack?pack.label+" Collection":"General English · "+(wordLevels[level]??"");
  $("playPackDescription").textContent=pack?pack.desc+". Book-inspired practice, not an official glossary.":({beginner:"Everyday words",intermediate:"Common vocabulary",advanced:"More challenging words"}[level]??"Choose a difficulty.");
- $("playPackCount").textContent=(list?.length??0)+" words";
+ $("playPackCount").textContent=(list?.length??0)+(practiceMode==="word"?" five-letter words":practiceMode==="quiz"?" sentence examples":" vocabulary items");
  $("playStart").disabled=!list?.length;
 }
 for(const control of document.querySelectorAll('.play-pack-picker input[type="radio"]'))control.addEventListener("change",syncBookPack);
@@ -79,7 +79,7 @@ syncBookPack();
 
 function wordFeedback(en,pt=""){ $("wordFeedback").textContent=en; $("wordFeedbackPT").textContent=pt; }
 
-function openPracticeSetup(mode="word"){if(busy||profile?.role!=="student")return;resetDaily();resetMini();practiceMode=mode;$("practiceTitle").textContent=mode==="scramble"?"WizMatch":mode==="quiz"?"WizBuilder":"WizWord · Free Practice";$("playLobby").hidden=true;$("playHero").hidden=true;$("wordGame").hidden=true;$("practiceSetup").hidden=false;$("practiceBack").focus();}
+function openPracticeSetup(mode="word"){if(busy||profile?.role!=="student")return;resetDaily();resetMini();practiceMode=mode;$("practiceTitle").textContent=mode==="scramble"?"WizMatch":mode==="quiz"?"WizBuilder":"WizWord · Free Practice";$("playLobby").hidden=true;$("playHero").hidden=true;$("wordGame").hidden=true;$("practiceSetup").hidden=false;syncBookPack();$("practiceBack").focus();}
 $("practiceOpen").onclick=()=>openPracticeSetup("word");
 $("scrambleOpen").onclick=()=>openPracticeSetup("scramble");
 $("quizOpen").onclick=()=>openPracticeSetup("quiz");
@@ -95,12 +95,12 @@ function startMini(){
  const {pack,level,list}=selectedCollection();
  const pool=[...new Map((list??[]).filter(e=>Array.isArray(e)&&e.length>=4&&e.every(x=>typeof x==="string")).map(e=>[e[0],e])).values()];
  const memory=practiceMode==="scramble";
- const unique=miniShuffle(pool).filter((e,i,a)=>a.findIndex(x=>x[1].trim().toLowerCase()===e[1].trim().toLowerCase())===i);
- const sentences=miniShuffle(pool).filter((e,i,a)=>e[3].trim().split(/\s+/).length>=4&&a.findIndex(x=>x[3]===e[3])===i);
+ const unique=pool.filter((e,i,a)=>a.findIndex(x=>x[1].trim().toLowerCase()===e[1].trim().toLowerCase())===i);
+ const sentences=pool.filter((e,i,a)=>e[3].trim().split(/\s+/).length>=4&&a.findIndex(x=>x[3]===e[3])===i);
  if((memory?unique:sentences).length<4){say("Choose a collection with more practice items.","warning");return;}
  resetMini();resetDaily();wordState=null;$("wordGame").hidden=true;
- const pairs=unique.slice(0,level==="beginner"?4:6);
- miniState={mode:practiceMode,label:pack?.label??wordLevels[level],rounds:sentences.slice(0,8),index:0,score:0,answered:false,chosen:[],moves:0,matched:new Set(),open:[],locked:false,timer:null,cards:miniShuffle(pairs.flatMap((e,i)=>[{pair:i,text:e[0],lang:"EN"},{pair:i,text:e[1],lang:"PT"}])),pairCount:pairs.length};
+ const pairs=memory?practiceDraw(unique,"match:"+level,level==="beginner"?4:6):[];
+ miniState={mode:practiceMode,label:pack?.label??wordLevels[level],rounds:memory?[]:practiceDraw(sentences,"builder:"+level,8),index:0,score:0,answered:false,chosen:[],moves:0,matched:new Set(),open:[],locked:false,timer:null,cards:miniShuffle(pairs.flatMap((e,i)=>[{pair:i,text:e[0],lang:"EN"},{pair:i,text:e[1],lang:"PT"}])),pairCount:pairs.length};
  $("miniTitle").textContent=memory?"WizMatch":"WizBuilder";$("playLobby").hidden=true;$("playHero").hidden=true;$("practiceSetup").hidden=true;$("miniGame").hidden=false;
  if(memory)renderMemory();else prepareSentence();
  $("miniExit").focus();
@@ -115,9 +115,9 @@ function renderMemory(){
 }
 function flipMemory(i){
  if(!miniGuard())return;const s=miniState,c=s.cards[i];if(s.locked||s.matched.has(c.pair)||s.open.includes(i))return;
- s.open.push(i);if(s.open.length===1){renderMemory();$("miniChoices").children[i]?.focus();return;}
- s.moves++;const [a,b]=s.open.map(n=>s.cards[n]);if(a.pair===b.pair){s.matched.add(a.pair);s.open=[];$("miniFeedback").textContent="✓ Match found!";renderMemory();$("miniChoices").children[i]?.focus();return;}
- s.locked=true;$("miniFeedback").textContent="Not a match. Try again.";renderMemory();$("miniChoices").children[i]?.focus();s.timer=setTimeout(()=>{if(miniState!==s)return;s.open=[];s.locked=false;s.timer=null;const focus=$("miniChoices").contains(document.activeElement);renderMemory();if(focus)$("miniChoices").children[i]?.focus();},1100);
+ s.open.push(i);if(s.open.length===1){renderMemory();practiceEffect($("miniChoices").children[i],"game-card-flip");$("miniChoices").children[i]?.focus();return;}
+ s.moves++;const [a,b]=s.open.map(n=>s.cards[n]);if(a.pair===b.pair){s.matched.add(a.pair);s.open=[];$("miniFeedback").textContent="✓ Match found!";renderMemory();for(const [n,card] of s.cards.entries())if(card.pair===a.pair)practiceEffect($("miniChoices").children[n],"game-match-pop");if(s.matched.size===s.pairCount)practiceEffect($("miniActions"),"game-result-pop");$("miniChoices").children[i]?.focus();return;}
+ s.locked=true;$("miniFeedback").textContent="Not a match. Try again.";renderMemory();for(const n of s.open)practiceEffect($("miniChoices").children[n],"game-try-again");$("miniChoices").children[i]?.focus();s.timer=setTimeout(()=>{if(miniState!==s)return;s.open=[];s.locked=false;s.timer=null;const focus=$("miniChoices").contains(document.activeElement);renderMemory();if(focus)$("miniChoices").children[i]?.focus();},1100);
 }
 function prepareSentence(){
  const s=miniState,e=s.rounds[s.index];s.answered=false;s.chosen=[];s.expected=e[3].trim().split(/\s+/);s.tiles=miniShuffle(s.expected.map((word,id)=>({word,id})));if(s.tiles.map(x=>x.word).join(" ")===s.expected.join(" "))s.tiles.push(s.tiles.shift());$("miniFeedback").textContent="";renderSentence();
@@ -129,11 +129,29 @@ function renderSentence(){
  const draft=el("div",undefined,"sentence-draft");draft.setAttribute("aria-label","Your sentence");if(!s.chosen.length)draft.append(el("span","Tap words below to begin.","muted"));
  s.chosen.forEach((id,pos)=>{const t=s.tiles.find(x=>x.id===id);const b=miniButton(t.word,()=>{if(miniGuard()&&!s.answered){s.chosen.splice(pos,1);renderSentence();$("miniChoices").querySelector("button:not(:disabled)")?.focus();}},"sentence-token");b.disabled=s.answered;draft.append(b);});q.append(draft);
  board.className="mini-choices sentence-bank";board.replaceChildren();actions.replaceChildren();
- s.tiles.forEach(t=>{const b=miniButton(t.word,()=>{if(miniGuard()&&!s.answered&&!s.chosen.includes(t.id)){s.chosen.push(t.id);renderSentence();($("miniChoices").querySelector("button:not(:disabled)")||$("miniActions").querySelector(".primary"))?.focus();}},"sentence-token");b.disabled=s.answered||s.chosen.includes(t.id);board.append(b);});
+ s.tiles.forEach(t=>{const b=miniButton(t.word,()=>{if(miniGuard()&&!s.answered&&!s.chosen.includes(t.id)){s.chosen.push(t.id);renderSentence();practiceEffect($("miniQuestion").querySelector(".sentence-draft")?.lastElementChild,"game-letter-pop");($("miniChoices").querySelector("button:not(:disabled)")||$("miniActions").querySelector(".primary"))?.focus();}},"sentence-token");b.disabled=s.answered||s.chosen.includes(t.id);board.append(b);});
  if(!s.answered){const check=miniButton("Check sentence",()=>finishSentence(false),"primary");check.disabled=s.chosen.length!==s.tiles.length;actions.append(miniButton("Clear",()=>{if(miniGuard()){s.chosen=[];renderSentence();}}),check,miniButton("Show example",()=>finishSentence(true)));}
  else{q.append(el("p",e[3],"mini-translation"));actions.append(miniButton(s.index+1===s.rounds.length?"See results":"Next sentence →",()=>{if(!miniGuard())return;if(s.index+1===s.rounds.length)miniResults();else{s.index++;prepareSentence();$("miniChoices").querySelector("button")?.focus();}},"primary"));}
 }
-function finishSentence(reveal){if(!miniGuard()||miniState.answered)return;const s=miniState;if(!reveal&&s.chosen.length!==s.tiles.length)return;const answer=s.chosen.map(id=>s.tiles.find(x=>x.id===id).word).join(" "),correct=!reveal&&answer===s.expected.join(" ");s.answered=true;if(correct)s.score++;renderSentence();$("miniFeedback").textContent=correct?"✓ Correct!":reveal?"Here is the example sentence.":"Compare your sentence with this example. Other word orders may also be valid.";$("miniActions").querySelector("button")?.focus();}
-function miniResults(){const s=miniState;if(!miniGuard())return;$("miniQuestion").replaceChildren(createWally(s.score>=s.rounds.length/2?"celebrate":"encourage","wally-result"),el("h2","Round complete!"),el("p",s.score+" out of "+s.rounds.length+" matched the examples.","mini-result-score"));$("miniChoices").replaceChildren();$("miniFeedback").textContent="";$("miniActions").replaceChildren(miniButton("Play again",startMini,"primary"),miniButton("Choose another collection",()=>openPracticeSetup(s.mode)),miniButton("Back to games",exitMini));$("miniActions").querySelector("button")?.focus();}
+function finishSentence(reveal){if(!miniGuard()||miniState.answered)return;const s=miniState;if(!reveal&&s.chosen.length!==s.tiles.length)return;const answer=s.chosen.map(id=>s.tiles.find(x=>x.id===id).word).join(" "),correct=!reveal&&answer===s.expected.join(" ");s.answered=true;if(correct)s.score++;renderSentence();practiceEffect($("miniQuestion").querySelector(".sentence-draft"),correct?"game-match-pop":"game-try-again");$("miniFeedback").textContent=correct?"✓ Correct!":reveal?"Here is the example sentence.":"Compare your sentence with this example. Other word orders may also be valid.";$("miniActions").querySelector("button")?.focus();}
+function miniResults(){const s=miniState;if(!miniGuard())return;$("miniQuestion").replaceChildren(createWally(s.score>=s.rounds.length/2?"celebrate":"encourage","wally-result"),el("h2","Round complete!"),el("p",s.score+" out of "+s.rounds.length+" matched the examples.","mini-result-score"));$("miniChoices").replaceChildren();$("miniFeedback").textContent="";$("miniActions").replaceChildren(miniButton("Play again",startMini,"primary"),miniButton("Choose another collection",()=>openPracticeSetup(s.mode)),miniButton("Back to games",exitMini));practiceEffect($("miniQuestion"),"game-result-pop");$("miniActions").querySelector("button")?.focus();}
 function exitMini(){if(busy)return;resetMini();$("practiceSetup").hidden=true;$("playHero").hidden=false;$("playLobby").hidden=false;$("practiceOpen").focus();}
 $("miniExit").onclick=exitMini;
+
+/* A shuffled cycle per collection and game; no repeat until the pool is exhausted. */
+const practiceCycles=new Map();
+function practiceDraw(pool,key,count){
+ const id=(profile?.id??"local")+":"+key,byWord=new Map(pool.map(e=>[e[0],e]));let seen;
+ try{seen=JSON.parse(localStorage.getItem("wizplay-cycle:"+id)||"[]");}catch{}
+ if(!Array.isArray(seen))seen=practiceCycles.get(id)||[];
+ seen=seen.filter(x=>byWord.has(x));const picks=[];
+ while(picks.length<Math.min(count,byWord.size)){
+ let available=pool.filter(e=>!seen.includes(e[0])&&!picks.some(p=>p[0]===e[0]));
+ if(!available.length){seen=[];available=pool.filter(e=>!picks.some(p=>p[0]===e[0]));}
+ if(!available.length)break;
+ const item=available[Math.floor(Math.random()*available.length)];picks.push(item);seen.push(item[0]);
+ }
+ practiceCycles.set(id,seen);try{localStorage.setItem("wizplay-cycle:"+id,JSON.stringify(seen));}catch{}return picks;
+}
+function practiceEffect(node,cls,delay=0){if(!node||typeof wizMotionOnce!=="function")return;wizMotionOnce(node,cls,delay);}
+function practiceReveal(id,index){const row=$(id).children[index];if(row)Array.from(row.children).forEach((tile,i)=>practiceEffect(tile,"game-tile-reveal",i*55));}
