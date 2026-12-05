@@ -1,0 +1,25 @@
+/* WizWallet motion system: finite, lightweight, accessible. */
+:root{--wiz-ease:cubic-bezier(.22,.8,.24,1);--wiz-fast:150ms;--wiz-normal:260ms}
+@keyframes wiz-page-enter{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes wiz-tile-enter{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes wiz-dialog-enter{from{opacity:.55;scale:.97;translate:0 8px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes wiz-backdrop-enter{from{opacity:0}to{opacity:1}}
+@keyframes wiz-wally-greet{0%,100%{rotate:0deg;translate:0 0}35%{rotate:-4deg;translate:0 -4px}70%{rotate:3deg;translate:0 -2px}}
+.pilot #dashboard>section:not([hidden]){animation:none}
+.pilot #dashboard>section.wiz-page-enter:not([hidden]){animation:wiz-page-enter var(--wiz-normal) var(--wiz-ease) both}
+.pilot .wiz-tile-enter{animation:wiz-tile-enter 280ms var(--wiz-ease) both;animation-delay:var(--wiz-delay,0ms)}
+.pilot dialog[open]{animation:wiz-dialog-enter 220ms var(--wiz-ease) both}
+.pilot dialog[open]::backdrop{animation:wiz-backdrop-enter 180ms ease-out both}
+.pilot :is(button,.workspace-choice,.avatar-option){transition:background-color var(--wiz-fast) ease,border-color var(--wiz-fast) ease,color var(--wiz-fast) ease,box-shadow var(--wiz-fast) ease,transform var(--wiz-fast) var(--wiz-ease)}
+.pilot button:not(:disabled):active{transform:scale(.975)}
+.pilot :is(.home-shortcut,.book-overview,.wallet-tour-card,.store-product){transition:box-shadow 200ms ease,border-color 200ms ease,transform 200ms var(--wiz-ease)}
+@media(hover:hover) and (pointer:fine){
+ .pilot :is(.home-shortcut,.book-overview,.wallet-tour-card,.store-product):hover{transform:translateY(-3px);box-shadow:0 8px 20px #102b4b15;border-color:var(--cyan)}
+ .pilot button:not(:disabled):hover{filter:brightness(1.035)}
+}
+.pilot .wiz-wally-greet{transform-origin:50% 80%;animation:wiz-wally-greet 620ms var(--wiz-ease) 1}
+.pilot .wiz-tour-step{animation:wiz-page-enter 220ms var(--wiz-ease) both}
+.pilot .onboard-progress span{transition:background-color 220ms ease}
+@media(prefers-reduced-motion:reduce){.pilot *,.pilot *::before,.pilot *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pilot button:not(:disabled):active,.pilot :is(.home-shortcut,.book-overview,.wallet-tour-card,.store-product):hover{transform:none!important}}
+:root[data-motion=reduce] .pilot *,:root[data-motion=reduce] .pilot *::before,:root[data-motion=reduce] .pilot *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+:root[data-motion=reduce] .pilot button:not(:disabled):active,:root[data-motion=reduce] .pilot :is(.home-shortcut,.book-overview,.wallet-tour-card,.store-product):hover{transform:none!important}
