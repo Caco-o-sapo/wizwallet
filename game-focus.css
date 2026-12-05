@@ -1,0 +1,37 @@
+/* V0.10.15 — gameplay-first, shared modal layout. */
+#dashboard[data-page]:not([data-page=wallet])>.dashboard-hero{display:none!important}
+#playPage .word-layout{display:grid;grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}
+#playPage .word-layout>[hidden]{display:none!important}
+#playPage .game-command-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 auto 12px;max-width:760px;align-items:center;justify-content:center}
+#playPage .game-command-bar button{flex:1 1 auto;min-width:0;max-width:200px;min-height:44px;padding:7px 10px}
+#playPage .game-command-bar button[hidden]{display:none!important}
+#playPage .word-game-top{max-width:760px;margin-inline:auto}
+#playPage .word-arena{padding:16px}
+#playPage .word-board{max-width:280px}
+#playPage .word-keyboard{max-width:590px}
+.game-info-dialog{box-sizing:border-box;width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;padding:20px}
+.game-dialog-head{align-items:center;gap:12px;margin-bottom:12px}
+.game-dialog-head h2{min-width:0;margin:0;font-size:1.25rem}
+#gameInfoClose{flex:none;width:44px;min-height:44px;padding:0;font-size:1.5rem}
+#gameInfoBody{display:grid;gap:12px;overflow-wrap:anywhere}
+#gameInfoBody p{margin:0;line-height:1.55}
+#gameInfoBody .wally-result{display:block;width:100px;max-width:100%;height:auto;margin-inline:auto}
+.game-dialog-actions{display:flex;flex-wrap:wrap;gap:8px}
+.game-dialog-actions button{flex:1 1 130px;min-height:44px}
+@media(max-width:760px){
+ .pilot:has(#dashboard.game-focused)>header{gap:6px;padding-block:6px}
+ .pilot:has(#dashboard.game-focused)>header .wordmark small{display:none}
+ .pilot:has(#dashboard.game-focused)>header .wordmark{font-size:18px}
+ #playPage .word-game-top{gap:6px;margin-bottom:6px}
+ #playPage .game-command-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr));gap:6px;margin-bottom:8px}
+ #playPage .game-command-bar button{font-size:.875rem;max-width:none;padding:5px}
+ #playPage .word-arena{padding:9px 7px}
+ #playPage .word-board{max-width:min(240px,calc(100dvh * .32));gap:4px}
+ #playPage .word-row{gap:4px}
+ #playPage .word-feedback{margin:5px 0;min-height:0}
+ #playPage .word-key{min-height:43px;padding-inline:1px}
+ #playPage .word-key-wide{font-size:.75rem}
+ .game-info-dialog{padding:15px;max-height:calc(100dvh - 24px)}
+}
+@media(max-width:760px) and (max-height:650px){#playPage .word-board{max-width:min(210px,calc(100dvh * .30))}}
+:root[data-text-size=larger] #playPage .word-board{max-width:min(260px,100%)}
