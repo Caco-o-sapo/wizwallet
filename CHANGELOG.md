@@ -2,6 +2,11 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.11 — Readability & Accessibility Update
+
+- Increase default body and supporting text sizes, improve line spacing, secondary text contrast and form typography across student and staff modules.
+- Preserve existing accessibility preferences and responsive dashboard grids. Browser, zoom and contrast testing pending.
+
 ## V0.10.10 — Wizard Resources
 
 - Add grouped official platform shortcuts to Learning Hub and Wiz.Me on student home, with external-tab navigation and no credential sharing. Browser and destination checks pending.
