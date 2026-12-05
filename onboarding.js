@@ -52,12 +52,12 @@ function renderTour(){
  $("onboardingBack").disabled=tourStep===0||tourWorking;
  $("onboardingNext").textContent=tourStep===tourSteps.length-1?"Open my wallet":"Continue →";
  $("onboardingNext").disabled=tourWorking;$("onboardingSkip").disabled=tourWorking;
- $("onboardingFeedback").textContent="";help();$("onboardingPT").hidden=false;
+ $("onboardingFeedback").textContent="";help();$("onboardingPT").hidden=false;if(typeof wizTourMotion==="function"&&$( "onboardingDialog").open)wizTourMotion();
 }
 function gridFocus(id){for(const b of $("onboardingExtra").querySelectorAll("[data-avatar]"))if(b.dataset.avatar===id){b.focus();break;}}
 function openTour(){
  if(busy||profile?.role!=="student"||document.querySelector("dialog[open]"))return;
- tourStep=0;tourAvatar=profile.avatar??null;tourBook=profile.current_book??null;renderTour();$("onboardingDialog").showModal();$("onboardingTitle").focus();
+ tourStep=0;tourAvatar=profile.avatar??null;tourBook=profile.current_book??null;renderTour();$("onboardingDialog").showModal();if(typeof wizTourMotion==="function")wizTourMotion();$("onboardingTitle").focus();
 }
 function maybeOnboard(){if(profile?.role==="student"&&!profile.onboarding_seen_at)openTour();}
 $("replayOnboarding").onclick=openTour;
