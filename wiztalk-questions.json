@@ -1,0 +1,602 @@
+[
+  {
+    "category": "Daily Life",
+    "question": "What do you like to do in the morning?"
+  },
+  {
+    "category": "Daily Life",
+    "question": "What is your favorite day of the week?"
+  },
+  {
+    "category": "Daily Life",
+    "question": "Do you like rainy days?"
+  },
+  {
+    "category": "Daily Life",
+    "question": "What makes a day good?"
+  },
+  {
+    "category": "Daily Life",
+    "question": "What do you do to relax?"
+  },
+  {
+    "category": "Daily Life",
+    "question": "Do you prefer mornings or evenings?"
+  },
+  {
+    "category": "Daily Life",
+    "question": "What is your favorite thing about weekends?"
+  },
+  {
+    "category": "Daily Life",
+    "question": "What small thing makes you smile?"
+  },
+  {
+    "category": "Daily Life",
+    "question": "Do you like making plans?"
+  },
+  {
+    "category": "Daily Life",
+    "question": "What is a good way to start a day?"
+  },
+  {
+    "category": "Food & Drinks",
+    "question": "What is your favorite fruit?"
+  },
+  {
+    "category": "Food & Drinks",
+    "question": "Do you like spicy food?"
+  },
+  {
+    "category": "Food & Drinks",
+    "question": "What is your favorite snack?"
+  },
+  {
+    "category": "Food & Drinks",
+    "question": "Do you prefer tea or juice?"
+  },
+  {
+    "category": "Food & Drinks",
+    "question": "What food would you like to try?"
+  },
+  {
+    "category": "Food & Drinks",
+    "question": "What makes a great sandwich?"
+  },
+  {
+    "category": "Food & Drinks",
+    "question": "Do you like cooking?"
+  },
+  {
+    "category": "Food & Drinks",
+    "question": "What is your favorite dessert?"
+  },
+  {
+    "category": "Food & Drinks",
+    "question": "Do you prefer sweet or salty snacks?"
+  },
+  {
+    "category": "Food & Drinks",
+    "question": "What would you put on a pizza?"
+  },
+  {
+    "category": "Hobbies",
+    "question": "What do you like to do for fun?"
+  },
+  {
+    "category": "Hobbies",
+    "question": "Do you like drawing?"
+  },
+  {
+    "category": "Hobbies",
+    "question": "What hobby would you like to learn?"
+  },
+  {
+    "category": "Hobbies",
+    "question": "Do you enjoy puzzles?"
+  },
+  {
+    "category": "Hobbies",
+    "question": "What is a fun indoor activity?"
+  },
+  {
+    "category": "Hobbies",
+    "question": "Do you like taking pictures of nature?"
+  },
+  {
+    "category": "Hobbies",
+    "question": "What can you make with paper?"
+  },
+  {
+    "category": "Hobbies",
+    "question": "Do you prefer reading or drawing?"
+  },
+  {
+    "category": "Hobbies",
+    "question": "What is a good hobby for a rainy day?"
+  },
+  {
+    "category": "Hobbies",
+    "question": "What do you enjoy creating?"
+  },
+  {
+    "category": "Music & Entertainment",
+    "question": "What kind of music do you like?"
+  },
+  {
+    "category": "Music & Entertainment",
+    "question": "Do you prefer movies or series?"
+  },
+  {
+    "category": "Music & Entertainment",
+    "question": "What makes a movie funny?"
+  },
+  {
+    "category": "Music & Entertainment",
+    "question": "Do you like singing?"
+  },
+  {
+    "category": "Music & Entertainment",
+    "question": "What instrument would you like to play?"
+  },
+  {
+    "category": "Music & Entertainment",
+    "question": "Do you prefer happy or calm songs?"
+  },
+  {
+    "category": "Music & Entertainment",
+    "question": "What makes a good story?"
+  },
+  {
+    "category": "Music & Entertainment",
+    "question": "Do you enjoy cartoons?"
+  },
+  {
+    "category": "Music & Entertainment",
+    "question": "What movie genre do you like?"
+  },
+  {
+    "category": "Music & Entertainment",
+    "question": "What song makes you want to dance?"
+  },
+  {
+    "category": "Animals & Nature",
+    "question": "What is your favorite animal?"
+  },
+  {
+    "category": "Animals & Nature",
+    "question": "Do you prefer cats or dogs?"
+  },
+  {
+    "category": "Animals & Nature",
+    "question": "What animal would you like to see?"
+  },
+  {
+    "category": "Animals & Nature",
+    "question": "What is your favorite season?"
+  },
+  {
+    "category": "Animals & Nature",
+    "question": "Do you like flowers?"
+  },
+  {
+    "category": "Animals & Nature",
+    "question": "What makes forests special?"
+  },
+  {
+    "category": "Animals & Nature",
+    "question": "What animal is very clever?"
+  },
+  {
+    "category": "Animals & Nature",
+    "question": "Do you prefer mountains or beaches?"
+  },
+  {
+    "category": "Animals & Nature",
+    "question": "What is a beautiful thing in nature?"
+  },
+  {
+    "category": "Animals & Nature",
+    "question": "What can we do to help animals?"
+  },
+  {
+    "category": "Travel & Places",
+    "question": "Would you like to visit a castle?"
+  },
+  {
+    "category": "Travel & Places",
+    "question": "What kind of place is fun to visit?"
+  },
+  {
+    "category": "Travel & Places",
+    "question": "Do you prefer a train or a boat?"
+  },
+  {
+    "category": "Travel & Places",
+    "question": "What would you take on an imaginary trip?"
+  },
+  {
+    "category": "Travel & Places",
+    "question": "Would you like to explore a museum?"
+  },
+  {
+    "category": "Travel & Places",
+    "question": "What makes a park fun?"
+  },
+  {
+    "category": "Travel & Places",
+    "question": "Would you rather visit a desert or a forest?"
+  },
+  {
+    "category": "Travel & Places",
+    "question": "What can you see at an aquarium?"
+  },
+  {
+    "category": "Travel & Places",
+    "question": "What is a good activity on a trip?"
+  },
+  {
+    "category": "Travel & Places",
+    "question": "Would you like to travel to space?"
+  },
+  {
+    "category": "Imagination",
+    "question": "If you could fly, what would you do?"
+  },
+  {
+    "category": "Imagination",
+    "question": "What color would your imaginary dragon be?"
+  },
+  {
+    "category": "Imagination",
+    "question": "What superpower would you choose?"
+  },
+  {
+    "category": "Imagination",
+    "question": "What would a robot helper do?"
+  },
+  {
+    "category": "Imagination",
+    "question": "What would you invent?"
+  },
+  {
+    "category": "Imagination",
+    "question": "What would your dream treehouse look like?"
+  },
+  {
+    "category": "Imagination",
+    "question": "If clouds had flavors, what flavor would you choose?"
+  },
+  {
+    "category": "Imagination",
+    "question": "What would you name a friendly monster?"
+  },
+  {
+    "category": "Imagination",
+    "question": "What would a talking penguin say?"
+  },
+  {
+    "category": "Imagination",
+    "question": "What would you grow in a magic garden?"
+  },
+  {
+    "category": "This or That",
+    "question": "Books or games?"
+  },
+  {
+    "category": "This or That",
+    "question": "Chocolate or vanilla?"
+  },
+  {
+    "category": "This or That",
+    "question": "Sunshine or snow?"
+  },
+  {
+    "category": "This or That",
+    "question": "Pencils or pens?"
+  },
+  {
+    "category": "This or That",
+    "question": "Comedy or adventure?"
+  },
+  {
+    "category": "This or That",
+    "question": "Apples or bananas?"
+  },
+  {
+    "category": "This or That",
+    "question": "Dancing or singing?"
+  },
+  {
+    "category": "This or That",
+    "question": "Robots or dragons?"
+  },
+  {
+    "category": "This or That",
+    "question": "Swimming or cycling?"
+  },
+  {
+    "category": "This or That",
+    "question": "Stars or rainbows?"
+  },
+  {
+    "category": "School & Learning",
+    "question": "What is a fun English word?"
+  },
+  {
+    "category": "School & Learning",
+    "question": "Do you like learning with games?"
+  },
+  {
+    "category": "School & Learning",
+    "question": "What helps you remember new words?"
+  },
+  {
+    "category": "School & Learning",
+    "question": "What is a good way to practice English?"
+  },
+  {
+    "category": "School & Learning",
+    "question": "Do you prefer reading or listening?"
+  },
+  {
+    "category": "School & Learning",
+    "question": "What makes a lesson interesting?"
+  },
+  {
+    "category": "School & Learning",
+    "question": "What English word sounds funny?"
+  },
+  {
+    "category": "School & Learning",
+    "question": "Do you like working in pairs?"
+  },
+  {
+    "category": "School & Learning",
+    "question": "What skill would you like to improve?"
+  },
+  {
+    "category": "School & Learning",
+    "question": "What makes a good classroom activity?"
+  },
+  {
+    "category": "Technology",
+    "question": "What can a helpful robot do?"
+  },
+  {
+    "category": "Technology",
+    "question": "Do you like digital puzzles?"
+  },
+  {
+    "category": "Technology",
+    "question": "What makes an app easy to use?"
+  },
+  {
+    "category": "Technology",
+    "question": "What can computers help us learn?"
+  },
+  {
+    "category": "Technology",
+    "question": "Would you like to design a game?"
+  },
+  {
+    "category": "Technology",
+    "question": "What would your imaginary robot look like?"
+  },
+  {
+    "category": "Technology",
+    "question": "Do you prefer typing or writing?"
+  },
+  {
+    "category": "Technology",
+    "question": "What is a useful invention?"
+  },
+  {
+    "category": "Technology",
+    "question": "What should a learning app include?"
+  },
+  {
+    "category": "Technology",
+    "question": "What can technology do for nature?"
+  },
+  {
+    "category": "Sports & Activities",
+    "question": "What sport looks fun?"
+  },
+  {
+    "category": "Sports & Activities",
+    "question": "Do you like walking?"
+  },
+  {
+    "category": "Sports & Activities",
+    "question": "Do you prefer team games or solo games?"
+  },
+  {
+    "category": "Sports & Activities",
+    "question": "What makes a good teammate?"
+  },
+  {
+    "category": "Sports & Activities",
+    "question": "Would you like to try skating?"
+  },
+  {
+    "category": "Sports & Activities",
+    "question": "What is a fun outdoor game?"
+  },
+  {
+    "category": "Sports & Activities",
+    "question": "Do you enjoy dancing?"
+  },
+  {
+    "category": "Sports & Activities",
+    "question": "What makes a game fair?"
+  },
+  {
+    "category": "Sports & Activities",
+    "question": "Would you rather swim or run?"
+  },
+  {
+    "category": "Sports & Activities",
+    "question": "What activity gives you energy?"
+  },
+  {
+    "category": "Culture & Celebrations",
+    "question": "What makes a celebration fun?"
+  },
+  {
+    "category": "Culture & Celebrations",
+    "question": "Do you like colorful decorations?"
+  },
+  {
+    "category": "Culture & Celebrations",
+    "question": "What food is good for a party?"
+  },
+  {
+    "category": "Culture & Celebrations",
+    "question": "What is a fun party game?"
+  },
+  {
+    "category": "Culture & Celebrations",
+    "question": "Do you enjoy fireworks in stories?"
+  },
+  {
+    "category": "Culture & Celebrations",
+    "question": "What would you put on a greeting card?"
+  },
+  {
+    "category": "Culture & Celebrations",
+    "question": "What makes a gift special?"
+  },
+  {
+    "category": "Culture & Celebrations",
+    "question": "Do you prefer music or games at a party?"
+  },
+  {
+    "category": "Culture & Celebrations",
+    "question": "What would a festival of colors look like?"
+  },
+  {
+    "category": "Culture & Celebrations",
+    "question": "What is a nice way to celebrate success?"
+  },
+  {
+    "category": "Goals & Dreams",
+    "question": "What new skill would you like to learn?"
+  },
+  {
+    "category": "Goals & Dreams",
+    "question": "What would you like to create?"
+  },
+  {
+    "category": "Goals & Dreams",
+    "question": "What makes you feel proud of your work?"
+  },
+  {
+    "category": "Goals & Dreams",
+    "question": "What is a small goal you can imagine?"
+  },
+  {
+    "category": "Goals & Dreams",
+    "question": "What helps you keep trying?"
+  },
+  {
+    "category": "Goals & Dreams",
+    "question": "What would you like to understand better?"
+  },
+  {
+    "category": "Goals & Dreams",
+    "question": "What would you build if you had unlimited blocks?"
+  },
+  {
+    "category": "Goals & Dreams",
+    "question": "What makes learning rewarding?"
+  },
+  {
+    "category": "Goals & Dreams",
+    "question": "What is something worth practicing?"
+  },
+  {
+    "category": "Goals & Dreams",
+    "question": "What would your dream library look like?"
+  },
+  {
+    "category": "Opinions",
+    "question": "What makes a good friend?"
+  },
+  {
+    "category": "Opinions",
+    "question": "Is kindness important?"
+  },
+  {
+    "category": "Opinions",
+    "question": "Are puzzles fun?"
+  },
+  {
+    "category": "Opinions",
+    "question": "Should everyone try a new hobby?"
+  },
+  {
+    "category": "Opinions",
+    "question": "What makes a story exciting?"
+  },
+  {
+    "category": "Opinions",
+    "question": "Is it good to learn another language?"
+  },
+  {
+    "category": "Opinions",
+    "question": "What makes a game enjoyable?"
+  },
+  {
+    "category": "Opinions",
+    "question": "Is teamwork useful?"
+  },
+  {
+    "category": "Opinions",
+    "question": "Why is it important to listen?"
+  },
+  {
+    "category": "Opinions",
+    "question": "What makes a good idea?"
+  },
+  {
+    "category": "Fun & Random",
+    "question": "What is the funniest animal sound?"
+  },
+  {
+    "category": "Fun & Random",
+    "question": "What would you name a blue planet?"
+  },
+  {
+    "category": "Fun & Random",
+    "question": "What is a funny name for a sandwich?"
+  },
+  {
+    "category": "Fun & Random",
+    "question": "What would a cat wear to a party?"
+  },
+  {
+    "category": "Fun & Random",
+    "question": "What color makes you happy?"
+  },
+  {
+    "category": "Fun & Random",
+    "question": "What is a silly dance move?"
+  },
+  {
+    "category": "Fun & Random",
+    "question": "What would a tiny dinosaur eat?"
+  },
+  {
+    "category": "Fun & Random",
+    "question": "What shape would your imaginary house be?"
+  },
+  {
+    "category": "Fun & Random",
+    "question": "What would you call a flying bicycle?"
+  },
+  {
+    "category": "Fun & Random",
+    "question": "What is a fun word to say?"
+  }
+]
