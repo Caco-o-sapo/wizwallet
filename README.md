@@ -8,7 +8,7 @@
 
 A digital school rewards wallet, physical school store companion, English practice hub and moderated school community.
 
-[![Version](https://img.shields.io/badge/version-0.10.12-142e4b?style=flat-square)](ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-0.10.16-142e4b?style=flat-square)](ROADMAP.md)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-087da9?style=flat-square)](https://wizwallet.pages.dev)
 [![Backend](https://img.shields.io/badge/backend-Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
 [![Status](https://img.shields.io/badge/status-Pre--release-eabf55?style=flat-square)](ROADMAP.md)
@@ -179,3 +179,7 @@ Student home includes direct external shortcuts to [Learning Hub](https://wizard
 Shared typography defaults in `readability.css`: 16px body text, 14px supporting text, scalable type, clearer secondary text and responsive controls. Existing font, size, spacing, contrast and motion preferences remain available. Browser and accessibility acceptance pending.
 
 Default typography is self-hosted Open Sans (regular and italic, SIL OFL), with bold uppercase module headings and sentence-case learning content. No external font requests; alternative reading fonts remain available.
+
+### V0.10.16 — WizPlay Collection Library
+
+- Centered collection picker, larger book covers, numbered selection steps, contextual Wally, responsive book grid and game-specific start labels. Existing vocabulary pools and accessibility controls preserved. Browser acceptance pending.
