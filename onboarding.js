@@ -82,3 +82,5 @@ async function finishTour(skip){
  else if(profile===who&&$("onboardingDialog").open){tourWorking=false;renderTour();$("onboardingFeedback").textContent="Could not save. Please try again. / Não foi possível salvar. Tente novamente.";}
  }finally{tourWorking=false;busy=false;}
 }
+
+function appendWalletTour(host){if(profile?.role!=="student")return;const section=el("section",undefined,"panel wallet-tour-card spaced"),art=el("div",undefined,"wallet-tour-mascot"),copy=el("div",undefined,"wallet-tour-copy");art.append(createWally("guide"));copy.append(el("span","WALLY'S GUIDE","eyebrow"),el("h3","Need a quick tour?"),el("p","Explore WizWallet again whenever you like.","muted"),ptGuide("Reveja o tutorial inicial quando quiser."));const button=el("button","Replay welcome tour","quiet");button.type="button";button.setAttribute("aria-haspopup","dialog");button.setAttribute("aria-controls","onboardingDialog");button.onclick=()=>openTour();copy.append(button);section.append(art,copy);host.append(section);}
