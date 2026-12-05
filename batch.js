@@ -3,7 +3,7 @@ let batchDirectoryPage=1;
 let batchStudents=[],batchSelected=new Set(),batchOverrides=new Map(),batchPending=null;
 const canBatch=()=>["admin","teacher"].includes(profile?.role);
 function resetBatch(){
- batchDirectoryPage=1;batchStudents=[];batchSelected.clear();batchOverrides.clear();batchPending=null;
+ batchStep("students");batchDirectoryPage=1;batchStudents=[];batchSelected.clear();batchOverrides.clear();batchPending=null;
  $("batchForm").reset();$("batchSearch").value="";$("batchDirectory").replaceChildren();$("batchAmounts").replaceChildren();$("batchReceipt").hidden=true; $("batchPage").hidden=true;syncBatch();
 }
 function visibleBatch(){const q=fold($("batchSearch").value.trim());return batchStudents.filter(s=>fold(s.display_name+" "+s.username).includes(q));}
@@ -13,7 +13,7 @@ function syncBatch(){
  const items=batchItems(),valid=batchValid(items),total=items.reduce((n,x)=>n+(Number.isSafeInteger(x.amount)&&x.amount>0?x.amount:0),0),visible=visibleBatch();
  $("batchSelectedCount").textContent=String(items.length);$("batchAvailable").textContent=String(batchStudents.length);$("batchTotal").textContent=money(total);$("batchSummary").textContent=money(total);
  $("batchValidation").textContent=batchPending?tr("An earlier request needs confirmation. Retry it before starting another batch."):!items.length?tr("Select students to continue."):!valid?(staffPortuguese?"Confira os valores e observações obrigatórias.":"Check the amounts and required notes."):items.length+(staffPortuguese?" aluno(s) receberão recompensas.":" student(s) will receive rewards.");
- $("batchReview").disabled=!valid||!!batchPending;$("batchRetry").hidden=!batchPending;
+ $("batchContinue").disabled=!items.length&&!batchPending;$("batchStepConfig").disabled=!items.length&&!batchPending;$("batchReview").disabled=!valid||!!batchPending;$("batchRetry").hidden=!batchPending;
  $("batchSelectAll").checked=visible.length>0&&visible.every(s=>batchSelected.has(s.id));$("batchSelectAll").indeterminate=visible.some(s=>batchSelected.has(s.id))&&!$("batchSelectAll").checked;
  $("batchAmounts").hidden=!$("batchCustom").checked;
  for(const b of $("batchQuick").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.textContent===$("batchAmount").value));
@@ -70,10 +70,14 @@ async function sendBatch(payload){
  try{result=await api("/rest/v1/rpc/wiz_reward_batch","POST",batchPending);}
  catch(e){if(e.status===401){handle(e);return;}if([400,403,404,422].includes(e.status)){batchPending=null;say(tr("Batch rejected. Check the selected students, amounts and permissions."),"error");}else say(tr("The response was not confirmed. Retry the same request to avoid duplicates."),"warning");return;}
  if(!result?.batch_id){say(tr("Batch status uncertain. Retry the same request."),"warning");return;}
- batchPending=null;batchSelected.clear();batchOverrides.clear();$("batchNote").value="";$("batchReceipt").hidden=false;$("batchReceiptText").textContent=result.student_count+(staffPortuguese?" aluno(s) · ":" student(s) · ")+money(result.total_amount)+(staffPortuguese?" distribuídos · Lote ":" distributed · Batch ")+result.batch_id.slice(0,8);
+ batchPending=null;batchStep("students");batchSelected.clear();batchOverrides.clear();$("batchNote").value="";$("batchReceipt").hidden=false;$("batchReceiptText").textContent=result.student_count+(staffPortuguese?" aluno(s) · ":" student(s) · ")+money(result.total_amount)+(staffPortuguese?" distribuídos · Lote ":" distributed · Batch ")+result.batch_id.slice(0,8);
  drawBatch();say(tr("Group rewards recorded successfully."),"success");
  try{const who=profile,rows=await api("/rest/v1/wiz_balances?select=id,display_name,username,balance&order=display_name.asc");if(profile===who){batchStudents=rows;drawBatch();}}catch{say(tr("Rewards recorded, but balances could not be refreshed. Use Refresh."),"warning");}
  }finally{busy=false;$("batchRetry").disabled=false;syncBatch();}
 }
 $("batchForm").onsubmit=async e=>{e.preventDefault();if(batchPending)return;const items=batchItems();if(!batchValid(items)){syncBatch();return;}await sendBatch({p_items:items,p_category:$("batchCategory").value,p_note:$("batchNote").value.trim(),p_request:crypto.randomUUID()});};
 $("batchRetry").onclick=()=>{if(batchPending)sendBatch(batchPending);};
+
+function batchStep(step){const config=step==="config";$("batchStudentsPane").hidden=config;$("batchConfigPane").hidden=!config;$("batchStepStudents").setAttribute("aria-pressed",String(!config));$("batchStepConfig").setAttribute("aria-pressed",String(config));}
+$("batchStepStudents").onclick=$("batchBack").onclick=()=>{if(!busy&&!batchPending)batchStep("students");};
+$("batchContinue").onclick=$("batchStepConfig").onclick=()=>{if(!busy&&(batchSelected.size||batchPending))batchStep("config");};
