@@ -66,11 +66,28 @@ function drawUserDetails(){
  else{
  const toggle=el("button",tr(u.active?"Deactivate account":"Reactivate account"),u.active?"quiet user-danger":"quiet");toggle.type="button";toggle.onclick=()=>updateUser(u,u.display_name,!u.active);controls.append(toggle,el("p",tr("Deactivation blocks WizWallet access without deleting the wallet or history."),"muted"));
  }
- panel.append(controls);host.append(panel);if(u.role==="student"){const recovery=el("details",undefined,"panel workspace-disclosure user-recovery");recovery.append(el("summary","Recuperação de senha"));host.append(recovery);recovery.addEventListener("toggle",()=>{if(recovery.open&&recovery.childElementCount===1)appendRecoveryPanel(recovery,u,version);});}
- const history=el("details",undefined,"panel workspace-disclosure spaced"),activity=el("div",undefined,"spaced workspace-records");
- history.append(el("summary",tr(u.role==="student"?"Wallet history":"Transactions recorded")),el("p",tr("Latest 100 transactions"),"muted"),activity);activity.append(el("p",tr("Loading…"),"muted"));
- const auditPanel=el("details",undefined,"panel workspace-disclosure spaced"),audit=el("div",undefined,"spaced workspace-records");auditPanel.append(el("summary",tr("Account changes")),el("p",tr("Latest 100 changes"),"muted"),audit);audit.append(el("p",tr("Loading…"),"muted"));host.append(history,auditPanel);
- let loaded=false;for(const d of [history,auditPanel])d.addEventListener("toggle",()=>{if(d.open&&!loaded){loaded=true;loadUserHistory(u,version,activity,audit);}});
+ const security=el("section",undefined,"user-tab-pane"),history=el("section",undefined,"user-tab-pane"),auditPanel=el("section",undefined,"user-tab-pane"),activity=el("div",undefined,"workspace-records"),audit=el("div",undefined,"workspace-records");
+ security.append(el("h3","Segurança da conta"));
+ const recovery=el("div",undefined,"user-recovery");
+ if(u.role==="student")security.append(recovery);else security.append(el("p","A recuperação por código está disponível apenas para alunos. Para contas da equipe, consulte o responsável pela administração.","muted"));
+ security.append(controls);
+ history.append(el("h3",tr(u.role==="student"?"Wallet history":"Transactions recorded")),el("p",tr("Latest 100 transactions"),"muted"),activity);
+ auditPanel.append(el("h3",tr("Account changes")),el("p",tr("Latest 100 changes"),"muted"),audit);
+ activity.append(el("p",tr("Loading…"),"muted"));audit.append(el("p",tr("Loading…"),"muted"));
+ const nav=el("div",undefined,"user-detail-tabs");nav.setAttribute("role","group");nav.setAttribute("aria-label","Seções da conta");
+ const panes={profile:panel,security,history,audit:auditPanel},buttons={};let loaded=false,recoveryLoaded=false;
+ // Keep identity visible across tabs, but show only the selected task.
+ host.append(banner,nav);
+ for(const [key,label] of [["profile","Perfil"],["security","Segurança"],["history","Movimentações"],["audit","Auditoria"]]){
+ const btn=el("button",label,"quiet");btn.type="button";buttons[key]=btn;nav.append(btn);
+ btn.onclick=()=>{if(!busy)selectTab(key);};
+ }
+ function selectTab(key){
+ for(const [id,pane] of Object.entries(panes)){pane.hidden=id!==key;buttons[id].setAttribute("aria-pressed",String(id===key));}
+ if(key==="security"&&u.role==="student"&&!recoveryLoaded){recoveryLoaded=true;appendRecoveryPanel(recovery,u,version);}
+ if((key==="history"||key==="audit")&&!loaded){loaded=true;loadUserHistory(u,version,activity,audit);}
+ }
+ host.append(panel,security,history,auditPanel);selectTab("profile");
 }
 async function loadUserHistory(u,version,activity,audit){
  const who=profile;
