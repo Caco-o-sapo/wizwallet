@@ -22,3 +22,5 @@
 @media(max-width:480px){.talk-community{padding:12px}.talk-compose-footer .primary{width:100%}}
 :root[data-text-size=larger] .talk-layout{grid-template-columns:minmax(0,1fr)}
 :root[data-contrast=high] .pilot #talkRoot .talk-hero{background:var(--panel);color:var(--ink)}
+
+.talk-stats{display:flex;flex-wrap:wrap;gap:12px}.talk-stats span,.talk-pick{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:.85em;font-weight:650}.talk-pick{margin-top:10px;border-color:#b08420}.talk-stats span{flex:1 1 180px}
