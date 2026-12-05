@@ -2,26 +2,46 @@
 let installPrompt=null,pwaRegistration=null,updateRequested=false;
 const standaloneMedia=matchMedia("(display-mode: standalone)");
 function appInstalled(){return standaloneMedia.matches||navigator.standalone===true;}
-function updateInstallButton(){$("installApp").hidden=appInstalled();}
+function updateInstallButton(){
+ const installed=appInstalled();
+ for(const id of ["installApp","loginInstallPromo","settingsInstallPromo"])$(id).hidden=installed;
+ $("installedAppInfo").hidden=!installed;
+ $("nativeInstall").hidden=installed||!installPrompt;
+}
 function syncConnection(){$("networkNotice").hidden=navigator.onLine!==false;}
 window.addEventListener("online",syncConnection);window.addEventListener("offline",syncConnection);syncConnection();
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;updateInstallButton();});
 window.addEventListener("appinstalled",()=>{installPrompt=null;updateInstallButton();if($("installDialog").open)$("installDialog").close();say(tr("WizWallet was installed."),"success");});
 standaloneMedia.addEventListener?.("change",updateInstallButton);updateInstallButton();
-function installHelp(){
+function detectInstallPlatform(){
+ if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return "ios";
+ return /Android/i.test(navigator.userAgent)?"android":"desktop";
+}
+const installSteps={
+ ios:[["Open WizWallet in Safari.","Abra o WizWallet no Safari."],["Tap the Share icon (square with an upward arrow).","Toque em Compartilhar (quadrado com seta para cima)."],["Choose Add to Home Screen. If offered, enable Open as Web App, then tap Add.","Escolha Adicionar à Tela de Início. Se aparecer, ative Abrir como App da Web e toque em Adicionar."]],
+ android:[["Open WizWallet in Chrome.","Abra o WizWallet no Chrome."],["Tap the three-dot menu (⋮).","Toque no menu de três pontos (⋮)."],["Choose Install app or Add to Home screen, then confirm.","Escolha Instalar app ou Adicionar à tela inicial e confirme."]],
+ desktop:[["Open WizWallet in Chrome or Edge.","Abra o WizWallet no Chrome ou Edge."],["Look for the install icon in the address bar, or open the browser menu.","Procure o ícone de instalação na barra de endereço ou abra o menu do navegador."],["Choose Install WizWallet or Apps > Install this site as an app, if available.","Escolha Instalar WizWallet ou Aplicativos > Instalar este site como aplicativo, se disponível."]]
+};
+function renderInstallSteps(platform){
  const host=$("installInstructions");host.replaceChildren();
- const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
- const instructions=apple?["Open this site in Safari.","Tap Share.","Choose Add to Home Screen, then Add."]:["Open your browser menu.","Look for Install WizWallet or Add to Home screen.","Confirm the installation if offered."];
- for(let i=0;i<instructions.length;i++){const line=el("div",undefined,"install-step");line.append(el("strong",String(i+1)),el("span",tr(instructions[i])));host.append(line);}
+ for(const btn of $("installPlatforms").querySelectorAll("button"))btn.setAttribute("aria-pressed",String(btn.dataset.installPlatform===platform));
+ for(const [i,pair] of installSteps[platform].entries()){const row=el("div",undefined,"install-step"),copy=el("div",undefined,"install-step-copy");copy.append(el("span",staffPortuguese?pair[1]:pair[0]));if(!staffPortuguese){const pt=el("small",pair[1]);pt.lang="pt-BR";copy.append(pt);}row.append(el("strong",String(i+1)),copy);host.append(row);}
+}
+function installHelp(){
+ renderInstallSteps(detectInstallPlatform());updateInstallButton();
  if(!$("installDialog").open)$("installDialog").showModal();
 }
-$("installApp").onclick=async()=>{
+async function requestNativeInstall(){
  if(!installPrompt){installHelp();return;}
- const p=installPrompt;installPrompt=null;
- try{await p.prompt();const choice=await p.userChoice;if(choice?.outcome==="accepted")say(tr("Installation requested."),"info");}
+ const p=installPrompt;installPrompt=null;updateInstallButton();
+ try{await p.prompt();const choice=await p.userChoice;if(choice?.outcome==="accepted")say(tr("Installation requested."),"info");else installHelp();}
  catch{installHelp();}finally{updateInstallButton();}
-};
-$("installClose").onclick=$("installDone").onclick=()=>$("installDialog").close();
+}
+$("installApp").onclick=installHelp;
+ for(const btn of document.querySelectorAll("[data-install-open]"))btn.onclick=installHelp;
+ for(const btn of $("installPlatforms").querySelectorAll("button"))btn.onclick=()=>renderInstallSteps(btn.dataset.installPlatform);
+ $("nativeInstall").onclick=requestNativeInstall;
+ $("installClose").onclick=$("installDone").onclick=()=>$("installDialog").close();
 let deferredUpdate=null;
 function showAppUpdate(){
  const waiting=pwaRegistration?.waiting;
