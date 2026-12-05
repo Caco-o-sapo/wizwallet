@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.19 — Login Experience Refresh
+**Current implementation milestone: V0.10.20 — User Management Refresh
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -161,6 +161,10 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.19 — Login Experience Refresh
 
 - Compact responsive login layout, clear primary action, password recovery next to password controls, expandable session guidance, invitation explanation and desktop benefit panel with Wally. Header installation entry retained; duplicate login promo hidden. Existing authentication, registration and session handlers unchanged. Browser and mobile acceptance pending.
+
+### V0.10.20 — User Management Refresh
+
+- Responsive account directory with 12 accounts per page, grouped filters and focused account management dialog. Lazy loading of recovery and history sections. Existing admin-only RPCs, account protection, review confirmations and recovery identity verification unchanged. Browser and role-specific validation pending.
 
 ## Product decisions and safeguards
 
