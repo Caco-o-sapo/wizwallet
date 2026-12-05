@@ -1,6 +1,6 @@
 "use strict";
 const workspaceGroups=[
- {id:"settingsSections",panes:{account:"settingsAccountPane",appearance:"settingsAppearancePane",help:"settingsHelpPane"},first:"account"},
+ {id:"settingsSections",panes:{account:"settingsAccountPane",security:"settingsSecurityPane",appearance:"settingsAppearancePane",reading:"settingsReadingPane",help:"settingsHelpPane",app:"settingsAppPane"},first:"account"},
  {id:"codesSections",panes:{generate:"codesGeneratePane",history:"codesHistoryPane"},first:"generate"},
  {id:"reportSections",panes:{overview:"reportOverviewPane",transactions:"reportHistoryPane"},first:"overview"}
 ];
@@ -17,3 +17,5 @@ function resetWorkspace(){preferredWalletAction="reward";for(const group of work
 /* Shared bounded directory pagination; selections remain independent of pages. */
 function directoryPage(rows,page,size=8){const total=Math.max(1,Math.ceil(rows.length/size));page=Math.max(1,Math.min(page,total));return {page,total,rows:rows.slice((page-1)*size,page*size),first:rows.length?(page-1)*size+1:0,last:Math.min(page*size,rows.length),count:rows.length};}
 function directoryPager(host,p,onPage){host.replaceChildren();host.className="directory-pager";const prev=el("button",staffPortuguese?"← Anterior":"← Previous","quiet"),next=el("button",staffPortuguese?"Próxima →":"Next →","quiet"),info=el("span",p.first+"–"+p.last+" / "+p.count+" · "+(staffPortuguese?"Pág. ":"Page ")+p.page+"/"+p.total,"muted");prev.type=next.type="button";prev.disabled=p.page<=1;next.disabled=p.page>=p.total;info.setAttribute("aria-live","polite");prev.onclick=()=>{if(!busy){onPage(p.page-1);host.querySelector("button:not(:disabled)")?.focus();}};next.onclick=()=>{if(!busy){onPage(p.page+1);host.querySelector("button:last-child:not(:disabled),button:first-child:not(:disabled)")?.focus();}};host.append(prev,info,next);host.hidden=p.total<=1;}
+
+$("settingsSignOut").onclick=()=>{if(!busy&&profile)$("logout").click();};
