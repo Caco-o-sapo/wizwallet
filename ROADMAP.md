@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.17 — Settings Redesign
+**Current implementation milestone: V0.10.18 — WizStore Retail Experience
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -149,6 +149,10 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.17 — Settings Redesign
 
 - Six task-oriented settings categories: profile, security, appearance, reading/accessibility, help, and app/device. Responsive navigation with desktop sidebar and mobile grid, preserved existing controls, staff translations and sign-out shortcut. Browser and role-specific acceptance pending.
+
+### V0.10.18 — WizStore Retail Experience
+
+- Responsive storefront with stock filters, sorting, available-first default order, compact metrics, stronger product imagery and stock indicators. Staff operations shortcuts, product management dialog, grouped product form with live preview and clearer checkout rows. Existing server permissions, stock/ledger atomicity and manual purchase safeguards unchanged. Browser and role-specific checkout validation pending.
 
 ## Product decisions and safeguards
 
