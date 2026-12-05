@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.12 — Wizard Typography
+**Current implementation milestone: V0.10.16 — WizPlay Collection Library
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -141,6 +141,10 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.12 — Wizard Typography
 
 - Self-host Open Sans variable normal and italic fonts under SIL OFL. Bold uppercase module headings, sentence-case instructions and names, italic supplementary guidance; preserve font overrides and readability scale. Browser font loading and layout acceptance pending.
+
+### V0.10.16 — WizPlay Collection Library
+
+- Centered collection picker, larger book covers, numbered selection steps, contextual Wally, responsive book grid and game-specific start labels. Existing vocabulary pools and accessibility controls preserved. Browser acceptance pending.
 
 ## Product decisions and safeguards
 
