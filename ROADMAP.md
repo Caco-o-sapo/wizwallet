@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.18.1 — Product Editor Refresh
+**Current implementation milestone: V0.10.19 — Login Experience Refresh
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -157,6 +157,10 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.18.1 — Product Editor Refresh
 
 - Responsive create/edit dialog with grouped fields, live student-facing preview, visibility and stock guidance, and sticky header/actions. Existing product RPCs, revision checks and separate inventory adjustments preserved. Browser validation pending.
+
+### V0.10.19 — Login Experience Refresh
+
+- Compact responsive login layout, clear primary action, password recovery next to password controls, expandable session guidance, invitation explanation and desktop benefit panel with Wally. Header installation entry retained; duplicate login promo hidden. Existing authentication, registration and session handlers unchanged. Browser and mobile acceptance pending.
 
 ## Product decisions and safeguards
 
