@@ -1,1 +1,24 @@
 #talkRoot{max-width:1000px;margin:auto;display:grid;gap:16px}.talk-hero{background:#142e4b;color:white;border-radius:18px;padding:26px}.talk-hero .eyebrow{color:#eabf55}.talk-hero h1{margin:10px 0}.talk-hero p{color:#dbe8f3}.talk-controls,.talk-reactions,.talk-author{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.talk-controls select{flex:1;min-width:0}.talk-question h2{font-size:clamp(22px,4vw,34px);line-height:1.35;margin:12px 0}.talk-compose,.talk-management[open]{display:grid;gap:12px}.talk-compose textarea,.talk-management textarea,.talk-management input{width:100%;min-height:44px}.talk-feed{display:grid;gap:12px}.talk-answer .talk-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:14px 0}.talk-avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#142e4b;color:#eabf55}.talk-reactions button{min-height:44px}.talk-reactions button[aria-pressed=true]{border:2px solid var(--cyan)}.talk-management summary{cursor:pointer;font-weight:750}.talk-management[open]>*{margin-bottom:8px}:root[data-contrast=high] .talk-hero{background:var(--panel);color:var(--ink);border:1px solid var(--line)}:root[data-contrast=high] .talk-hero p,:root[data-contrast=high] .talk-hero .eyebrow{color:var(--ink)}
+.pilot #talkRoot{max-width:1320px;width:100%;gap:18px}
+.pilot #talkRoot .talk-hero{display:block;padding:24px 28px;margin:0;min-width:0;background:linear-gradient(120deg,#142e4b,#215b73)}
+.pilot #talkRoot .talk-hero h1{font-size:clamp(22px,3vw,32px);line-height:1.25;margin:6px 0}
+.talk-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+.talk-main,.talk-community{display:grid;gap:14px;min-width:0;align-content:start}
+.pilot #talkRoot .panel{margin:0;min-width:0}
+.talk-community{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px}
+.talk-feed-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.talk-feed-head h2{margin:0;font-size:1.15em}
+.talk-count{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:.8em}
+.talk-empty{min-height:170px;display:grid;place-items:center;text-align:center;padding:24px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);background:var(--bg)}
+.pilot #talkRoot textarea{display:block;width:100%;min-height:124px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);color:var(--ink);font:inherit;line-height:1.6}
+.pilot #talkRoot textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.talk-compose-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.talk-compose-footer .primary{width:auto;min-height:44px;padding-inline:18px}
+.talk-pt-help{font-size:.82em;color:var(--muted);line-height:1.5}
+.talk-question details p{line-height:1.55;margin:6px 0 12px}
+.talk-question details strong{font-size:.85em}
+.talk-controls select{min-height:44px}
+@media(max-width:1050px){.talk-layout{grid-template-columns:minmax(0,1fr)}.pilot #talkRoot .talk-hero{padding:20px}}
+@media(max-width:480px){.talk-community{padding:12px}.talk-compose-footer .primary{width:100%}}
+:root[data-text-size=larger] .talk-layout{grid-template-columns:minmax(0,1fr)}
+:root[data-contrast=high] .pilot #talkRoot .talk-hero{background:var(--panel);color:var(--ink)}
