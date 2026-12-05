@@ -92,3 +92,10 @@
 @media(max-width:600px){.pilot .wally-context,.pilot .wally-heading-float{width:60px}.pilot .wally-game-header{width:58px;margin-left:0}.pilot .word-game-top{gap:6px;flex-wrap:wrap}.pilot .wally-lesson{width:65px}.pilot .wally-staff-hero{width:78px}.pilot .wally-profile-art{width:48px}}
 @media(max-width:340px){.pilot .wally-game-header{width:48px}}
 :root[data-text-size=larger] .pilot .word-game-top{flex-wrap:wrap}
+
+/* V0.10.8.1: bound every new contextual mascot even outside main.pilot. */
+.wally-heading-float[data-wally]{display:block;float:right;width:76px!important;max-width:28%;flex:0 0 76px;margin:0 0 4px 10px;box-sizing:border-box}
+.wally-context[data-wally],.wally-game-header[data-wally],.wally-lesson[data-wally]{max-width:30%;min-width:0;flex-shrink:0}
+.wally-heading-float[data-wally]>.wally-vector,.wally-context[data-wally]>.wally-vector,.wally-game-header[data-wally]>.wally-vector,.wally-lesson[data-wally]>.wally-vector{display:block;width:100%!important;height:auto!important;max-width:100%!important;max-height:120px;aspect-ratio:320/245}
+.page-heading:has(>.wally-heading-float){display:flow-root}
+@media(max-width:600px){.wally-heading-float[data-wally]{width:60px!important;flex-basis:60px}.wally-heading-float[data-wally]>.wally-vector{max-height:48px}}
