@@ -83,6 +83,9 @@ function syncBookPack(){
  for(const card of document.querySelectorAll(".collection-card")){const id=card.querySelector("input")?.value,p=wizBookPacks.find(x=>x.id===id),label=card.querySelector(".collection-meta small");if(p&&label)label.textContent=practiceCountLabel(practicePool(id,p));}
  $("playPackCount").title=practiceMode==="word"?"Five-letter answer pool":practiceMode==="quiz"?"Available sentence examples":"Available English–Portuguese pairs";
  $("playStart").disabled=list.length<(practiceMode==="word"?1:4);
+ $("playStart").firstElementChild.textContent=practiceMode==="scramble"?"Start matching":practiceMode==="quiz"?"Start building":"Start puzzle";
+ $("practiceSetup").dataset.collection=mode;
+ $("practiceSetup").dataset.game=practiceMode;
 }
 for(const control of document.querySelectorAll('.play-pack-picker input[type="radio"]'))control.addEventListener("change",syncBookPack);
 syncBookPack();
