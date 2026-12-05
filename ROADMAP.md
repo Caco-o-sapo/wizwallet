@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.6 — WizWallet in Motion**
+**Current implementation milestone: V0.10.8 — Wally Comes Alive!**
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -109,6 +109,14 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.6 — WizWallet in Motion
 
 - Shared CSS/JS motion layer for page entry, dashboard tile stagger, dialog entry, button feedback, card hover, onboarding and finite Wally greetings. Honors system and app reduced-motion preferences; no navigation or transaction delays. Browser and mobile visual regression pending.
+
+### V0.10.7 — WizTalk Community Refresh
+
+- Question-first layout with integrated answer composer, compact notification preferences, community statistics and secondary archive controls. Existing RPCs unchanged; browser acceptance pending.
+
+### V0.10.8 — Wally Comes Alive!
+
+- Contextual mascot slots in student history, settings, active WizPlay games, staff invitation/history, user directory, group rewards, reports, support and Academy missions. Compact responsive artwork inside existing headings. Finite visibility-triggered greetings, thinking, celebration and gentle motion using existing SVG poses; system/app reduced-motion rules retained. No backend changes. Browser, mobile and game layout regression pending.
 
 ## Product decisions and safeguards
 
