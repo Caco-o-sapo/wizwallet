@@ -2,6 +2,12 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.4 — WizCard Refresh
+
+- Redesigned the student credential with Wally, clearer identity hierarchy, white QR area and integrated manual ID copy button.
+- Removed duplicate WizCard navigation entry from desktop and mobile; retained the wallet shortcut.
+- QR payload, staff scanner and backend permissions unchanged. Visual and scanner regression tests pending.
+
 ## V0.10.3 — Meet Wally, Again!
 
 - Keep Wally visible on compact mobile layouts, including login, wallet, store and Academy.
