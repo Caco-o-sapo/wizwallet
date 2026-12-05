@@ -63,3 +63,18 @@
 }
 @media(max-width:300px){#dashboard[data-role=student] #wallet .student-home-grid{grid-template-columns:minmax(0,1fr)}}
 :root[data-text-size=larger] #dashboard[data-role=student] #wallet .student-home-grid{grid-template-columns:minmax(0,1fr)}
+
+/* Official external resources, grouped to avoid adding full-width cards per link. */
+#dashboard[data-role=student] #wallet .official-resources{margin:0;padding:14px;display:grid;gap:10px;min-width:0}
+.official-resources-head h2{font-size:1rem;margin:3px 0}.official-resources-head p{font-size:.85em;margin:0}
+.official-resources-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.official-resource-link{display:flex;align-items:center;gap:10px;min-width:0;min-height:60px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;transition:background-color .15s,border-color .15s,transform .15s}
+.official-resource-link:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.official-resource-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);color:var(--cyan);flex:none}.official-resource-icon svg{width:21px;height:21px}
+.official-resource-copy{flex:1;min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}.official-resource-copy strong{font-size:.9em}.official-resource-copy small{font-size:.76em;color:var(--muted)}.official-resource-arrow{color:var(--cyan);flex:none}
+@media(hover:hover) and (pointer:fine){.official-resource-link:hover{border-color:var(--cyan);transform:translateY(-2px)}}
+@media(max-width:600px){.official-resources-grid{gap:7px}.official-resource-link{padding:9px 7px;gap:6px;flex-wrap:wrap}.official-resource-icon{width:28px;height:28px}.official-resource-icon svg{width:17px;height:17px}.official-resource-copy{flex-basis:calc(100% - 48px)}.official-resource-arrow{margin-left:auto}.official-resource-copy strong{font-size:.85em}}
+@media(max-width:300px){.official-resources-grid{grid-template-columns:minmax(0,1fr)}}
+:root[data-text-size=larger] .official-resources-grid{grid-template-columns:minmax(0,1fr)}
+@media(prefers-reduced-motion:reduce){.official-resource-link{transition:none!important;transform:none!important}}
+:root[data-motion=reduce] .official-resource-link{transition:none!important;transform:none!important}
