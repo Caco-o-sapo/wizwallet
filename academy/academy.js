@@ -24,7 +24,7 @@ const extraLessons=[
 ];
 for(const [id,title,icon,desc,task,hint] of extraLessons){lessonIds.push(id);lessons.push({title,icon,desc,task,hint});}
 lessons[1]={title:"Compra manual (exceção)",icon:"−",desc:"Registre um item fora do catálogo.",task:"A Aluna Exemplo A compra um caderno que não está no catálogo por W$ 20.",hint:"A compra manual desconta pontos, mas não movimenta estoque. Prefira o catálogo para produtos cadastrados."};
-const tracks={all:{name:"Todas as lições",ids:lessonIds},teacher:{name:"Professor",ids:["balance","reward","batch","error","support"]},cashier:{name:"Secretaria",ids:["balance","checkout","insufficient","card","stock","manual","error","support"]},admin:{name:"Administrador",ids:lessonIds}};
+const tracks={all:{name:"Todas as lições",ids:lessonIds},teacher:{name:"Professor",ids:["balance","reward","batch","checkout","insufficient","error","support"]},cashier:{name:"Secretaria",ids:["balance","checkout","insufficient","card","stock","manual","error","support"]},admin:{name:"Administrador",ids:lessonIds}};
 const params=new URLSearchParams(location.search);
 let track=role&&Object.hasOwn(tracks,role)?role:Object.hasOwn(tracks,params.get("track"))?params.get("track"):"all";
 const students=[{name:"Aluna Exemplo A",id:"A",balance:100,card:"CARTÃO DEMO A"},{name:"Aluno Exemplo B",id:"B",balance:10,card:"CARTÃO DEMO B"}];
