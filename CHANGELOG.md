@@ -2,6 +2,12 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.3 — Meet Wally, Again!
+
+- Keep Wally visible on compact mobile layouts, including login, wallet, store and Academy.
+- Add contextual mascot poses to WizTalk, the community empty state, staff guide and settings help.
+- Preserve original artwork, decorative accessibility semantics and responsive sizing. Visual regression testing pending; no backend changes.
+
 ## V0.10.2 — Notifications & Learning Support
 
 ### Added
