@@ -1,0 +1,60 @@
+/* V0.10.21 — staff operations */
+#dashboard:not([data-role=student]) #walletPage,#batchPage,#reportsPage{max-width:1280px;margin-inline:auto;width:100%}
+#dashboard:not([data-role=student]) #walletPage .wallet-workspace{display:block}
+#dashboard:not([data-role=student]) #walletPage:not(.staff-wallet-selected) #walletWorkArea{display:none}
+#dashboard:not([data-role=student]) #walletPage.staff-wallet-selected #wallet{display:none}
+#dashboard:not([data-role=student]) #walletPage.staff-wallet-selected #walletWorkArea{max-width:920px;margin-inline:auto}
+#dashboard:not([data-role=student]) #walletPage .student-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:none;overflow:visible}
+#dashboard:not([data-role=student]) #walletPage .student-option{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;padding:14px;border-radius:14px;align-items:center;text-align:left}
+#dashboard:not([data-role=student]) #walletPage .student-option .student-money{grid-column:2;text-align:left;font-size:1rem}
+.wallet-open-label{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px;color:var(--cyan);font-size:.875rem;font-weight:700}
+#dashboard:not([data-role=student]) #walletPage .student-name{min-width:0;overflow-wrap:anywhere}
+#dashboard:not([data-role=student]) #walletPage .staff-help-content{padding:12px}
+#batchPage .batch-layout{display:block;max-width:960px;margin-inline:auto}
+#batchPage .batch-layout>[hidden]{display:none!important}
+.batch-flow-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px auto 0;max-width:960px}
+.batch-flow-tabs button{min-height:48px;border-radius:12px}
+.batch-flow-tabs button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);font-weight:800;background:var(--panel)}
+#batchPage .batch-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:none;overflow:visible}
+#batchPage .batch-student{min-width:0;padding:12px;border-radius:12px}
+#batchPage .batch-student.chosen{border-color:var(--cyan);background:var(--panel);box-shadow:inset 3px 0 var(--cyan)}
+#batchPage .batch-student .student-name{min-width:0;overflow-wrap:anywhere}
+#batchContinue{display:block;margin:12px 0 0 auto;min-height:46px;min-width:160px}
+#batchPage .batch-hero,#reportsPage .reports-hero{padding:18px 22px;min-height:0}
+#batchPage .batch-hero h1,#reportsPage .reports-hero h1{font-size:clamp(24px,3vw,34px)}
+#batchPage .batch-hero .wally-slot,#reportsPage .reports-hero .wally-slot{--wally-size:88px}
+#batchConfigPane{max-width:760px;margin-inline:auto}
+#batchConfigPane .batch-amounts{max-height:40dvh;overflow:auto}
+#reportsPage .report-command-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#reportsPage #reportFilterLabel{margin:8px 0;font-size:.875rem;overflow-wrap:anywhere}
+#reportsPage .report-global{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#reportsPage .report-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#reportsPage .code-stat{padding:14px;min-width:0}
+#reportsPage .report-metrics .code-stat:nth-last-child(-n+2){min-height:0}
+#reportsPage .report-compact-entry{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(95px,.6fr) auto;align-items:center;gap:12px;padding:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.report-person,.report-kind,.report-value{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.report-row-actions button{min-height:44px}
+#reportEntryDialog,#reportFilterDrawer{width:min(640px,calc(100% - 24px));max-width:640px;max-height:calc(100dvh - 24px);overflow:auto}
+#reportFilterDrawer .report-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#reportFilterDrawer .report-search,#reportFilterDrawer .report-buttons{grid-column:1/-1}
+#reportFilterDrawer .report-buttons{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.report-entry-facts{display:grid;grid-template-columns:minmax(90px,.7fr) minmax(0,1.3fr);gap:10px 14px;overflow-wrap:anywhere}
+.report-entry-facts dt{color:var(--muted)}
+.report-entry-facts dd{margin:0;font-weight:600}
+@media(max-width:1000px){#dashboard:not([data-role=student]) #walletPage .student-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ #dashboard:not([data-role=student]) #walletPage .student-option{padding:10px;grid-template-columns:28px minmax(0,1fr)}
+ #batchPage .batch-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #batchPage .batch-student{display:grid;grid-template-columns:18px 28px minmax(0,1fr);gap:5px;padding:9px}
+ #batchPage .batch-student .student-money{grid-column:3;text-align:left}
+ #batchPage .batch-hero,#reportsPage .reports-hero{padding:12px}
+ #batchPage .batch-hero .wally-slot,#reportsPage .reports-hero .wally-slot{--wally-size:62px}
+ #reportsPage .report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #reportsPage .report-compact-entry{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ #reportsPage .report-person{grid-column:1;grid-row:1}
+ #reportsPage .report-kind{grid-column:1;grid-row:2}
+ #reportsPage .report-value{grid-column:2;grid-row:1;text-align:right}
+ #reportsPage .report-row-actions{grid-column:2;grid-row:2}
+}
+@media(max-width:340px){#dashboard:not([data-role=student]) #walletPage .student-results,#batchPage .batch-directory,#reportFilterDrawer .report-filter{grid-template-columns:minmax(0,1fr)}}
+:root[data-text-size=larger] #dashboard:not([data-role=student]) #walletPage .student-results,:root[data-text-size=larger] #batchPage .batch-directory,:root[data-text-size=larger] #reportsPage .report-metrics{grid-template-columns:minmax(0,1fr)}
