@@ -2,6 +2,10 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.12 — Wizard Typography
+
+- Self-host Open Sans as the default font with regular and italic styles, bold uppercase module titles, and readable sentence-case learning content. Retain existing font overrides and accessibility settings. Browser validation pending.
+
 ## V0.10.11 — Readability & Accessibility Update
 
 - Increase default body and supporting text sizes, improve line spacing, secondary text contrast and form typography across student and staff modules.
