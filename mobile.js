@@ -14,8 +14,12 @@ try{navCollapsed=localStorage.getItem("wizwallet-nav-collapsed")==="1";}catch{}
 function navText(name){const labels={wallet:["Wallet","Carteiras"],history:["History","Histórico"],card:["WizCard","WizCard"],batch:["Rewards","Recompensas"],users:["Users","Usuários"],codes:["Invites","Convites"],reports:["Reports","Relatórios"],play:["WizPlay","WizPlay"],support:["Support","Suporte"],store:["WizStore","WizStore"],settings:["Settings","Configurações"]};return labels[name][staffPortuguese?1:0];}
 function renderDesktopNav(page,config){
  const nav=$("adminNav"),label=$("staffNavLabel");
- nav.querySelectorAll(".nav-group-heading,.nav-collapse").forEach(node=>node.remove());
+ nav.querySelectorAll(".nav-group-heading,.nav-collapse,.desktop-brand,.desktop-account").forEach(node=>node.remove());
+ document.querySelector(".desktop-breadcrumb")?.remove();
  if(!config)return;
+ $("dashboard").dataset.page=page;
+ const brand=el("div",undefined,"desktop-brand");const mark=el("span","W$","desktop-brand-mark"),word=el("span",undefined,"desktop-brand-word");word.append(el("strong","WIZWALLET"),el("small","YOUR PROGRESS PAYS OFF."));brand.append(mark,word);nav.prepend(brand);
+ const crumb=el("div",undefined,"desktop-breadcrumb");crumb.append(el("span",staffPortuguese?"Área de trabalho":"Workspace"),el("span"," / "),el("strong",navText(page)));document.querySelector(".pilot > header").prepend(crumb);
  const collapse=el("button",navCollapsed?"»":"«","nav-collapse");collapse.type="button";
  collapse.setAttribute("aria-label",staffPortuguese?(navCollapsed?"Expandir menu":"Recolher menu"):(navCollapsed?"Expand navigation":"Collapse navigation"));
  collapse.setAttribute("aria-expanded",String(!navCollapsed));
@@ -25,8 +29,10 @@ function renderDesktopNav(page,config){
   const visible=names.filter(name=>!$(mobileTabs[name][0]).hidden);
   if(!visible.length)continue;
   nav.append(el("span",group,"nav-group-heading"));
-  for(const name of visible){const b=$(mobileTabs[name][0]);b.title=navText(name);b.setAttribute("aria-label",navText(name));nav.append(b);if(name!=="card"){if(page===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}}
+  for(const name of visible){const b=$(mobileTabs[name][0]);b.title=navText(name);b.setAttribute("aria-label",navText(name));for(const node of [...b.childNodes])if(node.nodeType===3)node.remove();let caption=b.querySelector("span:not(.nav-icon)");if(!caption){caption=el("span",undefined,"desktop-nav-caption");b.append(caption);}caption.textContent=navText(name);nav.append(b);if(name!=="card"){if(page===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}}
  }
+ const account=el("div",undefined,"desktop-account"),accountButton=el("button",undefined,"desktop-account-button");accountButton.type="button";accountButton.title=staffPortuguese?"Minha conta":"My account";accountButton.setAttribute("aria-label",accountButton.title);
+ const avatar=el("span",(profile?.display_name||"W").slice(0,1).toUpperCase(),"desktop-account-avatar"),details=el("span",undefined,"desktop-account-details");details.append(el("strong",profile?.display_name||""),el("small",$("roleLabel").textContent));accountButton.append(avatar,details);accountButton.onclick=()=>{if(!busy&&profile)$("settingsTab").click();};account.append(accountButton);nav.append(account);
  $("dashboard").classList.toggle("nav-collapsed",navCollapsed);
 }
 
@@ -34,6 +40,7 @@ let mobilePage="wallet",mobileFocusPage=null;
 function mobileReveal(target){if(mobileMedia.matches&&target&&!target.hidden)target.scrollIntoView({block:"start",behavior:"auto"});}
 function resetMobile(){
  mobilePage="wallet";mobileFocusPage=null;
+ document.querySelector(".desktop-account")?.remove();document.querySelector(".desktop-breadcrumb")?.remove();
  $("mobileNav").hidden=true;$("mobileNav").replaceChildren();$("mobileMenuItems").replaceChildren();
  if($("mobileMenu").open)$("mobileMenu").close();
 }
