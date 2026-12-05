@@ -33,7 +33,8 @@ $("status").addEventListener("focusin",()=>{toastFocus=true;pauseToast();});
 $("status").addEventListener("focusout",e=>{toastFocus=$("status").contains(e.relatedTarget);if(!toastFocus)resumeToast();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseToast();else resumeToast();});
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
-async function api(path,method="GET",body,token=session?.access_token){
+async function api(path,method="GET",body,token){
+ if(arguments.length<4){if(rememberMode==="device"&&session&&getExpiry(session.access_token)<=Date.now()+60000)await renewStudentSession();token=session?.access_token;}
  const headers={apikey:key,"Content-Type":"application/json"};
  if(token)headers.Authorization="Bearer "+token;
  const r=await fetch(url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
@@ -73,7 +74,7 @@ $("loginForm").onsubmit=async e=>{
  finally{busy=false;b.disabled=false;}
  if(profile?.role==="student"&&!profile.onboarding_seen_at)maybeOnboard();
 };
-async function signOut(){const token=session?.access_token;clear();if(token){try{await api("/auth/v1/logout?scope=local","POST",undefined,token);}catch{}}}
+async function signOut(){if(rememberMode==="device"&&session&&getExpiry(session.access_token)<=Date.now()+60000){try{await renewStudentSession();}catch{}}const token=session?.access_token;clear();if(token){try{await api("/auth/v1/logout?scope=local","POST",undefined,token);}catch{}}}
 $("logout").onclick=async()=>{if(busy)return;await signOut();say(tr("Signed out."),"success");};
 async function load(){
  const current=profile;if(!current)return;
