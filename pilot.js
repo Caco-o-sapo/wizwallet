@@ -95,6 +95,7 @@ async function load(){
 }
 function fold(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
 function field(form,title,input,pt){const l=el("label",tr(title),"field");if(pt)l.append(ptGuide(pt,"small",""));l.append(input);form.append(l);return input;}
+$("walletBackToDirectory").onclick=()=>{if(busy||pending||!profile||profile.role==="student")return;selectedId=null;$("walletTab").click();};
 function renderDirectory(balances){
  const section=el("section",undefined,"panel student-picker"),heading=el("div",undefined,"row");
  heading.append(el("h2",tr("Select a student")),el("span",balances.length+(staffPortuguese?" alunos":" students"),"tag"));const refresh=el("button",tr("Refresh"),"quiet");refresh.type="button";refresh.onclick=()=>$("refresh").click();heading.append(refresh);section.append(heading,ptGuide("Selecione um aluno para consultar a carteira ou registrar uma movimentação, conforme seu cargo."));
@@ -112,7 +113,7 @@ function renderDirectory(balances){
  const button=el("button",undefined,"student-option");button.type="button";button.setAttribute("aria-pressed",String(selectedId===b.id));
  const avatar=el("span",b.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name");
  name.append(el("strong",b.display_name),el("small","@"+b.username,"muted"));
- button.append(avatar,name,el("strong",money(b.balance),"student-money"));
+ button.append(avatar,name,el("strong",money(b.balance),"student-money"),el("span","Abrir carteira →","wallet-open-label"));
  button.onclick=async()=>{if(busy)return;if(pending&&pending.payload.p_student!==b.id){say(tr("Resolve the pending transaction before switching students."),"warning");return;}selectedId=b.id;draw();try{const task=showSelected(balances);mobileReveal($("staff"));await task;}catch(e){handle(e);}};
  results.append(button);
  }
@@ -121,6 +122,7 @@ function renderDirectory(balances){
 }
 async function showSelected(balances){
  const b=balances.find(x=>x.id===selectedId);
+ $("walletPage").classList.toggle("staff-wallet-selected",!!b);$("walletBackToDirectory").hidden=!b;
  $("staff").replaceChildren();$("staffHistoryDrawer").hidden=!b;$("staffHistoryDrawer").open=false;resetWalletHistory();
  if(!b){$("staff").append(el("p",tr("Select a student above to manage their wallet."),"panel muted"));$("historyContext").textContent=tr("Select a student to view their transactions."); $("history").replaceChildren();historyVersion++;return;}
  const summary=el("section",undefined,"panel selection-summary"),identity=el("div");identity.append(el("span",tr("SELECTED STUDENT"),"eyebrow"),el("h2",b.display_name),el("p","@"+b.username,"muted"));
