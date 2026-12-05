@@ -112,3 +112,48 @@
 }
 :root[data-contrast=high] #adminNav button[aria-current=page],:root[data-contrast=high] .mobile-nav-option[aria-current=page]{outline:2px solid currentColor;outline-offset:-2px}
 :root[data-text-size=larger] .pilot .mobile-menu-items{grid-template-columns:minmax(0,1fr)}
+
+/* V0.9.11.1 — desktop application shell */
+.desktop-brand,.desktop-account,.desktop-breadcrumb{display:none}
+@media(min-width:761px){
+ .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden])){--desktop-rail:248px;max-width:none;width:100%;min-height:100dvh;margin:0;padding:20px clamp(18px,3vw,48px) 40px calc(var(--desktop-rail) + clamp(18px,3vw,48px))}
+ .pilot:has(#dashboard.nav-collapsed:not([hidden]) #adminNav:not([hidden])){--desktop-rail:76px}
+ .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden]))>header{min-height:52px;margin:0 0 20px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+ .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden]))>header>.pilot-brand{display:none}
+ .desktop-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.86rem}
+ .desktop-breadcrumb strong{color:var(--ink)}
+ #dashboard:has(#adminNav:not([hidden])),#dashboard.nav-collapsed:has(#adminNav:not([hidden])){display:block;min-width:0}
+ #dashboard:has(#adminNav:not([hidden])) #adminNav{position:fixed;inset:0 auto 0 0;width:var(--desktop-rail);height:100dvh;max-height:none;z-index:10;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:24px 15px 16px;margin:0;border:0;border-radius:0;background:#112b48;color:#e9f1fa;box-shadow:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+ #adminNav .desktop-brand{display:flex;align-items:center;gap:10px;min-height:46px;margin:0 0 12px;padding:0 3px}
+ .desktop-brand-mark{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:11px;background:#eabf55;color:#112b48;font-size:17px;font-weight:900;font-style:italic}
+ .desktop-brand-word{display:grid;gap:2px;min-width:0}
+ .desktop-brand-word strong{font-size:20px;font-style:italic;letter-spacing:-.05em;color:#fff}
+ .desktop-brand-word small{font-size:8px;letter-spacing:.05em;color:#b3c6d9}
+ #adminNav .nav-label{color:#b3c6d9;margin:0;padding:4px 10px;font-size:10px}
+ #adminNav .nav-collapse{align-self:flex-end;width:34px;min-height:34px;margin:0 0 5px;padding:0;background:#ffffff0b;border:1px solid #ffffff26;color:#d7e4f2;border-radius:8px}
+ #adminNav .nav-group-heading{color:#9fb6cf;font-size:10px;letter-spacing:.09em;margin:16px 10px 3px}
+ #adminNav button.quiet{position:relative;border:0;background:transparent;color:#c7d5e5;min-height:44px;font-size:14px;font-weight:550;padding:10px 12px;gap:12px;box-shadow:none}
+ #adminNav button.quiet:hover{background:#ffffff0d;color:#fff}
+ #adminNav button.quiet[aria-current=page]{background:#ffffff14;color:#fff;box-shadow:inset 3px 0 #eabf55}
+ #adminNav button.quiet[aria-current=page] .nav-icon{color:#eabf55}
+ #adminNav button:focus-visible{outline:2px solid #f4cf75;outline-offset:-2px}
+ #adminNav .desktop-account{display:block;margin-top:auto;padding-top:16px;border-top:1px solid #ffffff24}
+ #adminNav .desktop-account-button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px;background:none;border:0;color:#fff;text-align:left;overflow:hidden}
+ .desktop-account-avatar{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:#314c68;color:white;font-weight:800}
+ .desktop-account-details{display:grid;min-width:0;gap:2px}
+ .desktop-account-details strong,.desktop-account-details small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .desktop-account-details small{color:#b3c6d9;font-size:11px}
+ #dashboard.nav-collapsed #adminNav{padding:16px 10px}
+ #dashboard.nav-collapsed #adminNav .desktop-brand{justify-content:center;padding:0}
+ #dashboard.nav-collapsed #adminNav :is(.desktop-brand-word,.desktop-account-details,.nav-label,.nav-group-heading){display:none}
+ #dashboard.nav-collapsed #adminNav :is(.nav-collapse,.desktop-account-button){align-self:center;justify-content:center}
+ #dashboard.nav-collapsed #adminNav button.quiet{padding:10px 4px;justify-content:center}
+ #dashboard:has(#adminNav:not([hidden]))>section:not([hidden]){margin-top:0;min-width:0}
+ #dashboard:has(#adminNav:not([hidden])) .dashboard-hero{min-height:0;margin:0 0 20px}
+ #dashboard[data-page]:not([data-page=wallet]) .dashboard-hero{background:transparent;color:var(--ink);padding:0;min-height:0;overflow:visible;isolation:auto;justify-content:flex-end}
+ #dashboard[data-page]:not([data-page=wallet]) .dashboard-hero::before,#dashboard[data-page]:not([data-page=wallet]) .dashboard-hero .hero-person,#dashboard[data-page]:not([data-page=wallet]) .dashboard-hero .hero-tag{display:none}
+ #dashboard[data-page]:not([data-page=wallet]) .dashboard-hero .quiet{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+ :root[data-contrast=high] #dashboard:has(#adminNav:not([hidden])) #adminNav,:root[data-palette]:not([data-palette=default]) #dashboard:has(#adminNav:not([hidden])) #adminNav{background:var(--panel);color:var(--ink);border-right:1px solid var(--line)}
+ :root[data-contrast=high] #adminNav :is(button,.nav-group-heading,.nav-label,.desktop-brand-word strong,.desktop-brand-word small,.desktop-account-details small),:root[data-palette]:not([data-palette=default]) #adminNav :is(button,.nav-group-heading,.nav-label,.desktop-brand-word strong,.desktop-brand-word small,.desktop-account-details small){color:var(--ink)}
+ :root[data-contrast=high] #adminNav button.quiet[aria-current=page],:root[data-palette]:not([data-palette=default]) #adminNav button.quiet[aria-current=page]{background:var(--bg);color:var(--cyan);box-shadow:inset 3px 0 var(--cyan)}
+}
