@@ -64,7 +64,7 @@ function selectedCollection(){
  const choice=field.querySelector("input:checked")?.value;
  const pack=mode==="general"?null:wizBookPacks.find(p=>p.id===choice);
  const level=mode==="general"?choice:pack?.id;
- const base=pack?pack.words:wizWords[level];const extra=typeof wizExtraPractice!=="undefined"?wizExtraPractice[level]??[]:[];const list=practiceMode==="word"?base:[...new Map([...(base??[]),...extra].map(e=>[e[0],e])).values()];return {mode,pack,level,list};
+ const base=pack?pack.words:wizWords[level];const extra=typeof wizExtraPractice!=="undefined"?wizExtraPractice[level]??[]:[];const list=practiceMode==="word"?base:[...new Map([...extra,...(base??[])].map(e=>[e[0],e])).values()];return {mode,pack,level,list};
 }
 function syncBookPack(){
  const {mode,pack,level,list}=selectedCollection();
@@ -142,7 +142,7 @@ $("miniExit").onclick=exitMini;
 const practiceCycles=new Map();
 function practiceDraw(pool,key,count){
  const id=(profile?.id??"local")+":"+key,byWord=new Map(pool.map(e=>[e[0],e]));let seen;
- try{seen=JSON.parse(localStorage.getItem("wizplay-cycle:"+id)||"[]");}catch{}
+ try{const stored=localStorage.getItem("wizplay-cycle:"+id);if(stored!==null)seen=JSON.parse(stored);}catch{}
  if(!Array.isArray(seen))seen=practiceCycles.get(id)||[];
  seen=seen.filter(x=>byWord.has(x));const picks=[];
  while(picks.length<Math.min(count,byWord.size)){
