@@ -2,6 +2,17 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.9 — WizPlay Gameplay Update
+
+- Added 275 original supplementary vocabulary and sentence entries across 11 book collections; 500 placements after per-collection deduplication for WizMatch and WizBuilder.
+- Separate local non-repeating cycles for each free practice game and collection.
+- Game-specific animations for typing, tile reveals, memory flips, matching, sentence selection and results; reduced motion retained.
+- Daily server rules and five-letter answer pools unchanged. Browser and content alignment review pending.
+
+## V0.10.8.1–V0.10.8.2 — Wally Containment
+
+- Standardized contextual mascot sizes, replaced fragile float headings and versioned assets. Visual testing pending.
+
 ## V0.10.8 — Wally Comes Alive!
 
 - Expand Wally into student and staff submenus, active games and embedded Academy missions.
