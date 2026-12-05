@@ -2,6 +2,10 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.16 — WizPlay Collection Library
+
+- Responsive centered book picker, larger covers, numbered steps, contextual mascot and game-specific start labels. Browser validation pending.
+
 ## V0.10.12 — Wizard Typography
 
 - Self-host Open Sans as the default font with regular and italic styles, bold uppercase module titles, and readable sentence-case learning content. Retain existing font overrides and accessibility settings. Browser validation pending.
