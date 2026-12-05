@@ -1,0 +1,27 @@
+/* V0.10.20 — user directory and focused account management */
+#usersPage{max-width:1280px;width:100%;margin-inline:auto}
+#usersPage .user-layout{display:block}
+#usersPage .user-directory{padding:18px}
+#usersPage .user-directory>.form{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:end}
+#usersPage .user-directory .field{min-width:0;margin:0}
+#usersPage #userDirectory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-height:none;overflow:visible;gap:10px;padding:0}
+#usersPage .user-choice{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:14px;background:var(--panel);border-radius:14px;align-items:center;min-height:116px}
+#usersPage .student-name{min-width:0;overflow-wrap:anywhere}
+#usersPage .user-choice-meta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#usersPage .user-manage-label{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px;color:var(--cyan);font-weight:700;font-size:.875rem}
+#usersPage .user-choice:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#usersPage .user-metrics .code-stat{padding:12px 15px}
+.pilot #userDetailsDialog{width:min(680px,calc(100% - 24px));max-width:680px;max-height:calc(100dvh - 24px);overflow:auto;padding:18px}
+#userDetailsDialog .user-dialog-head{position:sticky;top:-18px;background:var(--panel);padding:10px 0;z-index:2;border-bottom:1px solid var(--line);margin-bottom:12px}
+#userDetailsClose{min-width:44px;min-height:44px}
+#userDetailsDialog .user-details{display:grid;gap:10px}
+#userDetailsDialog .user-details>.panel{margin:0;min-width:0}
+#userDetailsDialog .user-profile{padding:0;border:0;box-shadow:none}
+#userDetailsDialog .user-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+#userDetailsDialog .user-recovery>.panel{padding:10px 0 0;border:0;box-shadow:none}
+#userDetailsDialog .user-account-controls button{justify-self:start}
+@media(hover:hover) and (pointer:fine){#usersPage .user-choice:hover{border-color:var(--cyan);box-shadow:var(--shadow)}}
+@media(max-width:1000px){#usersPage #userDirectory{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#usersPage .user-directory{padding:12px}#usersPage .user-directory>.form{grid-template-columns:minmax(0,1fr);gap:8px}#usersPage .user-choice{padding:10px;grid-template-columns:32px minmax(0,1fr)}#usersPage .user-choice-meta{font-size:.875rem}#usersPage .user-metrics .code-stat{padding:10px}#userDetailsDialog .user-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:340px){#usersPage #userDirectory{grid-template-columns:minmax(0,1fr)}}
+:root[data-text-size=larger] #usersPage #userDirectory,:root[data-text-size=larger] #usersPage .user-directory>.form{grid-template-columns:minmax(0,1fr)}
