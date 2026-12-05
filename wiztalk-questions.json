@@ -1,602 +1,752 @@
 [
   {
     "category": "Daily Life",
-    "question": "What do you like to do in the morning?"
+    "question": "What do you like to do in the morning?",
+    "translation": "O que você gosta de fazer de manhã?"
   },
   {
     "category": "Daily Life",
-    "question": "What is your favorite day of the week?"
+    "question": "What is your favorite day of the week?",
+    "translation": "Qual é seu dia favorito da semana?"
   },
   {
     "category": "Daily Life",
-    "question": "Do you like rainy days?"
+    "question": "Do you like rainy days?",
+    "translation": "Você gosta de dias chuvosos?"
   },
   {
     "category": "Daily Life",
-    "question": "What makes a day good?"
+    "question": "What makes a day good?",
+    "translation": "O que torna um dia bom?"
   },
   {
     "category": "Daily Life",
-    "question": "What do you do to relax?"
+    "question": "What do you do to relax?",
+    "translation": "O que você faz para relaxar?"
   },
   {
     "category": "Daily Life",
-    "question": "Do you prefer mornings or evenings?"
+    "question": "Do you prefer mornings or evenings?",
+    "translation": "Você prefere manhãs ou noites?"
   },
   {
     "category": "Daily Life",
-    "question": "What is your favorite thing about weekends?"
+    "question": "What is your favorite thing about weekends?",
+    "translation": "O que você mais gosta nos fins de semana?"
   },
   {
     "category": "Daily Life",
-    "question": "What small thing makes you smile?"
+    "question": "What small thing makes you smile?",
+    "translation": "Que pequena coisa faz você sorrir?"
   },
   {
     "category": "Daily Life",
-    "question": "Do you like making plans?"
+    "question": "Do you like making plans?",
+    "translation": "Você gosta de fazer planos?"
   },
   {
     "category": "Daily Life",
-    "question": "What is a good way to start a day?"
+    "question": "What is a good way to start a day?",
+    "translation": "Qual é uma boa maneira de começar o dia?"
   },
   {
     "category": "Food & Drinks",
-    "question": "What is your favorite fruit?"
+    "question": "What is your favorite fruit?",
+    "translation": "Qual é sua fruta favorita?"
   },
   {
     "category": "Food & Drinks",
-    "question": "Do you like spicy food?"
+    "question": "Do you like spicy food?",
+    "translation": "Você gosta de comida apimentada?"
   },
   {
     "category": "Food & Drinks",
-    "question": "What is your favorite snack?"
+    "question": "What is your favorite snack?",
+    "translation": "Qual é seu lanche favorito?"
   },
   {
     "category": "Food & Drinks",
-    "question": "Do you prefer tea or juice?"
+    "question": "Do you prefer tea or juice?",
+    "translation": "Você prefere chá ou suco?"
   },
   {
     "category": "Food & Drinks",
-    "question": "What food would you like to try?"
+    "question": "What food would you like to try?",
+    "translation": "Que comida você gostaria de experimentar?"
   },
   {
     "category": "Food & Drinks",
-    "question": "What makes a great sandwich?"
+    "question": "What makes a great sandwich?",
+    "translation": "O que faz um sanduíche ser ótimo?"
   },
   {
     "category": "Food & Drinks",
-    "question": "Do you like cooking?"
+    "question": "Do you like cooking?",
+    "translation": "Você gosta de cozinhar?"
   },
   {
     "category": "Food & Drinks",
-    "question": "What is your favorite dessert?"
+    "question": "What is your favorite dessert?",
+    "translation": "Qual é sua sobremesa favorita?"
   },
   {
     "category": "Food & Drinks",
-    "question": "Do you prefer sweet or salty snacks?"
+    "question": "Do you prefer sweet or salty snacks?",
+    "translation": "Você prefere lanches doces ou salgados?"
   },
   {
     "category": "Food & Drinks",
-    "question": "What would you put on a pizza?"
+    "question": "What would you put on a pizza?",
+    "translation": "O que você colocaria em uma pizza?"
   },
   {
     "category": "Hobbies",
-    "question": "What do you like to do for fun?"
+    "question": "What do you like to do for fun?",
+    "translation": "O que você gosta de fazer para se divertir?"
   },
   {
     "category": "Hobbies",
-    "question": "Do you like drawing?"
+    "question": "Do you like drawing?",
+    "translation": "Você gosta de desenhar?"
   },
   {
     "category": "Hobbies",
-    "question": "What hobby would you like to learn?"
+    "question": "What hobby would you like to learn?",
+    "translation": "Que hobby você gostaria de aprender?"
   },
   {
     "category": "Hobbies",
-    "question": "Do you enjoy puzzles?"
+    "question": "Do you enjoy puzzles?",
+    "translation": "Você gosta de quebra-cabeças?"
   },
   {
     "category": "Hobbies",
-    "question": "What is a fun indoor activity?"
+    "question": "What is a fun indoor activity?",
+    "translation": "Qual é uma atividade divertida para fazer em ambientes fechados?"
   },
   {
     "category": "Hobbies",
-    "question": "Do you like taking pictures of nature?"
+    "question": "Do you like taking pictures of nature?",
+    "translation": "Você gosta de tirar fotos da natureza?"
   },
   {
     "category": "Hobbies",
-    "question": "What can you make with paper?"
+    "question": "What can you make with paper?",
+    "translation": "O que você consegue fazer com papel?"
   },
   {
     "category": "Hobbies",
-    "question": "Do you prefer reading or drawing?"
+    "question": "Do you prefer reading or drawing?",
+    "translation": "Você prefere ler ou desenhar?"
   },
   {
     "category": "Hobbies",
-    "question": "What is a good hobby for a rainy day?"
+    "question": "What is a good hobby for a rainy day?",
+    "translation": "Qual é um bom hobby para um dia chuvoso?"
   },
   {
     "category": "Hobbies",
-    "question": "What do you enjoy creating?"
+    "question": "What do you enjoy creating?",
+    "translation": "O que você gosta de criar?"
   },
   {
     "category": "Music & Entertainment",
-    "question": "What kind of music do you like?"
+    "question": "What kind of music do you like?",
+    "translation": "De que tipo de música você gosta?"
   },
   {
     "category": "Music & Entertainment",
-    "question": "Do you prefer movies or series?"
+    "question": "Do you prefer movies or series?",
+    "translation": "Você prefere filmes ou séries?"
   },
   {
     "category": "Music & Entertainment",
-    "question": "What makes a movie funny?"
+    "question": "What makes a movie funny?",
+    "translation": "O que torna um filme engraçado?"
   },
   {
     "category": "Music & Entertainment",
-    "question": "Do you like singing?"
+    "question": "Do you like singing?",
+    "translation": "Você gosta de cantar?"
   },
   {
     "category": "Music & Entertainment",
-    "question": "What instrument would you like to play?"
+    "question": "What instrument would you like to play?",
+    "translation": "Que instrumento você gostaria de tocar?"
   },
   {
     "category": "Music & Entertainment",
-    "question": "Do you prefer happy or calm songs?"
+    "question": "Do you prefer happy or calm songs?",
+    "translation": "Você prefere músicas animadas ou tranquilas?"
   },
   {
     "category": "Music & Entertainment",
-    "question": "What makes a good story?"
+    "question": "What makes a good story?",
+    "translation": "O que faz uma boa história?"
   },
   {
     "category": "Music & Entertainment",
-    "question": "Do you enjoy cartoons?"
+    "question": "Do you enjoy cartoons?",
+    "translation": "Você gosta de desenhos animados?"
   },
   {
     "category": "Music & Entertainment",
-    "question": "What movie genre do you like?"
+    "question": "What movie genre do you like?",
+    "translation": "De que gênero de filme você gosta?"
   },
   {
     "category": "Music & Entertainment",
-    "question": "What song makes you want to dance?"
+    "question": "What song makes you want to dance?",
+    "translation": "Que música faz você querer dançar?"
   },
   {
     "category": "Animals & Nature",
-    "question": "What is your favorite animal?"
+    "question": "What is your favorite animal?",
+    "translation": "Qual é seu animal favorito?"
   },
   {
     "category": "Animals & Nature",
-    "question": "Do you prefer cats or dogs?"
+    "question": "Do you prefer cats or dogs?",
+    "translation": "Você prefere gatos ou cachorros?"
   },
   {
     "category": "Animals & Nature",
-    "question": "What animal would you like to see?"
+    "question": "What animal would you like to see?",
+    "translation": "Que animal você gostaria de ver?"
   },
   {
     "category": "Animals & Nature",
-    "question": "What is your favorite season?"
+    "question": "What is your favorite season?",
+    "translation": "Qual é sua estação do ano favorita?"
   },
   {
     "category": "Animals & Nature",
-    "question": "Do you like flowers?"
+    "question": "Do you like flowers?",
+    "translation": "Você gosta de flores?"
   },
   {
     "category": "Animals & Nature",
-    "question": "What makes forests special?"
+    "question": "What makes forests special?",
+    "translation": "O que torna as florestas especiais?"
   },
   {
     "category": "Animals & Nature",
-    "question": "What animal is very clever?"
+    "question": "What animal is very clever?",
+    "translation": "Que animal é muito inteligente?"
   },
   {
     "category": "Animals & Nature",
-    "question": "Do you prefer mountains or beaches?"
+    "question": "Do you prefer mountains or beaches?",
+    "translation": "Você prefere montanhas ou praias?"
   },
   {
     "category": "Animals & Nature",
-    "question": "What is a beautiful thing in nature?"
+    "question": "What is a beautiful thing in nature?",
+    "translation": "O que há de bonito na natureza?"
   },
   {
     "category": "Animals & Nature",
-    "question": "What can we do to help animals?"
+    "question": "What can we do to help animals?",
+    "translation": "O que podemos fazer para ajudar os animais?"
   },
   {
     "category": "Travel & Places",
-    "question": "Would you like to visit a castle?"
+    "question": "Would you like to visit a castle?",
+    "translation": "Você gostaria de visitar um castelo?"
   },
   {
     "category": "Travel & Places",
-    "question": "What kind of place is fun to visit?"
+    "question": "What kind of place is fun to visit?",
+    "translation": "Que tipo de lugar é divertido visitar?"
   },
   {
     "category": "Travel & Places",
-    "question": "Do you prefer a train or a boat?"
+    "question": "Do you prefer a train or a boat?",
+    "translation": "Você prefere trem ou barco?"
   },
   {
     "category": "Travel & Places",
-    "question": "What would you take on an imaginary trip?"
+    "question": "What would you take on an imaginary trip?",
+    "translation": "O que você levaria em uma viagem imaginária?"
   },
   {
     "category": "Travel & Places",
-    "question": "Would you like to explore a museum?"
+    "question": "Would you like to explore a museum?",
+    "translation": "Você gostaria de explorar um museu?"
   },
   {
     "category": "Travel & Places",
-    "question": "What makes a park fun?"
+    "question": "What makes a park fun?",
+    "translation": "O que torna um parque divertido?"
   },
   {
     "category": "Travel & Places",
-    "question": "Would you rather visit a desert or a forest?"
+    "question": "Would you rather visit a desert or a forest?",
+    "translation": "Você preferiria visitar um deserto ou uma floresta?"
   },
   {
     "category": "Travel & Places",
-    "question": "What can you see at an aquarium?"
+    "question": "What can you see at an aquarium?",
+    "translation": "O que você pode ver em um aquário?"
   },
   {
     "category": "Travel & Places",
-    "question": "What is a good activity on a trip?"
+    "question": "What is a good activity on a trip?",
+    "translation": "Qual é uma boa atividade durante uma viagem?"
   },
   {
     "category": "Travel & Places",
-    "question": "Would you like to travel to space?"
+    "question": "Would you like to travel to space?",
+    "translation": "Você gostaria de viajar para o espaço?"
   },
   {
     "category": "Imagination",
-    "question": "If you could fly, what would you do?"
+    "question": "If you could fly, what would you do?",
+    "translation": "Se você pudesse voar, o que faria?"
   },
   {
     "category": "Imagination",
-    "question": "What color would your imaginary dragon be?"
+    "question": "What color would your imaginary dragon be?",
+    "translation": "De que cor seria seu dragão imaginário?"
   },
   {
     "category": "Imagination",
-    "question": "What superpower would you choose?"
+    "question": "What superpower would you choose?",
+    "translation": "Que superpoder você escolheria?"
   },
   {
     "category": "Imagination",
-    "question": "What would a robot helper do?"
+    "question": "What would a robot helper do?",
+    "translation": "O que um robô ajudante faria?"
   },
   {
     "category": "Imagination",
-    "question": "What would you invent?"
+    "question": "What would you invent?",
+    "translation": "O que você inventaria?"
   },
   {
     "category": "Imagination",
-    "question": "What would your dream treehouse look like?"
+    "question": "What would your dream treehouse look like?",
+    "translation": "Como seria sua casa na árvore dos sonhos?"
   },
   {
     "category": "Imagination",
-    "question": "If clouds had flavors, what flavor would you choose?"
+    "question": "If clouds had flavors, what flavor would you choose?",
+    "translation": "Se as nuvens tivessem sabores, qual você escolheria?"
   },
   {
     "category": "Imagination",
-    "question": "What would you name a friendly monster?"
+    "question": "What would you name a friendly monster?",
+    "translation": "Que nome você daria a um monstro amigável?"
   },
   {
     "category": "Imagination",
-    "question": "What would a talking penguin say?"
+    "question": "What would a talking penguin say?",
+    "translation": "O que um pinguim falante diria?"
   },
   {
     "category": "Imagination",
-    "question": "What would you grow in a magic garden?"
+    "question": "What would you grow in a magic garden?",
+    "translation": "O que você cultivaria em um jardim mágico?"
   },
   {
     "category": "This or That",
-    "question": "Books or games?"
+    "question": "Books or games?",
+    "translation": "Livros ou jogos?"
   },
   {
     "category": "This or That",
-    "question": "Chocolate or vanilla?"
+    "question": "Chocolate or vanilla?",
+    "translation": "Chocolate ou baunilha?"
   },
   {
     "category": "This or That",
-    "question": "Sunshine or snow?"
+    "question": "Sunshine or snow?",
+    "translation": "Sol ou neve?"
   },
   {
     "category": "This or That",
-    "question": "Pencils or pens?"
+    "question": "Pencils or pens?",
+    "translation": "Lápis ou canetas?"
   },
   {
     "category": "This or That",
-    "question": "Comedy or adventure?"
+    "question": "Comedy or adventure?",
+    "translation": "Comédia ou aventura?"
   },
   {
     "category": "This or That",
-    "question": "Apples or bananas?"
+    "question": "Apples or bananas?",
+    "translation": "Maçãs ou bananas?"
   },
   {
     "category": "This or That",
-    "question": "Dancing or singing?"
+    "question": "Dancing or singing?",
+    "translation": "Dançar ou cantar?"
   },
   {
     "category": "This or That",
-    "question": "Robots or dragons?"
+    "question": "Robots or dragons?",
+    "translation": "Robôs ou dragões?"
   },
   {
     "category": "This or That",
-    "question": "Swimming or cycling?"
+    "question": "Swimming or cycling?",
+    "translation": "Nadar ou andar de bicicleta?"
   },
   {
     "category": "This or That",
-    "question": "Stars or rainbows?"
+    "question": "Stars or rainbows?",
+    "translation": "Estrelas ou arco-íris?"
   },
   {
     "category": "School & Learning",
-    "question": "What is a fun English word?"
+    "question": "What is a fun English word?",
+    "translation": "Qual é uma palavra divertida em inglês?"
   },
   {
     "category": "School & Learning",
-    "question": "Do you like learning with games?"
+    "question": "Do you like learning with games?",
+    "translation": "Você gosta de aprender com jogos?"
   },
   {
     "category": "School & Learning",
-    "question": "What helps you remember new words?"
+    "question": "What helps you remember new words?",
+    "translation": "O que ajuda você a lembrar palavras novas?"
   },
   {
     "category": "School & Learning",
-    "question": "What is a good way to practice English?"
+    "question": "What is a good way to practice English?",
+    "translation": "Qual é uma boa maneira de praticar inglês?"
   },
   {
     "category": "School & Learning",
-    "question": "Do you prefer reading or listening?"
+    "question": "Do you prefer reading or listening?",
+    "translation": "Você prefere ler ou ouvir?"
   },
   {
     "category": "School & Learning",
-    "question": "What makes a lesson interesting?"
+    "question": "What makes a lesson interesting?",
+    "translation": "O que torna uma aula interessante?"
   },
   {
     "category": "School & Learning",
-    "question": "What English word sounds funny?"
+    "question": "What English word sounds funny?",
+    "translation": "Que palavra em inglês tem um som engraçado?"
   },
   {
     "category": "School & Learning",
-    "question": "Do you like working in pairs?"
+    "question": "Do you like working in pairs?",
+    "translation": "Você gosta de trabalhar em duplas?"
   },
   {
     "category": "School & Learning",
-    "question": "What skill would you like to improve?"
+    "question": "What skill would you like to improve?",
+    "translation": "Que habilidade você gostaria de melhorar?"
   },
   {
     "category": "School & Learning",
-    "question": "What makes a good classroom activity?"
+    "question": "What makes a good classroom activity?",
+    "translation": "O que faz uma boa atividade em sala de aula?"
   },
   {
     "category": "Technology",
-    "question": "What can a helpful robot do?"
+    "question": "What can a helpful robot do?",
+    "translation": "O que um robô útil pode fazer?"
   },
   {
     "category": "Technology",
-    "question": "Do you like digital puzzles?"
+    "question": "Do you like digital puzzles?",
+    "translation": "Você gosta de quebra-cabeças digitais?"
   },
   {
     "category": "Technology",
-    "question": "What makes an app easy to use?"
+    "question": "What makes an app easy to use?",
+    "translation": "O que torna um aplicativo fácil de usar?"
   },
   {
     "category": "Technology",
-    "question": "What can computers help us learn?"
+    "question": "What can computers help us learn?",
+    "translation": "O que os computadores podem nos ajudar a aprender?"
   },
   {
     "category": "Technology",
-    "question": "Would you like to design a game?"
+    "question": "Would you like to design a game?",
+    "translation": "Você gostaria de criar um jogo?"
   },
   {
     "category": "Technology",
-    "question": "What would your imaginary robot look like?"
+    "question": "What would your imaginary robot look like?",
+    "translation": "Como seria seu robô imaginário?"
   },
   {
     "category": "Technology",
-    "question": "Do you prefer typing or writing?"
+    "question": "Do you prefer typing or writing?",
+    "translation": "Você prefere digitar ou escrever à mão?"
   },
   {
     "category": "Technology",
-    "question": "What is a useful invention?"
+    "question": "What is a useful invention?",
+    "translation": "Qual é uma invenção útil?"
   },
   {
     "category": "Technology",
-    "question": "What should a learning app include?"
+    "question": "What should a learning app include?",
+    "translation": "O que um aplicativo de aprendizagem deveria incluir?"
   },
   {
     "category": "Technology",
-    "question": "What can technology do for nature?"
+    "question": "What can technology do for nature?",
+    "translation": "O que a tecnologia pode fazer pela natureza?"
   },
   {
     "category": "Sports & Activities",
-    "question": "What sport looks fun?"
+    "question": "What sport looks fun?",
+    "translation": "Que esporte parece divertido?"
   },
   {
     "category": "Sports & Activities",
-    "question": "Do you like walking?"
+    "question": "Do you like walking?",
+    "translation": "Você gosta de caminhar?"
   },
   {
     "category": "Sports & Activities",
-    "question": "Do you prefer team games or solo games?"
+    "question": "Do you prefer team games or solo games?",
+    "translation": "Você prefere jogos em equipe ou individuais?"
   },
   {
     "category": "Sports & Activities",
-    "question": "What makes a good teammate?"
+    "question": "What makes a good teammate?",
+    "translation": "O que faz um bom companheiro de equipe?"
   },
   {
     "category": "Sports & Activities",
-    "question": "Would you like to try skating?"
+    "question": "Would you like to try skating?",
+    "translation": "Você gostaria de experimentar patinação?"
   },
   {
     "category": "Sports & Activities",
-    "question": "What is a fun outdoor game?"
+    "question": "What is a fun outdoor game?",
+    "translation": "Qual é um jogo divertido ao ar livre?"
   },
   {
     "category": "Sports & Activities",
-    "question": "Do you enjoy dancing?"
+    "question": "Do you enjoy dancing?",
+    "translation": "Você gosta de dançar?"
   },
   {
     "category": "Sports & Activities",
-    "question": "What makes a game fair?"
+    "question": "What makes a game fair?",
+    "translation": "O que torna um jogo justo?"
   },
   {
     "category": "Sports & Activities",
-    "question": "Would you rather swim or run?"
+    "question": "Would you rather swim or run?",
+    "translation": "Você preferiria nadar ou correr?"
   },
   {
     "category": "Sports & Activities",
-    "question": "What activity gives you energy?"
+    "question": "What activity gives you energy?",
+    "translation": "Que atividade dá energia a você?"
   },
   {
     "category": "Culture & Celebrations",
-    "question": "What makes a celebration fun?"
+    "question": "What makes a celebration fun?",
+    "translation": "O que torna uma comemoração divertida?"
   },
   {
     "category": "Culture & Celebrations",
-    "question": "Do you like colorful decorations?"
+    "question": "Do you like colorful decorations?",
+    "translation": "Você gosta de decorações coloridas?"
   },
   {
     "category": "Culture & Celebrations",
-    "question": "What food is good for a party?"
+    "question": "What food is good for a party?",
+    "translation": "Que comida é boa para uma festa?"
   },
   {
     "category": "Culture & Celebrations",
-    "question": "What is a fun party game?"
+    "question": "What is a fun party game?",
+    "translation": "Qual é uma brincadeira divertida para festas?"
   },
   {
     "category": "Culture & Celebrations",
-    "question": "Do you enjoy fireworks in stories?"
+    "question": "Do you enjoy fireworks in stories?",
+    "translation": "Você gosta de fogos de artifício em histórias?"
   },
   {
     "category": "Culture & Celebrations",
-    "question": "What would you put on a greeting card?"
+    "question": "What would you put on a greeting card?",
+    "translation": "O que você colocaria em um cartão comemorativo?"
   },
   {
     "category": "Culture & Celebrations",
-    "question": "What makes a gift special?"
+    "question": "What makes a gift special?",
+    "translation": "O que torna um presente especial?"
   },
   {
     "category": "Culture & Celebrations",
-    "question": "Do you prefer music or games at a party?"
+    "question": "Do you prefer music or games at a party?",
+    "translation": "Você prefere música ou jogos em uma festa?"
   },
   {
     "category": "Culture & Celebrations",
-    "question": "What would a festival of colors look like?"
+    "question": "What would a festival of colors look like?",
+    "translation": "Como seria um festival de cores?"
   },
   {
     "category": "Culture & Celebrations",
-    "question": "What is a nice way to celebrate success?"
+    "question": "What is a nice way to celebrate success?",
+    "translation": "Qual é uma maneira legal de comemorar uma conquista?"
   },
   {
     "category": "Goals & Dreams",
-    "question": "What new skill would you like to learn?"
+    "question": "What new skill would you like to learn?",
+    "translation": "Que habilidade nova você gostaria de aprender?"
   },
   {
     "category": "Goals & Dreams",
-    "question": "What would you like to create?"
+    "question": "What would you like to create?",
+    "translation": "O que você gostaria de criar?"
   },
   {
     "category": "Goals & Dreams",
-    "question": "What makes you feel proud of your work?"
+    "question": "What makes you feel proud of your work?",
+    "translation": "O que faz você sentir orgulho do seu trabalho?"
   },
   {
     "category": "Goals & Dreams",
-    "question": "What is a small goal you can imagine?"
+    "question": "What is a small goal you can imagine?",
+    "translation": "Qual é uma pequena meta que você consegue imaginar?"
   },
   {
     "category": "Goals & Dreams",
-    "question": "What helps you keep trying?"
+    "question": "What helps you keep trying?",
+    "translation": "O que ajuda você a continuar tentando?"
   },
   {
     "category": "Goals & Dreams",
-    "question": "What would you like to understand better?"
+    "question": "What would you like to understand better?",
+    "translation": "O que você gostaria de entender melhor?"
   },
   {
     "category": "Goals & Dreams",
-    "question": "What would you build if you had unlimited blocks?"
+    "question": "What would you build if you had unlimited blocks?",
+    "translation": "O que você construiria se tivesse blocos ilimitados?"
   },
   {
     "category": "Goals & Dreams",
-    "question": "What makes learning rewarding?"
+    "question": "What makes learning rewarding?",
+    "translation": "O que torna o aprendizado gratificante?"
   },
   {
     "category": "Goals & Dreams",
-    "question": "What is something worth practicing?"
+    "question": "What is something worth practicing?",
+    "translation": "O que vale a pena praticar?"
   },
   {
     "category": "Goals & Dreams",
-    "question": "What would your dream library look like?"
+    "question": "What would your dream library look like?",
+    "translation": "Como seria sua biblioteca dos sonhos?"
   },
   {
     "category": "Opinions",
-    "question": "What makes a good friend?"
+    "question": "What makes a good friend?",
+    "translation": "O que faz um bom amigo?"
   },
   {
     "category": "Opinions",
-    "question": "Is kindness important?"
+    "question": "Is kindness important?",
+    "translation": "A gentileza é importante?"
   },
   {
     "category": "Opinions",
-    "question": "Are puzzles fun?"
+    "question": "Are puzzles fun?",
+    "translation": "Quebra-cabeças são divertidos?"
   },
   {
     "category": "Opinions",
-    "question": "Should everyone try a new hobby?"
+    "question": "Should everyone try a new hobby?",
+    "translation": "Todo mundo deveria experimentar um hobby novo?"
   },
   {
     "category": "Opinions",
-    "question": "What makes a story exciting?"
+    "question": "What makes a story exciting?",
+    "translation": "O que torna uma história empolgante?"
   },
   {
     "category": "Opinions",
-    "question": "Is it good to learn another language?"
+    "question": "Is it good to learn another language?",
+    "translation": "É bom aprender outro idioma?"
   },
   {
     "category": "Opinions",
-    "question": "What makes a game enjoyable?"
+    "question": "What makes a game enjoyable?",
+    "translation": "O que torna um jogo agradável?"
   },
   {
     "category": "Opinions",
-    "question": "Is teamwork useful?"
+    "question": "Is teamwork useful?",
+    "translation": "O trabalho em equipe é útil?"
   },
   {
     "category": "Opinions",
-    "question": "Why is it important to listen?"
+    "question": "Why is it important to listen?",
+    "translation": "Por que é importante ouvir?"
   },
   {
     "category": "Opinions",
-    "question": "What makes a good idea?"
+    "question": "What makes a good idea?",
+    "translation": "O que faz uma boa ideia?"
   },
   {
     "category": "Fun & Random",
-    "question": "What is the funniest animal sound?"
+    "question": "What is the funniest animal sound?",
+    "translation": "Qual é o som de animal mais engraçado?"
   },
   {
     "category": "Fun & Random",
-    "question": "What would you name a blue planet?"
+    "question": "What would you name a blue planet?",
+    "translation": "Que nome você daria a um planeta azul?"
   },
   {
     "category": "Fun & Random",
-    "question": "What is a funny name for a sandwich?"
+    "question": "What is a funny name for a sandwich?",
+    "translation": "Qual seria um nome engraçado para um sanduíche?"
   },
   {
     "category": "Fun & Random",
-    "question": "What would a cat wear to a party?"
+    "question": "What would a cat wear to a party?",
+    "translation": "O que um gato vestiria para uma festa?"
   },
   {
     "category": "Fun & Random",
-    "question": "What color makes you happy?"
+    "question": "What color makes you happy?",
+    "translation": "Que cor deixa você feliz?"
   },
   {
     "category": "Fun & Random",
-    "question": "What is a silly dance move?"
+    "question": "What is a silly dance move?",
+    "translation": "Qual é um passo de dança engraçado?"
   },
   {
     "category": "Fun & Random",
-    "question": "What would a tiny dinosaur eat?"
+    "question": "What would a tiny dinosaur eat?",
+    "translation": "O que um dinossauro pequenino comeria?"
   },
   {
     "category": "Fun & Random",
-    "question": "What shape would your imaginary house be?"
+    "question": "What shape would your imaginary house be?",
+    "translation": "Qual seria o formato de sua casa imaginária?"
   },
   {
     "category": "Fun & Random",
-    "question": "What would you call a flying bicycle?"
+    "question": "What would you call a flying bicycle?",
+    "translation": "Como você chamaria uma bicicleta voadora?"
   },
   {
     "category": "Fun & Random",
-    "question": "What is a fun word to say?"
+    "question": "What is a fun word to say?",
+    "translation": "Qual é uma palavra divertida de falar?"
   }
 ]
