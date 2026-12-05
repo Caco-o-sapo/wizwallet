@@ -52,5 +52,5 @@ function appendBookOverview(host){
  const b=findBook(profile?.current_book),card=el("section",undefined,"panel overview-tile book-overview"),button=el("button",b?"Change my book":"Choose my book","quiet");
  const label=el("p",b?b.label+" · My current book":"Choose your current book","muted");label.id="walletBookLabel";
  button.type="button";button.onclick=openBookProfile;
- card.append(el("h2","My book"),label,ptGuide("Escolha ou atualize seu livro atual."),button);host.append(card);
+ const mark=el("span","▤","home-shortcut-icon");mark.setAttribute("aria-hidden","true");card.append(mark,el("h2","My book"),label,ptGuide("Escolha ou atualize seu livro atual."),button);host.append(card);
 }
