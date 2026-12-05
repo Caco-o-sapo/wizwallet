@@ -1,7 +1,7 @@
 "use strict";
 const storeCategories={stationery:["Stationery","Papelaria"],accessories:["Accessories","Acessórios"],toys:["Toys","Brinquedos"],other:["Other","Outros"]};
 const storeIcons={notebook:["Caderno","M6 3h14v18H6z M3 7h6 M3 12h6 M3 17h6 M12 8h4 M12 12h4"],pencil:["Lápis","M4 16L16 4l4 4L8 20l-5 1z M13 7l4 4"],bottle:["Garrafa","M9 3h6v5l3 4v8H6v-8l3-4z M9 6h6 M6 14h12"],keychain:["Chaveiro","M15 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12 M10 13l-7 7 3 1 2-2 2 1 3-4"],gift:["Presente","M3 8h18v5H3z M5 13h14v8H5z M12 8v13 M12 8C2 8 7 0 12 8 M12 8c10 0 5-8 0 0"],toy:["Brinquedo","M8 8h8l4 5 1 5-3 2-4-4h-4l-4 4-3-2 1-5z M8 10v5 M5.5 12.5h5 M16 12h.1 M18 14h.1"],bag:["Bolsa","M4 8h16l1 13H3z M8 8V6a4 4 0 0 1 8 0v2"],star:["Estrela","M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"]};
-const storeReasons={restock:"Reposição",count:"Conferência física",damage:"Avaria / perda",manual_sale:"Venda manual já registrada",other:"Outro ajuste"};
+const storeReasons={checkout:"Venda pelo catálogo",reversal:"Estorno com devolução",restock:"Reposição",count:"Conferência física",damage:"Avaria / perda",manual_sale:"Venda manual já registrada",other:"Outro ajuste"};
 let storeRows=[],storeFilter="all",storePageNumber=1,storeVersion=0,storeDraftId=null,storeView="browse",storeFavorites=new Set(),storeBalance=null,storeWishReady=false;
 const storeStaff=()=>["admin","cashier"].includes(profile?.role);
 const storeAllowed=()=>storeStaff()||profile?.role==="student";
@@ -16,7 +16,7 @@ function renderStore(){
  $("storeHeading").textContent=staff?"Produtos da lojinha":storeView==="wishlist"?"My wishlist":"Explore the store";
  $("storeSearchLabel").textContent=storeText("Find a product","Buscar produto");
  $("storeRefresh").textContent=storeText("Refresh","Atualizar");$("storeNew").hidden=!staff;
- $("storeNotice").textContent=storeText("Browse only. Purchases happen in person; items are not reserved.","Ajustes de estoque ainda não alteram o saldo dos alunos. Compras manuais e baixa de estoque são operações separadas.");
+ $("storeNotice").textContent=storeText("Browse only. Purchases happen in person; items are not reserved.","Registre vendas pelo catálogo na carteira do aluno. Compras manuais e ajustes de estoque continuam separados.");
  const metrics=$("storeMetrics");metrics.replaceChildren();renderWishSummary();
  for(const [label,value] of (staff?[["Produtos",storeRows.length],["Unidades em estoque",storeRows.reduce((n,p)=>n+p.stock,0)],["Esgotados",storeRows.filter(p=>p.stock===0).length]]:[["Available balance",storeBalance===null?"—":money(storeBalance)],["Saved products",storeWishReady?storeRows.filter(p=>storeFavorites.has(p.id)).length:"—"]])){const card=el("div",undefined,"panel store-metric");card.append(el("small",label),el("strong",String(value)));metrics.append(card);}
  const filters=$("storeFilters");filters.replaceChildren();for(const [key,label] of [["all",storeText("All","Todos")],...Object.entries(storeCategories).map(([k,v])=>[k,v[staff?1:0]]),...(staff?[["hidden","Ocultos"]]:[])]){const b=storeButton(label,()=>{if(busy)return;storeFilter=key;storePageNumber=1;renderStore();});b.setAttribute("aria-pressed",String(storeFilter===key));filters.append(b);}

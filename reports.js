@@ -79,7 +79,7 @@ function signedPoints(n){return (n>0?"+":"−")+money(Math.abs(n));}
 function openReversal(row){
  if(busy||profile?.role!=="admin"||!row.student_active||row.reversed||row.reversal_of||!row.id)return;
  if(pending||typeof batchPending!=="undefined"&&batchPending){say(tr("Resolve the pending transaction before making a correction."),"warning");return;}
- reversalTarget=row;
+ reversalTarget=row;const purchase=row.category==="School store purchase";$("reverseStoreNotice").hidden=!purchase;$("reverseStoreCheckLabel").hidden=!purchase;$("reverseStoreCheck").checked=false;$("reverseStoreCheck").required=purchase;
  $("reverseOriginal").textContent=signedPoints(row.amount);$("reverseAmount").textContent=signedPoints(-row.amount);
  $("reverseStudent").textContent=row.student_name+" (@"+row.student_username+")";$("reverseCategory").textContent=tr(row.category);$("reverseDate").textContent=dateText(row.created_at);
  $("reverseReason").value=reversalRetry?.original===row.id?reversalRetry.reason:"";$("reverseFeedback").textContent="";
@@ -91,7 +91,7 @@ $("reversalDialog").addEventListener("cancel",e=>{if(busy)e.preventDefault();});
 $("reversalDialog").addEventListener("close",()=>{reversalTarget=null;$("reverseReason").value="";});
 $("reversalForm").onsubmit=async e=>{
  e.preventDefault();if(busy||profile?.role!=="admin"||!reversalTarget)return;
- const original=reversalTarget.id,reason=$("reverseReason").value.trim();
+ const original=reversalTarget.id,reason=$("reverseReason").value.trim();if(reversalTarget.category==="School store purchase"&&!$("reverseStoreCheck").checked){$("reverseFeedback").textContent="Confirme a conferência da devolução física.";return;}
  if(reason.length<3||reason.length>200){$("reverseFeedback").textContent=tr("Enter a reason between 3 and 200 characters.");return;}
  const request=reversalRetry?.original===original&&reversalRetry.reason===reason?reversalRetry.request:crypto.randomUUID();
  reversalRetry={original,reason,request};busy=true;const who=profile;let completed=false;
