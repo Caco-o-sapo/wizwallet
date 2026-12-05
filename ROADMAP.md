@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.8 — Wally Comes Alive!**
+**Current implementation milestone: V0.10.9 — WizPlay Gameplay Update**
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -117,6 +117,14 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 ### V0.10.8 — Wally Comes Alive!
 
 - Contextual mascot slots in student history, settings, active WizPlay games, staff invitation/history, user directory, group rewards, reports, support and Academy missions. Compact responsive artwork inside existing headings. Finite visibility-triggered greetings, thinking, celebration and gentle motion using existing SVG poses; system/app reduced-motion rules retained. No backend changes. Browser, mobile and game layout regression pending.
+
+### V0.10.8.1–V0.10.8.2 — Mascot sizing
+
+- Standardized contextual slots, bounded SVG dimensions and flex-based headings. Visual regression pending.
+
+### V0.10.9 — WizPlay Gameplay Update
+
+- Added 275 original thematic vocabulary/sentence entries across 11 book collections; 500 distinct placements within collections for matching/building. Supplementary material is not an official lesson glossary. Separate local rotation cycles for each free-practice game and collection. Added game-specific letter, reveal, flip, matching, retry and completion animations, including confirmed daily guesses. Five-letter bank and server daily schedule unchanged. Browser, mobile and pedagogical alignment tests pending.
 
 ## Product decisions and safeguards
 
