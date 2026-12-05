@@ -53,3 +53,33 @@
 :root[data-text-size=larger] .collection-mode strong,:root[data-text-size=larger] .difficulty-grid .play-level strong,:root[data-text-size=larger] .collection-card strong{font-size:17px}
 :root[data-text-size=larger] .collection-mode small,:root[data-text-size=larger] .difficulty-grid .play-level small,:root[data-text-size=larger] .collection-card small{font-size:15px}
 @media(hover:hover){.collection-mode:hover,.collection-card:hover,.difficulty-grid .play-level:hover{border-color:var(--cyan)}}
+
+/* V0.9.15 — two additional practice games */
+.game-library-cover.scramble-cover{background:linear-gradient(125deg,#663a15,#ad7125)}
+.game-library-cover.quiz-cover{background:linear-gradient(125deg,#244774,#416a9c)}
+#playLobby .game-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#miniGame{max-width:850px;margin-inline:auto}
+.mini-arena{display:grid;gap:22px}
+.mini-progress{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mini-progress progress{flex:1;min-width:100px;accent-color:var(--cyan,#087da9);height:12px}
+.mini-progress strong{font-size:.85em;color:var(--muted)}
+#miniQuestion{display:grid;gap:12px;text-align:center}
+.mini-clue{font-size:clamp(17px,2vw,23px);line-height:1.5;padding:16px;background:var(--bg);border-radius:12px;border:1px solid var(--line)}
+.mini-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini-choices:has(.mini-letter-row){grid-template-columns:minmax(0,1fr)}
+.mini-option,.mini-letter{border:1px solid var(--line);color:var(--ink);background:var(--bg);font-weight:750;border-radius:12px;min-height:54px;padding:12px;font-size:1.1em;overflow-wrap:anywhere}
+.mini-option:hover:not(:disabled),.mini-letter:hover:not(:disabled){border-color:var(--cyan);background:var(--panel)}
+.mini-letter-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mini-letter{width:clamp(40px,9vw,60px);height:clamp(48px,10vw,64px);padding:0;font-size:clamp(20px,4vw,28px)}
+.mini-letter:disabled{opacity:.45}
+.mini-option.mini-correct{border:2px solid var(--green);opacity:1}
+.mini-option.mini-incorrect{border:2px solid var(--red);opacity:1}
+.mini-translation{font-weight:750;font-size:1.2em}
+.mini-example{font-style:italic;color:var(--muted)}
+.mini-feedback{min-height:1.5em;text-align:center;font-weight:650}
+.mini-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.mini-actions button{min-height:44px}
+.mini-result-score{font-size:clamp(25px,5vw,38px);font-weight:850;color:var(--cyan)}
+#miniQuestion .wally-result{margin-inline:auto}
+@media(max-width:760px){#playLobby .game-library-grid{grid-template-columns:minmax(0,1fr)}.mini-arena{gap:16px}.mini-letter-row{gap:5px}.mini-actions button{flex:1 1 auto}.mini-clue{padding:12px}}
+:root[data-text-size=larger] .mini-choices{grid-template-columns:minmax(0,1fr)}
