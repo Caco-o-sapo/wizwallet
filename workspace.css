@@ -34,3 +34,8 @@
 :root[data-contrast=high] .wallet-action-switch .workspace-choice[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-2px}
 @media(max-width:480px){.wallet-action-switch .workspace-choice{flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:5px}.wallet-action-switch .workspace-choice small{display:none}}
 :root[data-text-size=larger] .wallet-action-switch{grid-template-columns:minmax(0,1fr)}
+
+/* Bounded directory pages, no nested scrolling lists. */
+.pilot .wallet-workspace .student-results,.pilot #userDirectory,.pilot #batchDirectory{max-height:none;overflow:visible}
+.directory-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:12px;margin-top:10px;border-top:1px solid var(--line)}.directory-pager[hidden]{display:none!important}.directory-pager .quiet{min-height:44px;padding:8px 12px}.directory-pager .muted{font-size:.8em;text-align:center;flex:1 1 90px}.directory-selection-note{font-size:.8em;line-height:1.5;margin-top:10px}
+@media(max-width:480px){.directory-pager .quiet{padding:8px;font-size:.8em}.directory-pager .muted{flex-basis:75px}}
