@@ -475,6 +475,7 @@ const academyRoleDescriptions={teacher:"Exercícios para professores: recompensa
 function resetAcademyHub(){
  academyInstance=null;academyRole=null;
  const root=$("academyEmbedded");
+ if(root._academyCleanup){root._academyCleanup();root._academyCleanup=null;}
  for(const id of ["lessons","tracks","exercise","feedback"])root.querySelector('[data-academy-id="'+id+'"]').replaceChildren();
  root.querySelector('[data-academy-id="lobby"]').hidden=false;root.querySelector('[data-academy-id="practice"]').hidden=true;
 }
