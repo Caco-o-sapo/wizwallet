@@ -1,15 +1,37 @@
 # WizWallet — Roadmap
 
-Private pilot, fictional accounts only. A feature implemented in code is not necessarily verified in a browser or ready for production.
+**Current implementation milestone: V0.10.2 — WizTalk Notifications & Learning Support**
 
-## Implemented
+Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
+
+## Current priorities
+
+| Priority | Work | Status |
+| --- | --- | --- |
+| P0 | WizTalk device enrollment, actual push delivery, notification click, unsubscribe and denied permissions | Pending end-to-end test |
+| P0 | Role authorization and moderation/reporting tests, student isolation, session expiry/revocation, privacy and safeguarding review | Release gate |
+| P0 | Ledger/checkout concurrency, recovery restrictions, backup and restore drill, paper balance reconciliation | Release gate |
+| P1 | Responsive and accessibility regression across all roles, PWA installation and update flow | Pending |
+| P1 | Server-side student directory pagination and search for larger cohorts | Planned |
+| P1 | Review prompt bank exhaustion, archive access and community/notification retention policy | Planned |
+| P2 | Further learning and UX improvements based on pilot feedback | Backlog |
+
+## Release milestones
+
+- **V0.10.2 (implemented):** WizTalk prompt bank, learning support, community interactions and notification infrastructure. Actual device delivery is not yet verified.
+- **V1.0 RC (planned):** school authorization, fictional-account acceptance suite, security and privacy review, recovery validation, backup/restore and paper balance reconciliation.
+- **V1.0 (planned):** launch only after school approval and release gates are satisfied. No real student data before approval.
+
+## Implementation history
+
+### Foundations (V0.1–V0.6a)
 - V0.1–V0.3: wallet, authentication, invite-based enrollment, individual rewards and store purchases.
 - V0.4: user management and administrative audit.
 - V0.5: atomic group rewards, per-student amounts.
 - V0.5.1: encrypted recoverable unused invitations and twelve preset avatars.
 - V0.6a: authenticated own-password change, password visibility, account settings and school-assisted recovery information. Browser testing pending.
 
-## Next
+### V0.6b–V0.9.10.2
 - V0.6b: student-only school-mediated native Supabase recovery: authenticated admin issuance, identity confirmation, audit, rate limits and native redemption implemented in code; issuance remains disabled pending authorized school review of the 900-second native OTP expiry, prior token invalidation, session revocation and end-to-end tests. Never expose service-role keys or a public privileged password-reset endpoint.
 - V0.7: school-wide transaction history and filtered statistics, daily and category breakdowns, pagination, and current circulation; implemented, browser tests pending. Full reversal/reconciliation workflow remains a future task. Legacy demo retired; root redirects to the pilot.
 - V0.8: WizCard, private student ID with local QR, manual card lookup and camera scanning for admin/cashier. Manual lookup validated in pilot; V0.8.1 replaces the mandatory native BarcodeDetector API with a locally bundled QR decoder, with camera permission/error guidance. Camera retest pending. Identification only, not payment authorization.
@@ -42,15 +64,28 @@ Private pilot, fictional accounts only. A feature implemented in code is not nec
 - V0.9.10: WizStore catalog and inventory. Authenticated students see visible products (Portuguese/English names, category, icon, W$ price and stock); active cashier/admin manage catalog, restocks, adjustments and audit. No online checkout or reservations; manual purchases do not change stock automatically yet. Private tables, RPC role checks, row locks and revision guards. Empty catalog by default. SQL rollback checks passed; browser/device and cashier workflow tests pending.
 - V0.9.10.1: student-only private wishlist, saved per account, favorite heart and catalog/wishlist views, current own balance and per-product savings estimate, total for one of each visible saved item (including out-of-stock items). Hidden items are omitted; if republished, previous favorites reappear. No reservation, spending, stock change or staff access to individual wishes. Aggregate demand statistics deferred until school privacy review. SQL rollback tests passed; browser/device and end-to-end verification pending.
 - V0.9.10.2: staff-only catalog checkout in selected student wallet, multi-item cart with revision checks and server-calculated price, atomic debit, stock deduction, sale item snapshots and audit. Same request ID retries safely within session. Admin full reversal restores stock through ledger trigger; confirm actual physical return before reversal. Legacy/manual purchase remains separate and does not update stock. SQL rollback tests passed for multi-item purchase, retry, stock and revision rejection, reversal and student denial. Browser, cashier role and concurrency verification pending.
-- V1.0 RC (planned): school approval, fictional account verification and paper balance reconciliation.
-- Backlog: school-approved report retention policy and restore drill.
-- V1.0: school approval, privacy and safeguarding review, test role isolation and session revocation, verify public signup restrictions, compromised password protection, production readiness, deployment and launch.
 
-- V0.9.11.1 — Desktop Redesign: full-height fixed desktop sidebar with branding, grouped navigation, account footer, breadcrumb header and wallet-only welcome banner. Mobile navigation and existing role checks retained. Authenticated browser/device verification pending.
+### V0.9.11–V0.9.17.2 — Workspace and staff experience
 
-## Decisions
-No real money or transfers. No personal email required for students. Keep credentials and invitation codes private. Only authorized school staff manage accounts; no production data until school approval and security review.
+- V0.9.11–V0.9.11.2: grouped role-specific navigation, collapsible full-height desktop sidebar, account footer, breadcrumb and mobile More menu; follow-up spacing and collapse refinements.
+- V0.9.12: remove pilot banner from the interface without removing pre-release safety requirements.
+- V0.9.13: optional remembered student sessions on compatible personal devices for up to seven days; staff remain limited to private-tab sessions. End-to-end session and revocation tests pending.
+- V0.9.14: device-specific PWA installation guidance and installation shortcuts.
+- V0.9.15–V0.9.15.1: WizPlay expands to WizMatch (English–Portuguese memory pairs) and WizBuilder (reconstruct original English example sentences), with compact book selection. No WizDollar rewards.
+- V0.9.16–V0.9.16.4: staff Academy expanded to 12 lessons, role-specific tracks, guided/quick practice, local progress and integrated in-app course layout. Staff Help Center provides searchable role-aware procedures and practice links. Standalone Academy remains a simulation.
+- V0.9.17: teachers can consult visible products and stock and perform stock-linked catalog checkout. Catalog editing, stock adjustments and manual purchases remain cashier/admin only; reversals admin only. SQL role checks passed; real checkout and browser tests pending.
+- V0.9.17.1: shared compact reward/purchase selector for teachers and administrators.
+- V0.9.17.2: client-side pagination for wallet, batch reward and user directories (eight records per page); search across loaded records and persistent batch selection, with a 50-student batch cap. Server-side pagination remains a scaling task.
 
-- V0.9.11 — Navigation Refresh: grouped collapsible desktop sidebar, role-specific mobile navigation and More menu (including student history and WizCard), compact workspace tabs. Existing page handlers and role gates retained. Browser/device and accessibility regression tests pending.
+### V0.10.0–V0.10.2 — WizTalk
 
-- V0.9.17: teachers may consult visible store products and stock and perform catalog checkout with automatic stock deduction. Catalog administration, manual stock adjustments and manual purchases remain cashier/admin only; reversals admin only. Browser and full end-to-end verification pending.
+- V0.10.0: moderated daily conversation wall for students, teachers and admins. Manual question publishing by teachers/admins; automatic publication at 08:00 São Paulo, admin-controlled, with unused-question selection and preference for topic variety. One answer per participant per day, maximum 300 characters, approval before public visibility, daily pseudonymous aliases, positive reactions, reporting, withdrawal and paginated recent archive. Initial 150 prompts in 15 categories. No wallet rewards.
+- V0.10.0.1: responsive two-column conversation workspace, community feed, improved composer and Portuguese help. All initial prompts translated.
+- V0.10.1: expand to 365 unique prompts across 15 categories, all translated into Brazilian Portuguese (database counts verified). Teacher's Pick for approved answers and personal streak based on consecutive days with approved answers. No competitive ranking.
+- V0.10.2: question-pattern sentence starters, three curated bilingual vocabulary items for each bank question (1,095 total; coverage verified in repository), generic help for manual prompts, per-account/browser unread indicator, device-specific opt-in Web Push settings, service worker notification and deep link, server dispatcher with private subscription storage, protected keys and scheduled delivery. Initialization returned HTTP 200 with no subscribed devices; both Cron jobs confirmed active. Delivery, permissions, cancellation and browser/device acceptance remain unverified. This is an implementation milestone, not a production release.
+
+## Product decisions and safeguards
+
+No real money or transfers. WizDollars remain fictional school reward points. No personal email required for students. Only authorized staff manage accounts. Keep credentials, invitation codes, push subscription endpoints and student information private. No public profiles, private messaging, attachments or monetary rewards in WizTalk. Community answers require staff approval. Notifications are optional, generic and device-specific; actual subscription ownership and cancellation behavior must be tested. The automatic question bank stops when unused prompts are exhausted; do not silently recycle them.
+
+See [README](README.md), [Changelog](CHANGELOG.md), [Security review](SECURITY-REVIEW.md), [Account recovery](ACCOUNT-RECOVERY.md) and [Maintenance](MAINTENANCE.md).
