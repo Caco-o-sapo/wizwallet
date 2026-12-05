@@ -35,3 +35,62 @@
 }
 @media(max-width:760px) and (max-height:650px){#playPage .word-board{max-width:min(210px,calc(100dvh * .30))}}
 :root[data-text-size=larger] #playPage .word-board{max-width:min(260px,100%)}
+
+/* V0.10.16 — collection library, with a centered and bounded workspace. */
+#playPage #practiceSetup{max-width:1060px;margin-inline:auto}
+#playPage #practiceSetup .word-game-top{max-width:none;margin-bottom:14px}
+#practiceSetup .play-feature{border-radius:20px;overflow:visible}
+#practiceSetup .play-feature-body{padding:clamp(14px,3vw,28px)}
+#practiceSetup .picker-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 16px;border-bottom:1px solid var(--line)}
+#practiceSetup .picker-intro>div:first-child{min-width:0}
+#practiceSetup .picker-intro h2{font-weight:800;font-size:1.25rem;margin:4px 0;text-transform:uppercase}
+#practiceSetup .picker-intro p{margin:0}
+#practiceSetup .picker-step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:.875rem;margin-inline-end:5px}
+#practiceSetup .play-pack-picker{display:grid;gap:20px}
+#practiceSetup .play-pack-picker fieldset{margin:0}
+#practiceSetup .play-pack-picker fieldset[hidden]{display:none!important}
+#practiceSetup .collection-mode-grid{gap:10px}
+#practiceSetup .collection-mode{min-height:76px;display:flex;flex-direction:row;align-items:center;gap:10px;padding:13px}
+#practiceSetup .collection-mode>span:last-child{min-width:0}
+#practiceSetup .collection-mode-mark{flex:none}
+#practiceSetup :is(.collection-mode,.collection-card,.play-level):has(input:checked){border:2px solid var(--cyan);box-shadow:0 0 0 2px color-mix(in srgb,var(--cyan) 15%,transparent)}
+#practiceSetup .book-collection-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#practiceSetup .collection-card{flex-direction:row;min-height:116px;align-items:center;gap:14px;padding:12px;border-radius:14px}
+#practiceSetup .collection-cover{width:70px;height:94px;flex:none;border-radius:5px 10px 10px 5px;padding:10px 6px 8px 12px;box-shadow:3px 4px 0 #142e4b20,inset 3px 0 0 #ffffff20}
+#practiceSetup .collection-book-label{font-size:1rem;line-height:1.15}
+#practiceSetup .collection-book-art{font-size:.8125rem}
+#practiceSetup .collection-meta strong{font-size:1rem;font-weight:800}
+#practiceSetup .collection-meta small{font-size:.875rem}
+#practiceSetup .collection-check{width:24px;height:24px;top:8px;right:8px;font-size:.875rem}
+#practiceSetup .picker-confirm{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);align-items:center;gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px}
+#practiceSetup .picker-confirm .collection-summary{border:0;background:none;padding:0;align-items:center}
+#practiceSetup .picker-confirm #playStart{width:100%;margin:0;min-height:48px;gap:12px}
+#practiceSetup .collection-count{white-space:normal;text-align:center}
+#practiceSetup .difficulty-grid .play-level{min-height:95px}
+@media(hover:hover) and (pointer:fine){#practiceSetup :is(.collection-card,.collection-mode,.play-level):hover{transform:translateY(-2px);border-color:var(--cyan)}}
+@media(max-width:760px){
+ #practiceSetup .play-feature-body{padding:13px}
+ #practiceSetup .picker-intro{padding-bottom:12px;gap:8px}
+ #practiceSetup .picker-intro h2{font-size:1.1rem}
+ #practiceSetup .play-pack-picker{gap:14px}
+ #practiceSetup .collection-mode-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #practiceSetup .collection-mode{flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:104px;gap:6px;padding:8px 4px}
+ #practiceSetup .collection-mode strong{font-size:.875rem}
+ #practiceSetup .collection-mode small{font-size:.8125rem}
+ #practiceSetup .book-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #practiceSetup .collection-card{min-height:92px;padding:7px;gap:8px}
+ #practiceSetup .collection-cover{width:46px;height:70px;padding:7px 4px 5px 8px}
+ #practiceSetup .collection-book-label{font-size:.8125rem}
+ #practiceSetup .collection-meta strong{font-size:.9375rem}
+ #practiceSetup .collection-meta small{font-size:.875rem}
+ #practiceSetup .collection-check{width:19px;height:19px;top:3px;right:3px;font-size:.75rem}
+ #practiceSetup .picker-confirm{grid-template-columns:1fr;padding:11px;gap:10px}
+ #practiceSetup .picker-confirm .collection-summary{flex-wrap:wrap}
+ #practiceSetup .difficulty-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #practiceSetup .difficulty-grid .play-level{padding:8px 5px;min-height:105px;overflow-wrap:anywhere}
+}
+@media(max-width:330px){#practiceSetup .collection-card{flex-direction:column;align-items:start}#practiceSetup .collection-mode-grid,#practiceSetup .difficulty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root[data-text-size=larger] #practiceSetup :is(.book-collection-grid,.collection-mode-grid,.difficulty-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+:root[data-text-size=larger] #practiceSetup .picker-confirm{grid-template-columns:1fr}
+@media(prefers-reduced-motion:reduce){#practiceSetup :is(.collection-card,.collection-mode,.play-level){transform:none!important;transition:none!important}}
+:root[data-motion=reduce] #practiceSetup :is(.collection-card,.collection-mode,.play-level){transform:none!important;transition:none!important}
