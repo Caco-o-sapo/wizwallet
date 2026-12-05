@@ -152,3 +152,48 @@
 @media(prefers-reduced-motion:reduce){.game-letter-pop,.game-tile-reveal,.game-card-flip,.game-match-pop,.game-try-again,.game-result-pop{animation:none!important}.memory-card,.sentence-token,.word-key{scale:1!important;transition:none!important}}
 :root[data-motion=reduce] :is(.game-letter-pop,.game-tile-reveal,.game-card-flip,.game-match-pop,.game-try-again,.game-result-pop){animation:none!important}
 :root[data-motion=reduce] :is(.memory-card,.sentence-token,.word-key){scale:1!important;transition:none!important}
+
+/* V0.10.14 — Arena: mobile game grid and compact controls. */
+.daily-quick-actions{display:flex;justify-content:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.daily-quick-actions button{flex:1 1 100px;max-width:200px}
+#dailyHintText{margin:8px 0;line-height:1.5}
+.game-help-details{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.game-help-details summary{cursor:pointer;font-weight:700}
+.game-help-details p{margin-top:8px}
+#dailyFeature .game-library-body{display:grid;gap:8px}
+#dailyFeature .game-library-body>:is(h2,p,.eyebrow){grid-column:1/-1}
+#dailyFeature .game-library-body>button{width:100%;margin:0}
+#dailyFeature .daily-rank-launch{font-weight:700}
+@media(max-width:760px){
+ #playLobby .game-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+ #playLobby #dailyFeature{grid-column:1/-1}
+ #playLobby .game-library-card{min-width:0;margin:0!important;display:flex;flex-direction:column}
+ #playLobby .game-library-cover{min-height:102px;height:auto;padding:11px;gap:6px}
+ #playLobby #dailyFeature .game-library-cover{min-height:116px}
+ #playLobby .game-library-cover>strong{font-size:clamp(17px,4.8vw,25px);overflow-wrap:anywhere;line-height:1.1}
+ #playLobby .game-library-kicker{font-size:.68rem;line-height:1.3;letter-spacing:.025em}
+ #playLobby .game-library-tiles{max-width:100%;gap:3px}
+ #playLobby .game-library-tiles span{min-width:0;font-size:.85rem}
+ #playLobby .sentence-cover-tiles{max-width:100%;flex-wrap:wrap;gap:3px}
+ #playLobby .sentence-cover-tiles span{font-size:.8rem;padding:4px}
+ #playLobby .game-library-body{padding:11px;display:flex;flex-direction:column;gap:6px;flex:1}
+ #playLobby .game-library-body h2{font-size:1rem;line-height:1.3;margin:0}
+ #playLobby .game-library-body p{font-size:.875rem;margin:0;line-height:1.4}
+ #playLobby .game-library-body button{margin-top:auto;min-height:44px;font-size:.875rem;padding:7px;white-space:normal}
+ #playLobby #dailyFeature .game-library-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #playLobby #dailyFeature .game-library-body>button{margin:0}
+ #playPage #playHero{min-height:0;padding:14px}
+ #playPage #playHero h1{font-size:2rem}
+ #playPage .word-layout{gap:9px}
+ #playPage .word-help{padding:10px;gap:8px}
+ #playPage .word-help>.quiet{width:100%;margin:0}
+ #playPage .word-arena{padding:10px 8px}
+ #playPage .word-game-top{margin-bottom:8px}
+ #playPage .word-game-top h1{font-size:1.35rem}
+ #playPage .word-feedback{min-height:0;margin:6px 0}
+ #playPage .word-legend{gap:6px;margin-top:8px}
+ #playPage .mini-arena{padding:12px;gap:10px}
+}
+@media(max-width:300px){#playLobby .game-library-grid{grid-template-columns:1fr}}
+:root[data-text-size=larger] #playLobby .game-library-grid{grid-template-columns:1fr}
+:root[data-text-size=larger] #playLobby #dailyFeature .game-library-body{grid-template-columns:1fr}
