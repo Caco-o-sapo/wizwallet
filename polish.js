@@ -107,7 +107,7 @@ function appendStudentOverview(host){
  shortcut("WizPlay","Practice English","Play now","playTab","Aa","Pratique inglês.");
  shortcut("WizTalk","Today's conversation","Let's talk","talkTab","…","Responda à pergunta do dia.");
  appendWalletTour(grid);
- host.append(grid);
+ host.append(grid);if(typeof wizHomeMotion==="function")wizHomeMotion(grid);
 }
 const prefDefaults={font:"system",size:"normal",spacing:"normal",contrast:false,motion:false,palette:"default"};
 let reading={...prefDefaults};
