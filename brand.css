@@ -81,21 +81,30 @@
 :root[data-text-size=larger] .pilot :is(.wally-play,.store-hero .store-wally,.academy-hub-hero .wally-academy,.wally-module-art){display:block;width:90px;margin-inline:auto}
 :root[data-text-size=larger] .pilot .guide-hero{display:flex;flex-direction:column}
 
-/* Compact mascot anchors for existing headings, not extra panels. */
-.pilot .wally-context{width:clamp(64px,9vw,116px);flex:none;align-self:center}
-.pilot .wally-heading-float{float:right;width:76px;margin:0 0 4px 10px}
-.pilot .wally-game-header{width:80px;flex:none;margin-left:auto}
-.pilot .word-game-top>div:first-child{min-width:0;flex:1}
-.pilot .wally-lesson{width:88px;float:right;margin:0 0 8px 8px}
-.pilot .wally-profile-art{width:64px;order:3;margin-left:auto}
-.pilot .wally-staff-hero{width:clamp(85px,14vw,150px)}
-@media(max-width:600px){.pilot .wally-context,.pilot .wally-heading-float{width:60px}.pilot .wally-game-header{width:58px;margin-left:0}.pilot .word-game-top{gap:6px;flex-wrap:wrap}.pilot .wally-lesson{width:65px}.pilot .wally-staff-hero{width:78px}.pilot .wally-profile-art{width:48px}}
-@media(max-width:340px){.pilot .wally-game-header{width:48px}}
-:root[data-text-size=larger] .pilot .word-game-top{flex-wrap:wrap}
 
-/* V0.10.8.1: bound every new contextual mascot even outside main.pilot. */
-.wally-heading-float[data-wally]{display:block;float:right;width:76px!important;max-width:28%;flex:0 0 76px;margin:0 0 4px 10px;box-sizing:border-box}
-.wally-context[data-wally],.wally-game-header[data-wally],.wally-lesson[data-wally]{max-width:30%;min-width:0;flex-shrink:0}
-.wally-heading-float[data-wally]>.wally-vector,.wally-context[data-wally]>.wally-vector,.wally-game-header[data-wally]>.wally-vector,.wally-lesson[data-wally]>.wally-vector{display:block;width:100%!important;height:auto!important;max-width:100%!important;max-height:120px;aspect-ratio:320/245}
-.page-heading:has(>.wally-heading-float){display:flow-root}
-@media(max-width:600px){.wally-heading-float[data-wally]{width:60px!important;flex-basis:60px}.wally-heading-float[data-wally]>.wally-vector{max-height:48px}}
+/* V0.10.8.2 — shared bounded slots; independent of role and ancestor classes. */
+.wally-heading-layout{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.wally-heading-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.wally-slot{--wally-size:76px;display:block;box-sizing:border-box;inline-size:var(--wally-size)!important;max-inline-size:var(--wally-size)!important;min-inline-size:0;flex:0 0 var(--wally-size)!important;align-self:center;line-height:0;pointer-events:none}
+.wally-slot-sm{--wally-size:76px}
+.wally-slot-game{--wally-size:72px}
+.wally-slot-hero{--wally-size:132px}
+.wally-slot-profile{--wally-size:58px;order:3;margin-left:auto}
+.wally-slot-lesson{--wally-size:80px;margin-left:auto;margin-bottom:8px}
+.wally-slot>.wally-vector{display:block!important;inline-size:100%!important;max-inline-size:100%!important;block-size:auto!important;max-block-size:var(--wally-size)!important;aspect-ratio:320/245}
+.word-game-top:has(>.wally-slot-game){display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px}
+.word-game-top:has(>.wally-slot-game)>div:first-child{min-width:0}
+.staff-help-content .wally-heading-layout{gap:8px}
+.settings-profile-head{flex-wrap:wrap;min-width:0}
+@media(max-width:600px){
+ .wally-slot-sm{--wally-size:56px}
+ .wally-slot-game{--wally-size:52px}
+ .wally-slot-hero{--wally-size:78px}
+ .wally-slot-profile{--wally-size:44px}
+ .wally-slot-lesson{--wally-size:60px}
+ .wally-heading-layout{gap:8px}
+ .word-game-top:has(>.wally-slot-game){gap:6px}
+}
+@media(max-width:340px){.word-game-top:has(>.wally-slot-game){grid-template-columns:minmax(0,1fr) auto}.word-game-top:has(>.wally-slot-game)>button{grid-column:1/-1;justify-self:end}}
+:root[data-text-size=larger] .word-game-top:has(>.wally-slot-game){grid-template-columns:minmax(0,1fr) auto}
+:root[data-text-size=larger] .word-game-top:has(>.wally-slot-game)>button{grid-column:1/-1;justify-self:end}
