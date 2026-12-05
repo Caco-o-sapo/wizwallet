@@ -2,11 +2,16 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.6 — WizWallet in Motion
+
+- Shared lightweight page, dialog, dashboard and onboarding animations, tactile button feedback, card hover and finite mascot greetings.
+- Respect system and app reduced-motion settings. No backend changes or delayed actions. Visual regression testing pending.
+
 ## V0.10.5 — Wally's Guided Tour
 
 - Eight bilingual student onboarding steps covering personalization, rewards, store, English games, community and school ID.
 - Wally throughout the tour, contextual module previews, corrected progress layout and sticky mobile navigation.
-- Keep optional avatar/book choices, skip and replay; allow retry after a save failure. Existing completed tours are not reset. No backend changes; browser and save-flow testing pending.
+- Keep optional avatar/book choices, skip and replay; allow retry after a save failure. Existing completed tours are not reset. Added wallet replay shortcut and a compact six-tile student dashboard. No backend changes; browser and save-flow testing pending.
 
 ## V0.10.4 — WizCard Refresh
 
