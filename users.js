@@ -4,7 +4,7 @@ let userDirectoryPage=1;
 let userRows=[],userSelected=null,userDetailVersion=0;
 const userRoleLabels={student:"Student",teacher:"Teacher",cashier:"Reception",admin:"Administrator"};
 function resetUsers(){
- userDirectoryPage=1;userRows=[];userSelected=null;userDetailVersion++;
+ if($("userDetailsDialog").open)$("userDetailsDialog").close();userDirectoryPage=1;userRows=[];userSelected=null;userDetailVersion++;
  $("userMetrics").replaceChildren();$("userDirectory").replaceChildren();$("userDetails").replaceChildren();
  $("userSearch").value="";$("userRoleFilter").value="all";$("userStatusFilter").value="all";$("userCount").textContent="—";
 }
@@ -14,7 +14,7 @@ function metric(label,value,kind){
 }
 function drawUserMetrics(){
  const active=userRows.filter(u=>u.active),students=userRows.filter(u=>u.role==="student"),staff=userRows.filter(u=>u.role!=="student");
- $("userMetrics").replaceChildren(metric("Total accounts",userRows.length,"total"),metric("Students",students.length,"available"),metric("Staff",staff.length,"total"),metric("Inactive",userRows.length-active.length,"expired"));
+ $("userMetrics").replaceChildren(metric("Total de contas",userRows.length,"total"),metric("Students",students.length,"available"),metric("Equipe",staff.length,"total"),metric("Inactive",userRows.length-active.length,"expired"));
 }
 function userMatch(u){
  const q=fold($("userSearch").value.trim()),r=$("userRoleFilter").value,s=$("userStatusFilter").value;
@@ -22,12 +22,12 @@ function userMatch(u){
 }
 function drawUserDirectory(){
  const rows=userRows.filter(userMatch),host=$("userDirectory");host.replaceChildren();$("userCount").textContent=rows.length+" / "+userRows.length;
- const paged=directoryPage(rows,userDirectoryPage);userDirectoryPage=paged.page;directoryPager($("userDirectoryPager"),paged,n=>{userDirectoryPage=n;drawUserDirectory();});
+ const paged=directoryPage(rows,userDirectoryPage,12);userDirectoryPage=paged.page;directoryPager($("userDirectoryPager"),paged,n=>{userDirectoryPage=n;drawUserDirectory();});
  for(const u of paged.rows){
  const b=el("button",undefined,"user-choice");b.type="button";b.setAttribute("aria-pressed",String(userSelected===u.id));
  const avatar=el("span",u.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name"),meta=el("span",undefined,"user-choice-meta");
- name.append(el("strong",u.display_name),el("small","@"+u.username,"muted"));meta.append(el("span",tr(userRoleLabels[u.role]??u.role),"muted"),el("span",tr(u.active?"Active":"Inactive"),"invite-badge "+(u.active?"available":"expired")));b.append(avatar,name,meta);
- b.onclick=()=>{if(busy)return;userSelected=u.id;drawUserDirectory();drawUserDetails();mobileReveal($("userDetails"));};host.append(b);
+ name.append(el("strong",u.display_name),el("small","@"+u.username,"muted"));meta.append(el("span",tr(userRoleLabels[u.role]??u.role),"muted"),el("span",tr(u.active?"Active":"Inactive"),"invite-badge "+(u.active?"available":"expired")));b.append(avatar,name,meta,el("span","Gerenciar →","user-manage-label"));
+ b.onclick=()=>{if(busy||profile?.role!=="admin"||document.querySelector("dialog[open]"))return;userSelected=u.id;drawUserDetails();$("userDetailsDialog").showModal();};host.append(b);
  }
  if(!rows.length)host.append(el("p",tr("No matching accounts."),"muted"));
 }
@@ -36,7 +36,7 @@ async function fetchUsers(){
  if(profile!==who||who?.role!=="admin")return;
  if(!Array.isArray(rows))throw Error("Unexpected user list");
  userRows=rows;if(!selectedUser())userSelected=null;
- drawUserMetrics();drawUserDirectory();drawUserDetails();
+ drawUserMetrics();drawUserDirectory();if($("userDetailsDialog").open)drawUserDetails();
 }
 async function refreshUsers(){
  if(busy||profile?.role!=="admin")return;busy=true;
@@ -66,11 +66,11 @@ function drawUserDetails(){
  else{
  const toggle=el("button",tr(u.active?"Deactivate account":"Reactivate account"),u.active?"quiet user-danger":"quiet");toggle.type="button";toggle.onclick=()=>updateUser(u,u.display_name,!u.active);controls.append(toggle,el("p",tr("Deactivation blocks WizWallet access without deleting the wallet or history."),"muted"));
  }
- panel.append(controls);host.append(panel);if(u.role==="student")appendRecoveryPanel(host,u,version);
+ panel.append(controls);host.append(panel);if(u.role==="student"){const recovery=el("details",undefined,"panel workspace-disclosure user-recovery");recovery.append(el("summary","Recuperação de senha"));host.append(recovery);recovery.addEventListener("toggle",()=>{if(recovery.open&&recovery.childElementCount===1)appendRecoveryPanel(recovery,u,version);});}
  const history=el("details",undefined,"panel workspace-disclosure spaced"),activity=el("div",undefined,"spaced workspace-records");
  history.append(el("summary",tr(u.role==="student"?"Wallet history":"Transactions recorded")),el("p",tr("Latest 100 transactions"),"muted"),activity);activity.append(el("p",tr("Loading…"),"muted"));
  const auditPanel=el("details",undefined,"panel workspace-disclosure spaced"),audit=el("div",undefined,"spaced workspace-records");auditPanel.append(el("summary",tr("Account changes")),el("p",tr("Latest 100 changes"),"muted"),audit);audit.append(el("p",tr("Loading…"),"muted"));host.append(history,auditPanel);
- loadUserHistory(u,version,activity,audit);
+ let loaded=false;for(const d of [history,auditPanel])d.addEventListener("toggle",()=>{if(d.open&&!loaded){loaded=true;loadUserHistory(u,version,activity,audit);}});
 }
 async function loadUserHistory(u,version,activity,audit){
  const who=profile;
@@ -114,3 +114,7 @@ async function updateUser(u,name,active){
  }catch(e){if(e.status===401)handle(e);else say(tr("Unable to confirm the update. Refresh the account before trying again."),"error");}
  finally{busy=false;}
 }
+
+$("userDetailsClose").onclick=()=>{if(!busy)$("userDetailsDialog").close();};
+$("userDetailsDialog").addEventListener("cancel",e=>{if(busy)e.preventDefault();});
+$("userDetailsDialog").addEventListener("close",()=>{if($("userDetailsDialog").open)return;userDetailVersion++;userSelected=null;$("userDetails").replaceChildren();});
