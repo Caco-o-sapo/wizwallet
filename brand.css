@@ -33,13 +33,50 @@
  .wally-result{width:72px}
 }
 @media(max-width:440px){
- .pilot .wallet-art.wally-login{display:none}
+ .pilot .wallet-art.wally-login{display:block;position:static;width:104px;margin:4px 0 0 auto}
  .pilot .login-hero h2,.pilot .login-hero>p,.pilot .login-hero .hero-footer{max-width:100%}
- .pilot .wally-balance{grid-template-columns:minmax(0,1fr)}
- .wally-balance-art{display:none}
+ .pilot .wally-balance{grid-template-columns:minmax(0,1fr) minmax(64px,84px)}
+ .wally-balance-art{display:block}
  .pilot .wally-play{width:82px}
- .wally-academy.hero-art{display:none}
+ .wally-academy.hero-art{display:block;width:80px}
 }
 :root[data-text-size=larger] .pilot .wally-balance{grid-template-columns:minmax(0,1fr)}
 :root[data-text-size=larger] .wally-balance-art,:root[data-text-size=larger] .wally-play,:root[data-text-size=larger] .wally-login{display:none}
 :root[data-text-size=larger] .pilot .login-hero h2,:root[data-text-size=larger] .pilot .login-hero>p,:root[data-text-size=larger] .pilot .login-hero .hero-footer{max-width:100%}
+
+/* V0.10.3 — mascot presence without overlays or extra navigation. */
+.pilot .wally-module-art{width:clamp(100px,15vw,172px);flex:none;align-self:center;pointer-events:none}
+.pilot .wally-module-copy{min-width:0;flex:1}
+.pilot #talkRoot .talk-hero{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pilot .guide-hero .wally-module-art{width:clamp(80px,10vw,128px)}
+.pilot .guide-hero>div:first-child{flex:1;min-width:0}
+.pilot .academy-hub-hero .wally-academy{display:block;width:clamp(90px,16vw,180px);flex:none}
+.pilot .store-hero .store-wally{display:block}
+.pilot .settings-wally{width:88px;float:right;margin:0 0 8px 10px}
+.pilot .staff-help-content .wally-module-art{width:76px}
+.pilot .wally-talk-empty{width:90px;margin:0 auto 8px}
+@media(max-width:760px){
+ .pilot .wally-module-art{width:92px}
+ .pilot #talkRoot .talk-hero{gap:8px}
+ .pilot .academy-hub-hero{gap:10px}
+ .pilot .academy-hub-hero .wally-academy{width:88px}
+ .pilot .store-hero .store-wally{width:86px}
+ .pilot .guide-hero{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:10px}
+ .pilot .guide-hero .wally-module-art{width:80px;grid-column:2;grid-row:1}
+ .pilot .guide-hero>button{grid-column:1/-1;justify-self:start}
+ .pilot .staff-help-content .wally-module-art{width:64px}
+}
+@media(max-width:440px){
+ .pilot .login-hero{display:grid;grid-template-columns:minmax(0,1fr) 88px;column-gap:8px;align-items:center}
+ .pilot .login-hero .hero-label,.pilot .login-hero h2,.pilot .login-hero>p,.pilot .login-hero .hero-footer{grid-column:1;max-width:100%}
+ .pilot .wallet-art.wally-login{grid-column:2;grid-row:1/5;width:88px;margin:0;align-self:center}
+ .pilot .wally-module-art,.pilot .academy-hub-hero .wally-academy,.pilot .store-hero .store-wally{width:78px}
+ .pilot .settings-wally{width:70px}
+ .pilot .wally-talk-empty{width:72px}
+}
+:root[data-text-size=larger] .pilot .login-hero{display:block}
+:root[data-text-size=larger] .pilot .wallet-art.wally-login{display:block;position:static;width:96px;margin:8px auto}
+:root[data-text-size=larger] .pilot .wally-balance-art{display:block;width:90px;justify-self:center}
+:root[data-text-size=larger] .pilot :is(.play-hero,.store-hero,.academy-hub-hero),:root[data-text-size=larger] .pilot #talkRoot .talk-hero{flex-wrap:wrap}
+:root[data-text-size=larger] .pilot :is(.wally-play,.store-hero .store-wally,.academy-hub-hero .wally-academy,.wally-module-art){display:block;width:90px;margin-inline:auto}
+:root[data-text-size=larger] .pilot .guide-hero{display:flex;flex-direction:column}
