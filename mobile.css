@@ -157,3 +157,20 @@
  :root[data-contrast=high] #adminNav :is(button,.nav-group-heading,.nav-label,.desktop-brand-word strong,.desktop-brand-word small,.desktop-account-details small),:root[data-palette]:not([data-palette=default]) #adminNav :is(button,.nav-group-heading,.nav-label,.desktop-brand-word strong,.desktop-brand-word small,.desktop-account-details small){color:var(--ink)}
  :root[data-contrast=high] #adminNav button.quiet[aria-current=page],:root[data-palette]:not([data-palette=default]) #adminNav button.quiet[aria-current=page]{background:var(--bg);color:var(--cyan);box-shadow:inset 3px 0 var(--cyan)}
 }
+
+/* V0.9.11.2 — desktop spacing and collapse alignment */
+@media(min-width:761px){
+ .pilot:has(#dashboard.nav-collapsed:not([hidden]) #adminNav:not([hidden])){--desktop-rail:84px}
+ #dashboard:has(#adminNav:not([hidden]))[data-page]:not([data-page=wallet])>.dashboard-hero{display:none!important}
+ #dashboard:has(#adminNav:not([hidden]))[data-page=wallet]>.dashboard-hero .hero-right #logout{display:none}
+ #dashboard:has(#adminNav:not([hidden])) #adminNav .nav-collapse{display:grid;place-items:center;width:36px;height:36px;min-height:36px;flex:0 0 36px;padding:0;line-height:1;text-align:center}
+ #adminNav .nav-collapse svg{display:block;width:20px;height:20px;pointer-events:none}
+ #dashboard.nav-collapsed #adminNav .nav-collapse{margin:0 auto 8px;align-self:center}
+ #dashboard.nav-collapsed #adminNav button.quiet{padding:10px 6px}
+ #dashboard.nav-collapsed #adminNav button.quiet .nav-icon{width:24px;height:24px;display:grid;place-items:center}
+ #adminNav .desktop-signout{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;background:transparent;color:inherit;border:0;border-radius:8px;text-align:left}
+ #adminNav .desktop-signout:hover{background:#ffffff18}
+ #adminNav .desktop-signout svg{width:20px;height:20px;flex:none}
+ #dashboard.nav-collapsed #adminNav .desktop-signout{justify-content:center;padding:8px}
+ #dashboard.nav-collapsed #adminNav .desktop-signout span{display:none}
+}
