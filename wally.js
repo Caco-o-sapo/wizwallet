@@ -23,7 +23,13 @@ function createWally(pose="welcome",size=""){
  svg.dataset.wallyPose=pose;
  return svg;
 }
-for(const host of document.querySelectorAll("[data-wally]"))host.replaceChildren(createWally(host.dataset.wally));
+for(const host of document.querySelectorAll("[data-wally]")){
+ const svg=createWally(host.dataset.wally);
+ const sizes={"wally-slot-sm":76,"wally-slot-game":72,"wally-slot-hero":132,"wally-slot-profile":58,"wally-slot-lesson":80};
+ const slot=Object.keys(sizes).find(k=>host.classList.contains(k));
+ if(slot){svg.setAttribute("width",String(sizes[slot]));svg.setAttribute("height",String(Math.round(sizes[slot]*245/320)));}
+ host.replaceChildren(svg);
+}
 
 /* Animate visible mascots once per visit, including dynamically rendered games. */
 const wallyVisible=new WeakMap();
