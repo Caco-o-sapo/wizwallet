@@ -82,3 +82,30 @@
 :root[data-text-size=larger] .talk-layout{grid-template-columns:minmax(0,1fr)}
 :root[data-contrast=high] .talk-prompt-hero{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
 :root[data-contrast=high] .talk-prompt-hero :is(.talk-prompt-meta,.talk-prompt-kicker){color:var(--ink)}
+
+/* Searchable WizTalk question history — V0.10.26 */
+.talk-masthead-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.talk-archive-dialog{width:min(92vw,640px);max-height:88dvh;gap:14px}
+.talk-archive-dialog[open]{display:grid}
+.talk-archive-head{align-items:flex-start}
+.talk-archive-head h2{margin:4px 0}
+.talk-archive-head p{margin:4px 0 0;font-size:.86em}
+.talk-archive-search{display:grid;gap:6px;margin:0}
+.talk-archive-search input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--bg);color:var(--ink);font:inherit}
+.talk-archive-search input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.talk-archive-count{display:block}
+.talk-archive-list{display:grid;gap:8px;max-height:52dvh;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 2px 0}
+.talk-archive-item{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;min-height:72px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.talk-archive-item:hover,.talk-archive-item[aria-pressed=true]{border-color:var(--cyan)}
+.talk-archive-item:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.talk-archive-date,.talk-archive-hint{font-size:.76em;color:var(--muted)}
+.talk-archive-question{line-height:1.45;overflow-wrap:anywhere}
+.talk-archive-empty{display:grid;place-items:center;min-height:120px;padding:20px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+@media(max-width:600px){
+ .talk-masthead{align-items:flex-start;flex-wrap:wrap}
+ .talk-masthead-tools{width:100%;justify-content:flex-start}
+ .talk-masthead-tools>button,.talk-masthead-tools>.talk-popover{flex:1 1 auto}
+ .talk-masthead-tools>button{font-size:.78em;padding-inline:9px}
+ .talk-archive-dialog{width:min(94vw,640px);padding:16px}
+ .talk-archive-list{max-height:56dvh}
+}

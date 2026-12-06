@@ -1,5 +1,11 @@
 # Changelog
 
+## V0.10.26 — WizTalk Question History
+
+- Replace the hard-to-use archive dropdown with a searchable history dialog showing previous questions as selectable cards, including their dates.
+- Add a clear return-to-today action when viewing an archived question. Preserve existing answers, pagination, moderation, notifications, role rules and the current archive RPC; no database changes.
+- JavaScript syntax and structural checks passed. Real desktop/mobile browser interaction testing remains pending.
+
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
 ## V0.10.25 — Sidebar Avatar
