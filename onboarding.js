@@ -63,7 +63,7 @@ function renderTour(){
  $("onboardingSkip").textContent=tourMode==="quick"?"Skip intro":"Skip tour";
  $("onboardingNext").textContent=tourStep===steps.length-1?(tourMode==="quick"?"Let’s go!":"Open my wallet"):"Continue →";
  $("onboardingNext").disabled=tourWorking;$("onboardingSkip").disabled=tourWorking;
- $("onboardingFeedback").textContent="";help();$("onboardingPT").hidden=false;if(typeof wizTourMotion==="function"&&$( "onboardingDialog").open)wizTourMotion();
+ $("onboardingFeedback").textContent="";help();if(typeof wizTourMotion==="function"&&$( "onboardingDialog").open)wizTourMotion();
 }
 function gridFocus(id){for(const b of $("onboardingExtra").querySelectorAll("[data-avatar]"))if(b.dataset.avatar===id){b.focus();break;}}
 function openTour(){
