@@ -25,7 +25,7 @@ function drawUserDirectory(){
  const paged=directoryPage(rows,userDirectoryPage,12);userDirectoryPage=paged.page;directoryPager($("userDirectoryPager"),paged,n=>{userDirectoryPage=n;drawUserDirectory();});
  for(const u of paged.rows){
  const b=el("button",undefined,"user-choice");b.type="button";b.setAttribute("aria-pressed",String(userSelected===u.id));
- const avatar=el("span",u.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name"),meta=el("span",undefined,"user-choice-meta");
+ const avatar=createUserAvatar(u,"student-avatar"),name=el("span",undefined,"student-name"),meta=el("span",undefined,"user-choice-meta");
  name.append(el("strong",u.display_name),el("small","@"+u.username,"muted"));meta.append(el("span",tr(userRoleLabels[u.role]??u.role),"muted"),el("span",tr(u.active?"Active":"Inactive"),"invite-badge "+(u.active?"available":"expired")));b.append(avatar,name,meta,el("span","Gerenciar →","user-manage-label"));
  b.onclick=()=>{if(busy||profile?.role!=="admin"||document.querySelector("dialog[open]"))return;userSelected=u.id;drawUserDetails();$("userDetailsDialog").showModal();};host.append(b);
  }
@@ -35,7 +35,8 @@ async function fetchUsers(){
  const who=profile;const rows=await api("/rest/v1/rpc/wiz_list_users","POST",{});
  if(profile!==who||who?.role!=="admin")return;
  if(!Array.isArray(rows))throw Error("Unexpected user list");
- userRows=rows;if(!selectedUser())userSelected=null;
+ userRows=await attachUserAvatars(rows);if(profile!==who||who?.role!=="admin")return;
+ if(!selectedUser())userSelected=null;
  drawUserMetrics();drawUserDirectory();if($("userDetailsDialog").open)drawUserDetails();
 }
 async function refreshUsers(){
@@ -49,7 +50,7 @@ function drawUserDetails(){
  const host=$("userDetails"),u=selectedUser(),version=++userDetailVersion;
  host.replaceChildren();
  if(!u){const panel=el("section",undefined,"panel");panel.append(el("h2",tr("Account details")),el("p",tr("Select a user from the directory."),"sub"));host.append(panel);return;}
- const panel=el("section",undefined,"panel user-profile"),banner=el("div",undefined,"user-profile-banner"),avatar=el("span",u.display_name.slice(0,1).toUpperCase(),"user-large-avatar"),identity=el("div",undefined,"user-identity");
+ const panel=el("section",undefined,"panel user-profile"),banner=el("div",undefined,"user-profile-banner"),avatar=createUserAvatar(u,"user-large-avatar"),identity=el("div",undefined,"user-identity");
  identity.append(el("span",tr(userRoleLabels[u.role]??u.role),"hero-label"),el("h2",u.display_name),el("p","@"+u.username,"muted"));banner.append(avatar,identity);panel.append(banner);
  const facts=el("div",undefined,"user-facts");
  for(const [key,value] of [["Status",u.active?"Active":"Inactive"],["Created",dateText(u.created_at)],["Wallet balance",u.role==="student"?money(u.balance):"Not applicable"]]){
@@ -125,7 +126,7 @@ async function updateUser(u,name,active){
  if(!ok)return;
  const result=await api("/rest/v1/rpc/wiz_update_user","POST",{p_id:u.id,p_name:name,p_active:active,p_expected_name:u.display_name,p_expected_active:u.active});
  if(result!==true)throw Error("Unconfirmed update");
- if(profile.id===u.id){profile.display_name=name;$("greeting").textContent=(staffPortuguese?"Olá, ":"Hello, ")+name+"!";}
+ if(profile.id===u.id){profile.display_name=name;renderOwnAvatar();$("greeting").textContent=(staffPortuguese?"Olá, ":"Hello, ")+name+"!";}
  try{await fetchUsers();say(tr("Account updated successfully."),"success");}
  catch{say(tr("Update confirmed. Refresh the user list to see the changes."),"warning");}
  }catch(e){if(e.status===401)handle(e);else say(tr("Unable to confirm the update. Refresh the account before trying again."),"error");}

@@ -2,6 +2,12 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.24 — Profile Avatars
+
+- Load each account's saved avatar through the authenticated `wiz_profiles` read policy and reuse it in the dashboard, settings profile, user directory, account details, student wallet directory, selected-wallet summary, group rewards and store checkout.
+- Keep initials/WizWallet fallback when no avatar is selected. The WizCard continues using the same saved avatar; anonymous daily rankings and WizTalk aliases remain unchanged.
+- No database schema, role, or permission changes.
+
 ## V0.10.23 — Academy Focus
 
 - Replace stacked simulation panels with focused activity states, explicit phase indicators, compact wallet context and in-place completion. Keep the desktop lesson rail, add a mobile lesson chooser and contextual help with a wide-screen sidebar or responsive modal/sheet. Keep restart/help and the next-lesson action near the exercise; step-specific controls remain in the active panel.

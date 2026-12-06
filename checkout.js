@@ -19,7 +19,9 @@ function checkoutItemsPayload(){return [...checkoutCart.values()].map(x=>({id:x.
 function checkoutRender(){
  if(!checkoutStudent)return;
  const locked=!!pending?.checkout;
- $("checkoutStudent").replaceChildren(el("strong",checkoutStudent.display_name),el("span","Saldo consultado: "+money(checkoutStudent.balance),"muted"));
+ const identity=el("div",undefined,"checkout-student-identity"),copy=el("div",undefined,"checkout-student-copy");
+ copy.append(el("strong",checkoutStudent.display_name),el("span","Saldo consultado: "+money(checkoutStudent.balance),"muted"));
+ identity.append(createUserAvatar(checkoutStudent,"student-avatar"),copy);$("checkoutStudent").replaceChildren(identity);
  $("checkoutPicker").hidden=checkoutReview||locked;$("checkoutBack").hidden=!checkoutReview||locked;
  $("checkoutProducts").replaceChildren();
  if(!checkoutReview&&!locked){

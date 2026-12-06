@@ -5,10 +5,36 @@ const avatars=[
  ["planet","🪐","Planet","#ede9fe"],["robot","🤖","Robot","#cffafe"],["frog","🐸","Frog","#dcfce7"],["penguin","🐧","Penguin","#e0f2fe"]
 ];
 let avatarChoice=null;
+function createUserAvatar(user,className="student-avatar"){
+ const selected=avatars.find(a=>a[0]===user?.avatar),name=String(user?.display_name??"").trim();
+ const node=el("span",selected?selected[1]:(name?name.slice(0,1).toUpperCase():"W$"),className);
+ node.setAttribute("aria-hidden","true");
+ if(selected){node.style.background=selected[3];node.dataset.avatar=selected[0];}
+ return node;
+}
+async function attachUserAvatars(rows){
+ const list=Array.isArray(rows)?rows:[],who=profile;
+ try{
+  const profiles=await api("/rest/v1/wiz_profiles?select=id,avatar");
+  if(profile!==who)return list;
+  if(!Array.isArray(profiles))throw Error("Invalid avatar response");
+  const byId=new Map(profiles.map(item=>[item.id,item.avatar??null]));
+  if(who?.id&&byId.has(who.id))who.avatar=byId.get(who.id);
+  return list.map(item=>({...item,avatar:byId.has(item.id)?byId.get(item.id):(item.avatar??null)}));
+ }catch(e){
+  if(e.status===401)throw e;
+  return list.map(item=>({...item,avatar:item.avatar??(item.id===who?.id?who.avatar??null:null)}));
+ }
+}
 function renderOwnAvatar(){
  const a=avatars.find(a=>a[0]===profile?.avatar),b=$("avatarButton");
  b.textContent=a?a[1]:"W$";b.style.background=a?a[3]:"";b.setAttribute("aria-label",tr(a?"Change your avatar":"Choose your avatar"));
  $("avatarLink").textContent=tr(a?"Change avatar":"Choose your avatar ✦");
+ const settingsAvatar=$("settingsAvatar");
+ if(settingsAvatar){settingsAvatar.textContent=a?a[1]:"W$";settingsAvatar.style.background=a?a[3]:"";}
+ const name=$("settingsName"),username=$("settingsUsername");
+ if(name)name.textContent=profile?.display_name??"";
+ if(username)username.textContent=profile?.username?"@"+profile.username:"";
 }
 function resetPersonalization(){
  avatarChoice=null;$("avatarOptions").replaceChildren();$("avatarFeedback").textContent="";$("revealedCode").textContent="";$("revealFeedback").textContent="";

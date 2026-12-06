@@ -78,8 +78,11 @@ async function signOut(){if(rememberMode==="device"&&session&&getExpiry(session.
 $("logout").onclick=async()=>{if(busy)return;await signOut();say(tr("Signed out."),"success");};
 async function load(){
  const current=profile;if(!current)return;
- const balances=await api("/rest/v1/wiz_balances?select=id,display_name,username,balance&order=display_name.asc");
+ let balances=await api("/rest/v1/wiz_balances?select=id,display_name,username,balance&order=display_name.asc");
  if(profile!==current)return;
+ balances=await attachUserAvatars(balances);
+ if(profile!==current)return;
+ renderOwnAvatar();
  $("wallet").replaceChildren();$("staff").replaceChildren();
  if(profile.role==="student"){
  const card=el("section",undefined,"panel balance wally-balance"),b=balances.find(b=>b.id===profile.id);const copy=el("div",undefined,"wally-balance-copy");
@@ -111,7 +114,7 @@ function renderDirectory(balances){
  const paged=directoryPage(found,page);page=paged.page;directoryPager(pager,paged,n=>{page=n;draw();});
  for(const b of paged.rows){
  const button=el("button",undefined,"student-option");button.type="button";button.setAttribute("aria-pressed",String(selectedId===b.id));
- const avatar=el("span",b.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name");
+ const avatar=createUserAvatar(b,"student-avatar"),name=el("span",undefined,"student-name");
  name.append(el("strong",b.display_name),el("small","@"+b.username,"muted"));
  button.append(avatar,name,el("strong",money(b.balance),"student-money"),el("span","Abrir carteira →","wallet-open-label"));
  button.onclick=async()=>{if(busy)return;if(pending&&pending.payload.p_student!==b.id){say(tr("Resolve the pending transaction before switching students."),"warning");return;}selectedId=b.id;draw();try{const task=showSelected(balances);mobileReveal($("staff"));await task;}catch(e){handle(e);}};
@@ -125,7 +128,9 @@ async function showSelected(balances){
  $("walletPage").classList.toggle("staff-wallet-selected",!!b);$("walletBackToDirectory").hidden=!b;
  $("staff").replaceChildren();$("staffHistoryDrawer").hidden=!b;$("staffHistoryDrawer").open=false;resetWalletHistory();
  if(!b){$("staff").append(el("p",tr("Select a student above to manage their wallet."),"panel muted"));$("historyContext").textContent=tr("Select a student to view their transactions."); $("history").replaceChildren();historyVersion++;return;}
- const summary=el("section",undefined,"panel selection-summary"),identity=el("div");identity.append(el("span",tr("SELECTED STUDENT"),"eyebrow"),el("h2",b.display_name),el("p","@"+b.username,"muted"));
+ const summary=el("section",undefined,"panel selection-summary"),identity=el("div",undefined,"selected-student-identity"),copy=el("div");
+ copy.append(el("span",tr("SELECTED STUDENT"),"eyebrow"),el("h2",b.display_name),el("p","@"+b.username,"muted"));
+ identity.append(createUserAvatar(b,"user-large-avatar"),copy);
  const balance=el("div",undefined,"selected-balance");balance.append(el("span",tr("Available balance"),"muted"),el("div",money(b.balance),"metric"));
  summary.append(identity,balance);$("staff").append(summary);
  const actions=el("div",undefined,"action-grid spaced");

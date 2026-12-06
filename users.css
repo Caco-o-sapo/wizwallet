@@ -16,3 +16,6 @@
 @media(max-width:1100px){.user-layout{grid-template-columns:1fr}#userDirectory{max-height:280px}}
 @media(max-width:940px){#dashboard:has(#adminNav:not([hidden])) #usersPage{margin-top:15px}}
 @media(max-width:650px){.user-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.user-facts{grid-template-columns:1fr 1fr}.user-choice{padding:9px}.user-choice-meta .muted{font-size:11px}}
+
+.selected-student-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.selected-student-identity>div{min-width:0}

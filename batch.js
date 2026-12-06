@@ -33,13 +33,13 @@ function drawBatch(){
  for(const s of paged.rows){
  const row=el("label",undefined,"batch-student"),check=el("input");check.type="checkbox";check.checked=batchSelected.has(s.id);
  check.onchange=()=>{if(busy){check.checked=batchSelected.has(s.id);return;}if(check.checked){if(batchSelected.size>=50){check.checked=false;say(tr("Select at most 50 students per batch."),"warning");return;}batchSelected.add(s.id);}else{batchSelected.delete(s.id);batchOverrides.delete(s.id);}row.classList.toggle("chosen",check.checked);renderBatchAmounts();};
- row.classList.toggle("chosen",check.checked);const avatar=el("span",s.display_name.trim().slice(0,1).toUpperCase(),"student-avatar"),name=el("span",undefined,"student-name");name.append(el("strong",s.display_name),el("small","@"+s.username,"muted"));row.append(check,avatar,name,el("strong",money(s.balance),"student-money"));host.append(row);
+ row.classList.toggle("chosen",check.checked);const avatar=createUserAvatar(s,"student-avatar"),name=el("span",undefined,"student-name");name.append(el("strong",s.display_name),el("small","@"+s.username,"muted"));row.append(check,avatar,name,el("strong",money(s.balance),"student-money"));host.append(row);
  }
  if(!host.childElementCount)host.append(el("p",tr("No matching students."),"muted"));renderBatchAmounts();
 }
 async function refreshBatch(){
  if(busy||!canBatch())return;busy=true;
- try{const who=profile,rows=await api("/rest/v1/wiz_balances?select=id,display_name,username,balance&order=display_name.asc");if(profile!==who)return;batchStudents=rows;for(const id of [...batchSelected])if(!rows.some(s=>s.id===id)){batchSelected.delete(id);batchOverrides.delete(id);}drawBatch();}
+ try{const who=profile,rows=await api("/rest/v1/wiz_balances?select=id,display_name,username,balance&order=display_name.asc");if(profile!==who)return;const enriched=await attachUserAvatars(rows);if(profile!==who)return;batchStudents=enriched;for(const id of [...batchSelected])if(!enriched.some(s=>s.id===id)){batchSelected.delete(id);batchOverrides.delete(id);}drawBatch();}
  catch(e){handle(e);}finally{busy=false;}
 }
 $("batchTab").onclick=()=>{if(!busy&&canBatch()){showPage("batch");refreshBatch();}};
@@ -72,7 +72,7 @@ async function sendBatch(payload){
  if(!result?.batch_id){say(tr("Batch status uncertain. Retry the same request."),"warning");return;}
  batchPending=null;batchStep("students");batchSelected.clear();batchOverrides.clear();$("batchNote").value="";$("batchReceipt").hidden=false;$("batchReceiptText").textContent=result.student_count+(staffPortuguese?" aluno(s) · ":" student(s) · ")+money(result.total_amount)+(staffPortuguese?" distribuídos · Lote ":" distributed · Batch ")+result.batch_id.slice(0,8);
  drawBatch();say(tr("Group rewards recorded successfully."),"success");
- try{const who=profile,rows=await api("/rest/v1/wiz_balances?select=id,display_name,username,balance&order=display_name.asc");if(profile===who){batchStudents=rows;drawBatch();}}catch{say(tr("Rewards recorded, but balances could not be refreshed. Use Refresh."),"warning");}
+ try{const who=profile,rows=await api("/rest/v1/wiz_balances?select=id,display_name,username,balance&order=display_name.asc");if(profile!==who)return;const enriched=await attachUserAvatars(rows);if(profile===who){batchStudents=enriched;drawBatch();}}catch{say(tr("Rewards recorded, but balances could not be refreshed. Use Refresh."),"warning");}
  }finally{busy=false;$("batchRetry").disabled=false;syncBatch();}
 }
 $("batchForm").onsubmit=async e=>{e.preventDefault();if(batchPending)return;const items=batchItems();if(!batchValid(items)){syncBatch();return;}await sendBatch({p_items:items,p_category:$("batchCategory").value,p_note:$("batchNote").value.trim(),p_request:crypto.randomUUID()});};

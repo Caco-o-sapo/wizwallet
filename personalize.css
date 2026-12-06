@@ -11,3 +11,7 @@
 .invite-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;max-width:135px;text-align:right}
 .revealed-code{display:block;padding:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;overflow-wrap:anywhere;user-select:all;font-size:16px;letter-spacing:.25px}
 @media(max-width:650px){.invite-actions{flex-direction:row;flex-wrap:wrap;max-width:none;margin-left:auto}.avatar-symbol{width:40px;height:40px;font-size:25px}.avatar-options{gap:6px}.hero-person .avatar-button{display:grid!important}}
+
+.settings-profile-head{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap}
+.settings-profile-head>div:last-child{min-width:0}
+.settings-avatar{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#32aae4;color:#102b4b;font-size:26px;font-weight:800;flex:none}
