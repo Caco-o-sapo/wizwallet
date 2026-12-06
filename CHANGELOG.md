@@ -2,6 +2,11 @@
 
 Notable WizWallet implementation milestones. All versions remain pre-release until the school acceptance and security gates in [ROADMAP.md](ROADMAP.md) are satisfied. Dates are omitted where historical release dates have not been verified.
 
+## V0.10.25 — Sidebar Avatar
+
+- Show the saved profile avatar in the desktop sidebar account control for students and staff, and refresh it immediately after an avatar change.
+- Keep the existing initial fallback when no avatar is selected. No database or permission changes.
+
 ## V0.10.24 — Profile Avatars
 
 - Load each account's saved avatar through the authenticated `wiz_profiles` read policy and reuse it in the dashboard, settings profile, user directory, account details, student wallet directory, selected-wallet summary, group rewards and store checkout.

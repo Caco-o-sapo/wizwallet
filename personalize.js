@@ -35,6 +35,8 @@ function renderOwnAvatar(){
  const name=$("settingsName"),username=$("settingsUsername");
  if(name)name.textContent=profile?.display_name??"";
  if(username)username.textContent=profile?.username?"@"+profile.username:"";
+ const desktopAvatar=document.querySelector(".desktop-account-avatar");
+ if(desktopAvatar)desktopAvatar.replaceWith(createUserAvatar(profile,"desktop-account-avatar"));
 }
 function resetPersonalization(){
  avatarChoice=null;$("avatarOptions").replaceChildren();$("avatarFeedback").textContent="";$("revealedCode").textContent="";$("revealFeedback").textContent="";

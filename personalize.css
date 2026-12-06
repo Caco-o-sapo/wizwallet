@@ -17,3 +17,5 @@
 .settings-avatar{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#32aae4;color:#102b4b;font-size:26px;font-weight:800;flex:none}
 
 .student-avatar[data-avatar]{font-size:22px;line-height:1}
+
+.desktop-account-avatar[data-avatar]{font-size:21px;line-height:1}
