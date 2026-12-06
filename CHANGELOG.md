@@ -1,5 +1,12 @@
 # Changelog
 
+## V0.10.27 — Student Onboarding Refresh
+
+- Replace the mandatory eight-step first-login tour with a three-step introduction focused on WizDollars, wallet basics and password safety. Keep the complete eight-step tour available from Settings.
+- Add a student first-steps checklist for activity history, WizStore and WizPlay; progress is saved per account in the current browser and updates when a module is opened.
+- Add dismissible first-visit guidance to WizStore, WizPlay and WizTalk. No database schema, permissions or reward rules changed.
+- JavaScript syntax and structural checks passed. Real mobile/desktop browser acceptance remains pending.
+
 ## V0.10.26 — WizTalk Question History
 
 - Replace the hard-to-use archive dropdown with a searchable history dialog showing previous questions as selectable cards, including their dates.
