@@ -1,5 +1,11 @@
 # Changelog
 
+## V0.10.30 — Compact Portuguese Help
+
+- Replace persistent Portuguese helper paragraphs with compact PT markers that open a shared floating explanation, keeping cards and forms at their original height.
+- Support mouse/touch activation, keyboard activation, Escape and outside-click dismissal; keep the help content available to assistive technology while open.
+- Apply the shared behavior to existing static help text and dynamically rendered guidance. No database, permission, wallet or transaction behavior changed. JavaScript syntax and structural checks passed; real browser/mobile acceptance remains pending.
+
 ## V0.10.29 — Student Home Refresh
 
 - Combine the student welcome header, available W$ balance, WizCard action and Wally artwork into one responsive home card.

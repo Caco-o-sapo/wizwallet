@@ -46,11 +46,62 @@ function clear(){resetTalk();resetAcademyHub();resetCheckout();resetStore();say(
 function handle(e){if(e.status===401){clear();say(tr("Session expired or sign-in unsuccessful. Please sign in again."),"error");}else say(tr("Unable to complete the request. Check your connection or contact school staff."),"error");}
 const PT_PREF="wizwallet-pt-help";
 try{portuguese=localStorage.getItem(PT_PREF)==="on";}catch{}
-function ptGuide(message,tag="p",style="pt-guide"){
- const node=el(tag,message,("pt "+style).trim());node.lang="pt-BR";node.hidden=staffPortuguese||!portuguese;return node;
+let ptHelpPopover=null,ptHelpActive=null;
+function makePtHelpTrigger(message){
+ const button=el("button","PT","pt pt-help-trigger");
+ button.type="button";button.lang="pt-BR";button.dataset.ptMessage=String(message??"").trim();
+ button.setAttribute("aria-label","Ver explicação em português");button.setAttribute("aria-expanded","false");
+ button.title="Ver explicação em português";button.hidden=staffPortuguese||!portuguese;
+ return button;
 }
+function ptGuide(message){
+ return makePtHelpTrigger(message);
+}
+function preparePtHelp(root=document){
+ const nodes=[];
+ if(root instanceof Element&&root.matches(".pt:not(.pt-help-trigger)"))nodes.push(root);
+ if(root.querySelectorAll)nodes.push(...root.querySelectorAll(".pt:not(.pt-help-trigger)"));
+ for(const node of nodes){
+  const message=node.textContent.trim();
+  if(!message){node.hidden=true;continue;}
+  node.replaceWith(makePtHelpTrigger(message));
+ }
+}
+function closePtHelp(){
+ if(ptHelpActive){ptHelpActive.setAttribute("aria-expanded","false");ptHelpActive.removeAttribute("aria-describedby");}
+ ptHelpActive=null;
+ if(ptHelpPopover)ptHelpPopover.hidden=true;
+}
+function openPtHelp(button){
+ if(!portuguese||staffPortuguese||button.hidden)return;
+ if(ptHelpActive===button){closePtHelp();return;}
+ closePtHelp();
+ if(!ptHelpPopover){
+  ptHelpPopover=el("div",undefined,"pt-help-popover");ptHelpPopover.id="ptHelpPopover";
+  ptHelpPopover.setAttribute("role","tooltip");document.body.append(ptHelpPopover);
+ }
+ ptHelpPopover.textContent=button.dataset.ptMessage||"";
+ ptHelpPopover.hidden=false;ptHelpActive=button;
+ button.setAttribute("aria-expanded","true");button.setAttribute("aria-describedby","ptHelpPopover");
+ const anchor=button.getBoundingClientRect(),bubble=ptHelpPopover.getBoundingClientRect();
+ let top=anchor.bottom+8;
+ if(top+bubble.height>window.innerHeight-12)top=anchor.top-bubble.height-8;
+ top=Math.max(12,Math.min(top,window.innerHeight-bubble.height-12));
+ const left=Math.max(12,Math.min(anchor.left+anchor.width/2-bubble.width/2,window.innerWidth-bubble.width-12));
+ ptHelpPopover.style.top=top+"px";ptHelpPopover.style.left=left+"px";
+}
+document.addEventListener("click",event=>{
+ const trigger=event.target.closest?.(".pt-help-trigger");
+ if(trigger){event.preventDefault();event.stopPropagation();openPtHelp(trigger);return;}
+ if(!event.target.closest?.("#ptHelpPopover"))closePtHelp();
+});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closePtHelp();});
+window.addEventListener("resize",closePtHelp);
+window.addEventListener("scroll",closePtHelp,true);
 function help(){
- document.querySelectorAll(".pt").forEach(e=>{e.hidden=staffPortuguese||!portuguese;e.lang="pt-BR";});
+ preparePtHelp(document);
+ document.querySelectorAll(".pt-help-trigger").forEach(button=>{button.hidden=staffPortuguese||!portuguese;});
+ if(!portuguese||staffPortuguese)closePtHelp();
  document.documentElement.dataset.ptHelp=portuguese?"on":"off";
  $("help").setAttribute("aria-pressed",String(portuguese));
  $("help").textContent=staffPortuguese?"Português":portuguese?"PT Help ✓":"PT Help";$("help").hidden=staffPortuguese;
@@ -58,6 +109,10 @@ function help(){
  $("settingsHelp").setAttribute("aria-pressed",String(portuguese));
  $("settingsHelp").textContent=portuguese?"PT Help: On":"PT Help: Off";$("settingsHelp").hidden=staffPortuguese;
 }
+const ptHelpObserver=new MutationObserver(records=>{
+ for(const record of records)for(const node of record.addedNodes)if(node.nodeType===Node.ELEMENT_NODE)preparePtHelp(node);
+});
+ptHelpObserver.observe(document.body,{childList:true,subtree:true});
 $("help").onclick=()=>{portuguese=!portuguese;try{localStorage.setItem(PT_PREF,portuguese?"on":"off");}catch{}help();};
 help();
 $("loginForm").onsubmit=async e=>{
