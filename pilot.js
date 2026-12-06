@@ -111,6 +111,7 @@ function help(){
 }
 const ptHelpObserver=new MutationObserver(records=>{
  for(const record of records)for(const node of record.addedNodes)if(node.nodeType===Node.ELEMENT_NODE)preparePtHelp(node);
+ if(ptHelpActive&&!ptHelpActive.isConnected)closePtHelp();
 });
 ptHelpObserver.observe(document.body,{childList:true,subtree:true});
 $("help").onclick=()=>{portuguese=!portuguese;try{localStorage.setItem(PT_PREF,portuguese?"on":"off");}catch{}help();};
