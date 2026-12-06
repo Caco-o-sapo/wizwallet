@@ -41,7 +41,8 @@ async function api(path,method="GET",body,token){
  if(!r.ok){const e=new Error("Request unsuccessful");e.status=r.status;try{e.detail=(await r.json()).message;}catch{}throw e;}
  return r.status===204?null:await r.json();
 }
-function clear(){resetTalk();resetAcademyHub();resetCheckout();resetStore();say();resetWorkspace();resetDaily();resetBookProfile();resetSupport();resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;setLocale(true);help();selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
+function restoreStudentDashboardHero(){const hero=$("dashboard").querySelector(".dashboard-hero");if(hero&&hero.parentElement!==$("dashboard"))$("dashboard").insertBefore(hero,$("adminNav"));hero?.classList.remove("student-home-header");}
+function clear(){resetTalk();resetAcademyHub();resetCheckout();resetStore();say();resetWorkspace();resetDaily();resetBookProfile();resetSupport();resetWizPlay();resetMobile();forgetTabSession();resetPolish();resetOnboarding();resetWizCard();resetReports();resetSecurity();resetPersonalization();resetBatch();resetUsers();resetCodes();session=null;profile=null;setLocale(true);help();selectedId=null;searchTerm="";pending=null;historyVersion++;if($("reviewDialog").open)$("reviewDialog").close("cancel");restoreStudentDashboardHero();$("dashboard").hidden=true;$("login").hidden=false;["wallet","staff","history"].forEach(id=>$(id).replaceChildren());$("password").value="";}
 function handle(e){if(e.status===401){clear();say(tr("Session expired or sign-in unsuccessful. Please sign in again."),"error");}else say(tr("Unable to complete the request. Check your connection or contact school staff."),"error");}
 const PT_PREF="wizwallet-pt-help";
 try{portuguese=localStorage.getItem(PT_PREF)==="on";}catch{}
@@ -82,12 +83,14 @@ async function load(){
  if(profile!==current)return;
  balances=await attachUserAvatars(balances);
  if(profile!==current)return;
- renderOwnAvatar();
+ renderOwnAvatar();restoreStudentDashboardHero();
  $("wallet").replaceChildren();$("staff").replaceChildren();
  if(profile.role==="student"){
- const card=el("section",undefined,"panel balance wally-balance"),b=balances.find(b=>b.id===profile.id);const copy=el("div",undefined,"wally-balance-copy");
- if(!b)throw new Error("Wallet unavailable");
- copy.append(el("span","AVAILABLE BALANCE","eyebrow"),el("div",money(b.balance),"amount"),el("p","WizDollars · Spend at the physical school store.","muted"));const wiz=el("button","Show my WizCard","wizcard-wallet-button");wiz.type="button";wiz.setAttribute("aria-haspopup","dialog");wiz.setAttribute("aria-controls","wizCardDialog");wiz.onclick=()=>openWizCard(wiz);copy.append(ptGuide("Saldo disponível em pontos da escola. Use na lojinha física. Show my WizCard = mostrar meu cartão."),wiz);const art=el("div",undefined,"wally-balance-art");art.append(createWally("celebrate"));card.append(copy,art);$("wallet").append(card);appendStudentOverview($("wallet"));
+ const b=balances.find(b=>b.id===profile.id);if(!b)throw new Error("Wallet unavailable");
+ const card=el("section",undefined,"student-home-card"),hero=$("dashboard").querySelector(".dashboard-hero");
+ if(hero){hero.classList.add("student-home-header");card.append(hero);}
+ const balance=el("div",undefined,"student-home-balance"),copy=el("div",undefined,"wally-balance-copy");
+ copy.append(el("span","AVAILABLE BALANCE","eyebrow"),el("div",money(b.balance),"amount"),el("p","WizDollars · Spend at the physical school store.","muted"));const wiz=el("button","Show my WizCard","wizcard-wallet-button");wiz.type="button";wiz.setAttribute("aria-haspopup","dialog");wiz.setAttribute("aria-controls","wizCardDialog");wiz.onclick=()=>openWizCard(wiz);copy.append(ptGuide("Saldo disponível em pontos da escola. Use na lojinha física. Show my WizCard = mostrar meu cartão."),wiz);const art=el("div",undefined,"wally-balance-art");art.append(createWally("celebrate"));balance.append(copy,art);card.append(balance);$("wallet").append(card);appendStudentOverview($("wallet"));
  await loadHistory(profile.id,"Your wallet");
  }else{
  if(!balances.some(b=>b.id===selectedId))selectedId=null;

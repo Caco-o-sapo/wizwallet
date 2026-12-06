@@ -133,7 +133,7 @@ function markStudentChecklistStep(page){
  updateStudentChecklist(done);
 }
 const studentModuleTips={
- wallet:{title:"Your wallet & WizCard",body:"Your W$ balance is school reward points, not cash. Check your activity history below and open your WizCard when school staff asks.",pt:"Seu saldo W$ representa pontos da escola, não dinheiro. Confira o extrato abaixo e abra seu WizCard quando a equipe pedir."},
+ wallet:{title:"Your wallet & WizCard",body:"Your W$ balance is school reward points, not cash. Use Your activity in Explore WizWallet to review rewards and purchases, and open your WizCard when school staff asks.",pt:"Seu saldo W$ representa pontos da escola, não dinheiro. Use Atividade em Explore WizWallet para consultar recompensas e compras e abra seu WizCard quando a equipe pedir."},
  history:{title:"Your activity history",body:"See the rewards you earned and purchases made with your WizDollars. If something looks wrong, ask your school team.",pt:"Veja as recompensas recebidas e as compras feitas com seus WizDollars. Se algo parecer errado, fale com a equipe da escola."},
  store:{title:"WizStore: find your next reward",body:"Browse products and save favorites. Purchases happen in person at the school store.",pt:"Explore os produtos e salve seus favoritos. As compras acontecem presencialmente na lojinha."},
  play:{title:"WizPlay: practice English",body:"Try a quick vocabulary game. Playing is free and does not award W$.",pt:"Experimente um jogo rápido de vocabulário. Jogar é gratuito e não gera W$."},
@@ -191,12 +191,12 @@ function showStudentModuleTip(module,host){
 }
 function appendWalletTour(host){
  if(profile?.role!=="student")return;
- const section=el("section",undefined,"panel wallet-tour-card student-checklist-card spaced"),art=el("div",undefined,"wallet-tour-mascot"),copy=el("div",undefined,"wallet-tour-copy student-checklist-copy");
+ const section=el("section",undefined,"panel student-checklist-card spaced"),details=el("details",undefined,"student-checklist-details"),summary=el("summary",undefined,"student-checklist-summary"),art=el("div",undefined,"wallet-tour-mascot"),copy=el("div",undefined,"wallet-tour-copy student-checklist-copy");
  art.append(createWally("guide"));copy.append(el("span","WALLY’S FIRST STEPS","eyebrow"));
- const heading=el("h3","Explore at your own pace");heading.dataset.checklistHeading="true";
- copy.append(heading,el("p","Try three parts of WizWallet when you’re ready.","muted"));
+ const heading=el("h3","Explore at your own pace");heading.dataset.checklistHeading="true";copy.append(heading);
  const progressRow=el("div",undefined,"student-checklist-progress-row"),progress=el("small","0/3 completed","muted");progress.dataset.checklistProgress="true";
- const track=el("span",undefined,"student-checklist-progress"),fill=el("span",undefined,"student-checklist-progress-fill");fill.dataset.checklistFill="true";track.append(fill);progressRow.append(progress,track);copy.append(progressRow);
+ const track=el("span",undefined,"student-checklist-progress"),fill=el("span",undefined,"student-checklist-progress-fill");fill.dataset.checklistFill="true";track.append(fill);progressRow.append(progress,track);copy.append(progressRow,ptGuide("Abra para ver seus primeiros passos.","small","pt-guide"));
+ summary.append(art,copy);details.append(summary);
  const list=el("div",undefined,"student-checklist-list");
  const items=[
   {id:"history",title:"Check your activity history",action:"Open history",pt:"Confira seu extrato.",tab:"studentHistoryTab"},
@@ -209,7 +209,7 @@ function appendWalletTour(host){
   text.append(el("strong",item.title),el("small",item.action));button.append(status,text,ptGuide(item.pt,"small","pt-guide"));
   button.onclick=()=>{if(!busy)$(item.tab).click();};list.append(button);
  }
- copy.append(list);
- const replay=el("button","See all tutorials","quiet student-checklist-replay");replay.type="button";replay.onclick=()=>openStudentTutorialLibrary();copy.append(replay,ptGuide("Ver todos os tutoriais.","small","pt-guide"));
- section.append(art,copy);host.append(section);updateStudentChecklist();
+ details.append(list);
+ const replay=el("button","See all tutorials","quiet student-checklist-replay");replay.type="button";replay.onclick=()=>openStudentTutorialLibrary();
+ section.append(details,replay);host.append(section);updateStudentChecklist();
 }

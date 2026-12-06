@@ -49,8 +49,7 @@ $("saveBook").onclick=async()=>{
  finally{busy=bookSaving=false;$("saveBook").disabled=false;}
 };
 function appendBookOverview(host){
- const b=findBook(profile?.current_book),card=el("section",undefined,"panel overview-tile book-overview"),button=el("button",b?"Change my book":"Choose my book","quiet");
- const label=el("p",b?b.label+" · My current book":"Choose your current book","muted");label.id="walletBookLabel";
- button.type="button";button.onclick=openBookProfile;
- const mark=el("span","▤","home-shortcut-icon");mark.setAttribute("aria-hidden","true");card.append(mark,el("h2","My book"),label,ptGuide("Escolha ou atualize seu livro atual."),button);host.append(card);
+ const b=findBook(profile?.current_book),button=el("button",undefined,"student-shortcut student-book-shortcut"),mark=el("span","▤","student-shortcut-icon"),copy=el("span",undefined,"student-shortcut-copy"),label=el("small",b?b.label:"Choose your current book");
+ label.id="walletBookLabel";mark.setAttribute("aria-hidden","true");copy.append(el("strong","My book"),label,ptGuide("Escolha ou atualize seu livro atual.","small","pt-guide"));
+ button.type="button";button.onclick=openBookProfile;button.append(mark,copy,el("span","→","student-shortcut-arrow"));host.append(button);
 }

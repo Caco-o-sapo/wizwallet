@@ -1,5 +1,12 @@
 # Changelog
 
+## V0.10.29 — Student Home Refresh
+
+- Combine the student welcome header, available W$ balance, WizCard action and Wally artwork into one responsive home card.
+- Replace the stack of separate home shortcuts with one compact launcher for activity, current book, WizStore, WizPlay and WizTalk. Move official Wizard platform links into the same section.
+- Keep the first-steps progress visible while collapsing its three individual tasks by default; the tutorial library remains one click away.
+- No database schema, role permissions, reward rules or transaction behavior changed. Static JavaScript and structural checks passed; real desktop/mobile browser acceptance remains pending.
+
 ## V0.10.28 — Student Tutorial Library
 
 - Restore a clear tutorial entry point on the student home screen. Students can replay the quick intro, the full onboarding, or individual guides for Wallet/WizCard, activity history, WizStore, WizPlay and WizTalk.
