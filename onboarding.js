@@ -1,5 +1,5 @@
 "use strict";
-let tourStep=0,tourAvatar=null,tourWorking=false,tourBook=null,tourMode="full",studentChecklistCache=null,studentChecklistUser=null;
+let tourStep=0,tourAvatar=null,tourWorking=false,tourBook=null,tourMode="full",studentChecklistCache=null,studentChecklistUser=null,studentTutorialPending=null;
 const tourSteps=[
  {k:"WELCOME",icon:"welcome",title:"Hi, I’m Wally!",desc:"Welcome to WizWallet! I’ll show you how to earn rewards, practice English and make this space yours.",pt:"Oi, eu sou o Wally! Vou te mostrar como ganhar recompensas, praticar inglês e personalizar seu espaço."},
  {k:"YOUR PROFILE",icon:"avatar",title:"Make it yours.",desc:"Choose your avatar, or keep your current one. You can change it later in Settings.",pt:"Escolha seu avatar ou mantenha o atual. Você pode alterá-lo nas configurações."},
@@ -80,6 +80,8 @@ function maybeOnboard(){
  if(!profile.onboarding_seen_at||!seen)openQuickOnboarding();
 }
 $("replayOnboarding").onclick=openTour;
+$("closeStudentTutorials").onclick=()=>$("studentTutorialDialog").close();
+$("studentTutorialDialog").addEventListener("click",event=>{if(event.target===$("studentTutorialDialog"))$("studentTutorialDialog").close();});
 $("onboardingBack").onclick=()=>{if(tourWorking||tourStep===0)return;tourStep--;renderTour();$("onboardingTitle").focus();};
 $("onboardingNext").onclick=()=>{if(tourWorking)return;const steps=tourMode==="quick"?quickTourSteps:tourSteps;if(tourStep<steps.length-1){tourStep++;renderTour();$("onboardingTitle").focus();}else if(tourMode==="quick")finishTour(true,"Your wallet is ready. Explore at your own pace.");else finishTour(false);};
 $("onboardingSkip").onclick=()=>finishTour(true);
@@ -131,10 +133,51 @@ function markStudentChecklistStep(page){
  updateStudentChecklist(done);
 }
 const studentModuleTips={
+ wallet:{title:"Your wallet & WizCard",body:"Your W$ balance is school reward points, not cash. Check your activity history below and open your WizCard when school staff asks.",pt:"Seu saldo W$ representa pontos da escola, não dinheiro. Confira o extrato abaixo e abra seu WizCard quando a equipe pedir."},
+ history:{title:"Your activity history",body:"See the rewards you earned and purchases made with your WizDollars. If something looks wrong, ask your school team.",pt:"Veja as recompensas recebidas e as compras feitas com seus WizDollars. Se algo parecer errado, fale com a equipe da escola."},
  store:{title:"WizStore: find your next reward",body:"Browse products and save favorites. Purchases happen in person at the school store.",pt:"Explore os produtos e salve seus favoritos. As compras acontecem presencialmente na lojinha."},
  play:{title:"WizPlay: practice English",body:"Try a quick vocabulary game. Playing is free and does not award W$.",pt:"Experimente um jogo rápido de vocabulário. Jogar é gratuito e não gera W$."},
  talk:{title:"WizTalk: join the conversation",body:"Answer the daily question in English. Staff review answers; never share personal details.",pt:"Responda à pergunta do dia em inglês. A equipe revisa as respostas; não compartilhe dados pessoais."}
 };
+const studentTutorialChoices=[
+ {id:"quick",title:"Quick introduction",description:"A short refresher of the essentials.",pt:"Uma revisão rápida do essencial."},
+ {id:"full",title:"Full onboarding tour",description:"All eight steps, including profile and learning preferences.",pt:"As oito etapas, incluindo perfil e preferências de aprendizagem."},
+ {id:"wallet",title:"Your wallet & WizCard",description:"Understand your W$ balance and school card.",pt:"Entenda seu saldo W$ e seu cartão da escola."},
+ {id:"history",title:"Activity history",description:"Review rewards and purchases in your statement.",pt:"Confira recompensas e compras no seu extrato."},
+ {id:"store",title:"WizStore",description:"Browse rewards and save your favorites.",pt:"Explore as recompensas e salve seus favoritos."},
+ {id:"play",title:"WizPlay",description:"Learn how to start an English practice game.",pt:"Veja como começar um jogo para praticar inglês."},
+ {id:"talk",title:"WizTalk",description:"Learn how to join the daily English conversation.",pt:"Veja como participar da conversa diária em inglês."}
+];
+function openStudentTutorialLibrary(){
+ if(busy||profile?.role!=="student"||document.querySelector("dialog[open]"))return;
+ const list=$("studentTutorialList");list.replaceChildren();
+ for(const item of studentTutorialChoices){
+  const button=el("button",undefined,"student-tutorial-option"),copy=el("span",undefined,"student-tutorial-option-copy");
+  copy.append(el("strong",item.title),el("small",item.description),ptGuide(item.pt,"small","pt-guide"));
+  button.append(copy,el("span","→","student-tutorial-option-arrow"));button.type="button";button.onclick=()=>openStudentTutorial(item.id);list.append(button);
+ }
+ $("studentTutorialDialog").showModal();$("studentTutorialTitle").focus();
+}
+function openStudentTutorial(id){
+ if(busy||profile?.role!=="student")return;
+ if(id==="quick"||id==="full"){
+  $("studentTutorialDialog").close();
+  if(id==="quick")openQuickOnboarding();else openTour();
+  return;
+ }
+ const tabs={wallet:"walletTab",history:"studentHistoryTab",store:"storeTab",play:"playTab",talk:"talkTab"};
+ if(!tabs[id])return;
+ try{localStorage.removeItem("wizwallet-module-tip-v1:"+profile.id+":"+id);}catch{}
+ if(id==="wallet")studentTutorialPending="wallet";
+ $("studentTutorialDialog").close();
+ const tab=$(tabs[id]);
+ if(!tab||tab.hidden){studentTutorialPending=null;return;}
+ tab.click();
+}
+function showPendingStudentTutorial(module,host){
+ if(studentTutorialPending!==module||!host)return;
+ studentTutorialPending=null;showStudentModuleTip(module,host);
+}
 function showStudentModuleTip(module,host){
  const info=studentModuleTips[module];if(profile?.role!=="student"||!info||!host)return;
  const key="wizwallet-module-tip-v1:"+profile.id+":"+module;
@@ -167,6 +210,6 @@ function appendWalletTour(host){
   button.onclick=()=>{if(!busy)$(item.tab).click();};list.append(button);
  }
  copy.append(list);
- const replay=el("button","Replay 3-step intro","quiet student-checklist-replay");replay.type="button";replay.onclick=()=>openQuickOnboarding();copy.append(replay);
+ const replay=el("button","See all tutorials","quiet student-checklist-replay");replay.type="button";replay.onclick=()=>openStudentTutorialLibrary();copy.append(replay,ptGuide("Ver todos os tutoriais.","small","pt-guide"));
  section.append(art,copy);host.append(section);updateStudentChecklist();
 }

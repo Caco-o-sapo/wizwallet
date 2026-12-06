@@ -1,5 +1,11 @@
 # Changelog
 
+## V0.10.28 — Student Tutorial Library
+
+- Restore a clear tutorial entry point on the student home screen. Students can replay the quick intro, the full onboarding, or individual guides for Wallet/WizCard, activity history, WizStore, WizPlay and WizTalk.
+- Replaying an individual guide opens the relevant module and displays its guidance again, even if the student dismissed it previously. First-visit tips remain dismissible and are not shown repeatedly.
+- No database schema, reward rules or permissions changed. JavaScript syntax and structural checks passed; real-device browser acceptance remains pending.
+
 ## V0.10.27 — Student Onboarding Refresh
 
 - Replace the mandatory eight-step first-login tour with a three-step introduction focused on WizDollars, wallet basics and password safety. Keep the complete eight-step tour available from Settings.

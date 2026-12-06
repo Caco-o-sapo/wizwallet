@@ -221,6 +221,7 @@ function showPage(page){
  $("staffNavLabel").textContent=tr(admin?"ADMINISTRATION":student?"STUDENT AREA":staff?"TEACHER TOOLS":"SCHOOL STORE");
  $("dashboard").dataset.role=profile?.role??"";$("staffGuideCard").hidden=!profile||student;const guideTitle=$("staffGuideCard").querySelector("h2"),guideDesc=$("staffGuideCard").querySelector("p");guideTitle.textContent="Precisa de ajuda?";guideDesc.textContent="Consulte os procedimentos ou pratique antes de operar.";
  if(student)$("studentHistoryHost").append($("historyPanel"));else $("staffHistoryDrawer").append($("historyPanel"));
+ if(student&&page==="history"&&typeof showStudentModuleTip==="function")showStudentModuleTip("history",$("studentHistoryHost"));
  $("staffGuideDrawer").hidden=!profile||student;$("staffHistoryDrawer").hidden=student||!selectedId;
  if(page==="settings"&&profile){renderSettings();$("adminSupportShortcut").hidden=!admin;}
  if(page==="academy")renderAcademyHub();if(page==="guide")renderGuidePage();

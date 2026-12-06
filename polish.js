@@ -109,6 +109,7 @@ function appendStudentOverview(host){
  appendWalletTour(grid);
  host.append(grid);if(typeof wizHomeMotion==="function")wizHomeMotion(grid);
  appendOfficialResources(host);
+ if(typeof showPendingStudentTutorial==="function")showPendingStudentTutorial("wallet",host);
 }
 // External school resources: direct links, no credentials or wallet information shared.
 function appendOfficialResources(host){
