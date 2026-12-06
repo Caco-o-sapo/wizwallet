@@ -4,7 +4,7 @@
 
 - Keep Portuguese guidance out of the page layout. The original paragraphs, labels, buttons and form controls remain unchanged; one floating tooltip shows the relevant explanation when the related item is hovered, keyboard-focused or tapped.
 - Reuse the existing PT Help switch. No extra per-item buttons, DOM replacement, database changes or permission changes.
-- JavaScript syntax and focused tooltip/layout checks passed. Full live-site desktop/mobile acceptance remains pending.
+- JavaScript syntax, CSS parsing and simulated hover/focus/touch/layout-preservation checks passed. Full browser acceptance on the live site remains pending.
 
 ## V0.10.29 — Student Home Refresh
 

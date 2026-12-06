@@ -101,21 +101,32 @@ function showPtHelpTooltip(anchor,touch=false){
   ptHelpTimer=window.setTimeout(()=>{ptHelpTimer=0;hidePtHelpTooltip();},3200);
  }
 }
+function ptPointerOverTooltip(event){
+ if(!ptHelpTooltip||ptHelpTooltip.hidden||typeof event.clientX!=="number"||typeof event.clientY!=="number")return false;
+ const rect=ptHelpTooltip.getBoundingClientRect();
+ return event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom;
+}
 document.addEventListener("pointerover",event=>{
- if(event.pointerType==="touch"||!portuguese||staffPortuguese)return;
+ if(event.pointerType==="touch"||!portuguese||staffPortuguese||ptPointerOverTooltip(event))return;
  const anchor=event.target.closest?.(".pt-help-anchor");
  if(!anchor||anchor.contains(event.relatedTarget))return;
  if(ptHelpTimer){clearTimeout(ptHelpTimer);ptHelpTimer=0;}
  showPtHelpTooltip(anchor);
 });
 document.addEventListener("pointerout",event=>{
- if(event.pointerType==="touch")return;
+ if(event.pointerType==="touch"||ptPointerOverTooltip(event))return;
  const anchor=event.target.closest?.(".pt-help-anchor");
  if(!anchor||anchor.contains(event.relatedTarget))return;
  if(anchor.contains(document.activeElement))return;
  const nextAnchor=event.relatedTarget?.closest?.(".pt-help-anchor");
  if(nextAnchor){showPtHelpTooltip(nextAnchor);return;}
  if(ptHelpAnchor===anchor)hidePtHelpTooltip();
+});
+document.addEventListener("pointermove",event=>{
+ if(event.pointerType==="touch"||!ptHelpAnchor||!ptHelpTooltip||ptHelpTooltip.hidden||ptPointerOverTooltip(event))return;
+ const nextAnchor=event.target.closest?.(".pt-help-anchor");
+ if(nextAnchor){if(nextAnchor!==ptHelpAnchor)showPtHelpTooltip(nextAnchor);return;}
+ if(!ptHelpAnchor.contains(document.activeElement))hidePtHelpTooltip();
 });
 document.addEventListener("pointerdown",event=>{
  if(!portuguese||staffPortuguese)return;
