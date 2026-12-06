@@ -124,7 +124,7 @@ function updateStudentChecklist(done=readStudentChecklist()){
 }
 function markStudentChecklistStep(page){
  if(profile?.role!=="student")return;
- const id=({history:"history",store:"store",play:"play"})[page];if(!id)return;
+ const id=({history:"history",store:"store"})[page];if(!id)return;
  const done=readStudentChecklist();if(done.includes(id))return;
  done.push(id);studentChecklistCache=done;
  try{localStorage.setItem(studentChecklistKey(),JSON.stringify(done));}catch{}

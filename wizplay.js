@@ -10,6 +10,7 @@ function newWord(){
  resetDaily();
  const {pack,level,list}=selectedCollection();if(!list?.length)return;
  const entry=practiceDraw(list,"word:"+level,1)[0];
+ if(typeof markStudentChecklistStep==="function")markStudentChecklistStep("play");
  wordState={level,label:pack?pack.label:wordLevels[level],entry,rows:[],draft:"",done:false,won:false,hint:false};
  $("playLobby").hidden=true;$("practiceSetup").hidden=true;$("playHero").hidden=true;$("wordGame").hidden=false;buildWordKeys();renderWord();wordFeedback("Enter five letters.","Digite cinco letras.");
 }
@@ -111,6 +112,7 @@ function startMini(){
  const unique=pool.filter((e,i,a)=>a.findIndex(x=>x[1].trim().toLowerCase()===e[1].trim().toLowerCase())===i);
  const sentences=pool.filter((e,i,a)=>e[3].trim().split(/\s+/).length>=4&&a.findIndex(x=>x[3]===e[3])===i);
  if((memory?unique:sentences).length<4){say("Choose a collection with more practice items.","warning");return;}
+ if(typeof markStudentChecklistStep==="function")markStudentChecklistStep("play");
  resetMini();resetDaily();wordState=null;$("wordGame").hidden=true;
  const pairs=memory?practiceDraw(unique,"match:"+level,level==="beginner"?4:6):[];
  miniState={mode:practiceMode,label:pack?.label??wordLevels[level],rounds:memory?[]:practiceDraw(sentences,"builder:"+level,8),index:0,score:0,answered:false,chosen:[],moves:0,matched:new Set(),open:[],locked:false,timer:null,cards:miniShuffle(pairs.flatMap((e,i)=>[{pair:i,text:e[0],lang:"EN"},{pair:i,text:e[1],lang:"PT"}])),pairCount:pairs.length};
