@@ -15,3 +15,5 @@
 .settings-profile-head{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap}
 .settings-profile-head>div:last-child{min-width:0}
 .settings-avatar{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#32aae4;color:#102b4b;font-size:26px;font-weight:800;flex:none}
+
+.student-avatar[data-avatar]{font-size:22px;line-height:1}
