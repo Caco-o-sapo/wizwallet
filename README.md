@@ -8,7 +8,7 @@
 
 A digital school rewards wallet, physical school store companion, English practice hub and moderated school community.
 
-[![Version](https://img.shields.io/badge/version-0.10.23-142e4b?style=flat-square)](ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-0.10.34-142e4b?style=flat-square)](ROADMAP.md)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-087da9?style=flat-square)](https://wizwallet.pages.dev)
 [![Backend](https://img.shields.io/badge/backend-Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
 [![Status](https://img.shields.io/badge/status-Pre--release-eabf55?style=flat-square)](ROADMAP.md)
@@ -20,6 +20,9 @@ A digital school rewards wallet, physical school store companion, English practi
 ---
 
 ## About
+
+The shared application header uses a consistent WizWallet brand treatment across sign-in and signed-in workspaces, with responsive PT Help, theme and installation controls. Role-specific navigation and permissions remain unchanged.
+
 
 WizWallet brings a school's rewards program into a single digital experience. Students earn **WizDollars (W$)** through school activities, follow their progress, discover products available in the physical school store and practice English through interactive games.
 
@@ -125,6 +128,7 @@ The frontend is served as static files. Sensitive operations are authorized by t
 | Path | Purpose |
 | :--- | :--- |
 | `index.html` | Main authenticated application |
+| `header-refresh.css` | Shared responsive application header styling |
 | `pilot.js`, `polish.js`, `security.js` | Core app, session and account security logic |
 | `mobile.js`, `mobile.css`, `workspace.js` | Navigation and workspace behavior |
 | `store.js`, `checkout.js` | Catalog, inventory and purchase interface |
