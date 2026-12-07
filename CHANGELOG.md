@@ -1,5 +1,9 @@
 # Changelog
 
+## V0.10.33 — Student Home Card Theme Fix
+
+- Prevent the selected book's accent color from painting the student welcome header as a separate green/orange/purple block; it now stays transparent inside the unified wallet card.
+
 ## V0.10.32 — Student Home Card Polish
 
 - Refine the combined student welcome, balance, Wally artwork and WizCard action as one continuous WizWallet card, with a consistent navy-to-blue-to-teal gradient and subtle depth.

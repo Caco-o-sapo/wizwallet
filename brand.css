@@ -212,3 +212,7 @@
 :root[data-contrast=high] #dashboard[data-role=student] .student-home-card .hero-person h1,:root[data-contrast=high] #dashboard[data-role=student] .student-home-card .hero-label,:root[data-contrast=high] #dashboard[data-role=student] .student-home-card .hero-tag,:root[data-contrast=high] #dashboard[data-role=student] .student-home-balance .eyebrow,:root[data-contrast=high] #dashboard[data-role=student] .student-home-balance .amount,:root[data-contrast=high] #dashboard[data-role=student] .student-home-balance .muted,:root[data-contrast=high] #dashboard[data-role=student] .student-home-balance .pt{color:var(--ink);background:transparent}
 :root[data-contrast=high] #dashboard[data-role=student] .student-home-card .dashboard-hero .muted{color:var(--muted)}
 :root[data-contrast=high] #dashboard[data-role=student] .student-home-card .hero-right #logout,:root[data-contrast=high] #dashboard[data-role=student] .student-home-balance .wizcard-wallet-button{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+
+/* Keep the student welcome header inside the unified wallet card, regardless of the selected book palette. */
+:root[data-book][data-palette][data-contrast] #dashboard[data-role="student"] .student-home-card>.dashboard-hero{background:transparent}
+:root[data-book][data-palette][data-contrast] #dashboard[data-role="student"] .student-home-card>.dashboard-hero:before{display:none}
