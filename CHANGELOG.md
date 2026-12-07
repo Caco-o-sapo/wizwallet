@@ -1,5 +1,13 @@
 # Changelog
 
+## V0.10.34 — Global Header Refresh
+
+- Refresh the shared application header with a clearer WizWallet brand lockup, elevated surface, refined action controls and a more legible staff workspace breadcrumb.
+- Preserve the existing PT Help, theme and app-install controls, their IDs, behavior and visibility rules.
+- Add responsive spacing and compact mobile sizing; respect dark mode, high-contrast palettes and reduced-motion preferences.
+- Visual-only change: no authentication, account, role, navigation or backend behavior changed. Static source review completed; live desktop/mobile browser acceptance remains pending.
+
+
 ## V0.10.33 — Student Home Card Theme Fix
 
 - Prevent the selected book's accent color from painting the student welcome header as a separate green/orange/purple block; it now stays transparent inside the unified wallet card.
