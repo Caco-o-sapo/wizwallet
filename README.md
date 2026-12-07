@@ -92,6 +92,38 @@ Permissions are enforced by the backend, not simply by hiding navigation items.
 - **Support:** structured technical reports and an administrator inbox.
 - **Wally:** the original wallet mascot, with contextual appearances and finite visibility-triggered animations across student and staff workspaces, active games, Academy lessons and help areas.
 
+## Official Wizard resources
+
+Student home includes direct external shortcuts to [Learning Hub](https://wizardlearninghub.com/) (online classes) and [Wiz.Me](https://app.newwizme.com.br/) (school app), as supplied by school management. No SSO or data exchange is implemented.
+
+## Readability
+
+Shared typography defaults in `readability.css`: 16px body text, 14px supporting text, scalable type, clearer secondary text and responsive controls. Existing font, size, spacing, contrast and motion preferences remain available. Browser and accessibility acceptance pending.
+
+Default typography is self-hosted Open Sans (regular and italic, SIL OFL), with bold uppercase module headings and sentence-case learning content. No external font requests; alternative reading fonts remain available.
+
+---
+
+<div align="center">
+
+**Learn. Earn. Repeat.**
+
+Built for school life, one achievement at a time.
+
+[Back to top](#wizwallet)
+
+</div>
+
+### Official Wizard resources
+
+Student home includes direct external shortcuts to [Learning Hub](https://wizardlearninghub.com/) (online classes) and [Wiz.Me](https://app.newwizme.com.br/) (school app), as supplied by school management. No SSO or data exchange is implemented.
+
+### Readability
+
+Shared typography defaults in `readability.css`: 16px body text, 14px supporting text, scalable type, clearer secondary text and responsive controls. Existing font, size, spacing, contrast and motion preferences remain available. Browser and accessibility acceptance pending.
+
+Default typography is self-hosted Open Sans (regular and italic, SIL OFL), with bold uppercase module headings and sentence-case learning content. No external font requests; alternative reading fonts remain available.
+
 ## Install WizWallet
 
 WizWallet is a Progressive Web App (PWA). No app store download is required.
@@ -161,36 +193,3 @@ Do not publish credentials, personal student information or private school data 
 | [Account recovery](ACCOUNT-RECOVERY.md) | Recovery workflow and release gates |
 | [Maintenance](MAINTENANCE.md) | Support, backup and operational procedures |
 | [Brand guidelines](BRAND.md) | Visual identity and Wally mascot |
-
-### Official Wizard resources
-
-Student home includes direct external shortcuts to [Learning Hub](https://wizardlearninghub.com/) (online classes) and [Wiz.Me](https://app.newwizme.com.br/) (school app), as supplied by school management. No SSO or data exchange is implemented.
-
-### Readability
-
-Shared typography defaults in `readability.css`: 16px body text, 14px supporting text, scalable type, clearer secondary text and responsive controls. Existing font, size, spacing, contrast and motion preferences remain available. Browser and accessibility acceptance pending.
-
-Default typography is self-hosted Open Sans (regular and italic, SIL OFL), with bold uppercase module headings and sentence-case learning content. No external font requests; alternative reading fonts remain available.
-
----
-
-<div align="center">
-
-**Learn. Earn. Repeat.**
-
-Built for school life, one achievement at a time.
-
-[Back to top](#wizwallet)
-
-</div>
-
-### Official Wizard resources
-
-Student home includes direct external shortcuts to [Learning Hub](https://wizardlearninghub.com/) (online classes) and [Wiz.Me](https://app.newwizme.com.br/) (school app), as supplied by school management. No SSO or data exchange is implemented.
-
-### Readability
-
-Shared typography defaults in `readability.css`: 16px body text, 14px supporting text, scalable type, clearer secondary text and responsive controls. Existing font, size, spacing, contrast and motion preferences remain available. Browser and accessibility acceptance pending.
-
-Default typography is self-hosted Open Sans (regular and italic, SIL OFL), with bold uppercase module headings and sentence-case learning content. No external font requests; alternative reading fonts remain available.
-
