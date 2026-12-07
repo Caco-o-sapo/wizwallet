@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.36 — Desktop Header Vertical Alignment**
+**Current implementation milestone: V0.10.37 — Header Stylesheet Cache Bust**
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -29,6 +29,11 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 - **V1.0 (planned):** launch only after school approval and release gates are satisfied. No real student data before approval.
 
 ## Implementation history
+
+### V0.10.37 — Header Stylesheet Cache Bust
+
+- Correct the stale stylesheet cache-busting URL in `index.html`, ensuring clients fetch the V0.10.36 desktop vertical-centering rules rather than the original V0.10.34 stylesheet response.
+- Mobile rules remain unchanged. Source verification completed; visual browser acceptance and live Cloudflare Pages deployment confirmation remain pending.
 
 ### V0.10.36 — Desktop Header Vertical Alignment
 
