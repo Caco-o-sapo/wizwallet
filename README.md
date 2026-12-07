@@ -162,6 +162,16 @@ Do not publish credentials, personal student information or private school data 
 | [Maintenance](MAINTENANCE.md) | Support, backup and operational procedures |
 | [Brand guidelines](BRAND.md) | Visual identity and Wally mascot |
 
+### Official Wizard resources
+
+Student home includes direct external shortcuts to [Learning Hub](https://wizardlearninghub.com/) (online classes) and [Wiz.Me](https://app.newwizme.com.br/) (school app), as supplied by school management. No SSO or data exchange is implemented.
+
+### Readability
+
+Shared typography defaults in `readability.css`: 16px body text, 14px supporting text, scalable type, clearer secondary text and responsive controls. Existing font, size, spacing, contrast and motion preferences remain available. Browser and accessibility acceptance pending.
+
+Default typography is self-hosted Open Sans (regular and italic, SIL OFL), with bold uppercase module headings and sentence-case learning content. No external font requests; alternative reading fonts remain available.
+
 ---
 
 <div align="center">
@@ -184,43 +194,3 @@ Shared typography defaults in `readability.css`: 16px body text, 14px supporting
 
 Default typography is self-hosted Open Sans (regular and italic, SIL OFL), with bold uppercase module headings and sentence-case learning content. No external font requests; alternative reading fonts remain available.
 
-### V0.10.16 — WizPlay Collection Library
-
-- Centered collection picker, larger book covers, numbered selection steps, contextual Wally, responsive book grid and game-specific start labels. Existing vocabulary pools and accessibility controls preserved. Browser acceptance pending.
-
-### V0.10.17 — Settings Redesign
-
-- Six task-oriented settings categories: profile, security, appearance, reading/accessibility, help, and app/device. Responsive navigation with desktop sidebar and mobile grid, preserved existing controls, staff translations and sign-out shortcut. Browser and role-specific acceptance pending.
-
-### V0.10.18 — WizStore Retail Experience
-
-- Responsive storefront with stock filters, sorting, available-first default order, compact metrics, stronger product imagery and stock indicators. Staff operations shortcuts, product management dialog, grouped product form with live preview and clearer checkout rows. Existing server permissions, stock/ledger atomicity and manual purchase safeguards unchanged. Browser and role-specific checkout validation pending.
-
-### V0.10.18.1 — Product Editor Refresh
-
-- Responsive create/edit dialog with grouped fields, live student-facing preview, visibility and stock guidance, and sticky header/actions. Existing product RPCs, revision checks and separate inventory adjustments preserved. Browser validation pending.
-
-### V0.10.19 — Login Experience Refresh
-
-- Compact responsive login layout, clear primary action, password recovery next to password controls, expandable session guidance, invitation explanation and desktop benefit panel with Wally. Header installation entry retained; duplicate login promo hidden. Existing authentication, registration and session handlers unchanged. Browser and mobile acceptance pending.
-
-### V0.10.20 — User Management Refresh
-
-- Responsive account directory with 12 accounts per page, grouped filters and focused account management dialog. Lazy loading of recovery and history sections. Existing admin-only RPCs, account protection, review confirmations and recovery identity verification unchanged. Browser and role-specific validation pending.
-
-### V0.10.21 — Staff Workspace Refresh
-
-- Focused staff wallet directory and student workspace, staged group rewards, compact reporting metrics, modal filters and transaction detail views. Existing authorization, ledger and stock operations, review confirmations and retry safeguards unchanged. Authenticated desktop/mobile regression testing pending.
-
-### V0.10.22 — Academy & Quick Guide Refresh
-
-- Align staff quick guides and training with the current wallet directory, catalog checkout, product editor, staged rewards, user management tabs, report filters/details, sign-in and settings navigation.
-- Add five guide topics and simulated lessons: product management, account management, password recovery, reports, and reading/accessibility. Total: 15 guide topics and 17 Academy lessons (teacher: 8; cashier: 10; administrator: 17).
-- Replace unsupported participation reward category with Homework/Tarefa; simulate individual reward confirmation and the two-stage group workflow. Recovery training remains hypothetical and does not enable issuance. Existing browser-local training progress and role tracks retained.
-- Static JavaScript syntax and guide-to-lesson role mappings checked. Authenticated and standalone browser interaction testing pending. No backend changes.
-
-### V0.10.23 — Academy Focus
-
-- Replace stacked simulation panels with focused activity states, explicit phase indicators, compact wallet context and in-place completion. Keep the desktop lesson rail, add a mobile lesson chooser and contextual help with a wide-screen sidebar or responsive modal/sheet. Keep restart/help and the next-lesson action near the exercise; step-specific controls remain in the active panel.
-- Preserve all 17 simulated lessons, role tracks, guided/quick settings and browser-local progress. Close and dispose Academy dialogs on session reset. Shared stylesheet and controller used by both Academy entry points.
-- JavaScript syntax checked and 26 mock-DOM assertions passed, including six complete simulated workflows, opening all 17 lessons, incorrect wallet selection, batch back navigation, help and lesson selection, remount and role filtering. Real desktop/mobile browser layout, focus and interaction acceptance remain pending. No backend changes.
