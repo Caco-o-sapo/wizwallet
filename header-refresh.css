@@ -221,3 +221,65 @@
     padding-inline:9px;
   }
 }
+
+
+/* V0.10.36 — harden vertical centering on desktop.
+   Explicitly neutralize inherited row/button alignment and icon line-box offsets. */
+@media(min-width:761px){
+  .pilot>header{
+    box-sizing:border-box;
+    min-height:76px;
+    align-items:center!important;
+    padding-block:12px;
+  }
+  .pilot>header>.pilot-brand,
+  .pilot>header>.desktop-breadcrumb,
+  .pilot>header>.actions{
+    align-self:center!important;
+    margin-block:auto!important;
+    transform:none;
+  }
+  .pilot>header>.pilot-brand{
+    min-height:48px;
+  }
+  .pilot>header>.desktop-breadcrumb{
+    min-height:42px;
+    line-height:1.25;
+  }
+  .pilot>header>.actions{
+    height:44px;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end;
+    gap:8px;
+  }
+  .pilot>header>.actions>.quiet{
+    box-sizing:border-box;
+    align-self:center!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    height:42px;
+    min-height:42px;
+    margin-block:0!important;
+    padding-block:0;
+    line-height:1;
+    vertical-align:middle;
+    transform:none;
+  }
+  .pilot>header>.actions>#theme{
+    width:42px;
+    min-width:42px;
+    height:42px;
+    padding:0!important;
+    line-height:1;
+  }
+  .pilot>header>.actions>#help:before{
+    flex:0 0 22px;
+    line-height:1;
+  }
+  .pilot>header>.actions>#installApp{
+    height:42px;
+    min-height:42px;
+  }
+}
