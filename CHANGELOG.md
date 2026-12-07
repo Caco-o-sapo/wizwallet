@@ -1,5 +1,11 @@
 # Changelog
 
+## V0.10.35 — Desktop Header Alignment
+
+- Restore the WizWallet brand lockup at the left of the desktop header; keep the workspace/page breadcrumb as secondary context beside it and the action controls aligned at the far right.
+- Add a narrower desktop breakpoint to reduce spacing and wordmark size without changing the mobile header layout.
+- Preserve all existing header controls and behavior. Static CSS review completed; live browser acceptance and deployment verification remain pending.
+
 ## V0.10.34 — Global Header Refresh
 
 - Refresh the shared application header with a clearer WizWallet brand lockup, elevated surface, refined action controls and a more legible staff workspace breadcrumb.
