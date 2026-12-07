@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.23 — Academy Focus**
+**Current implementation milestone: V0.10.34 — Global Header Refresh**
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -29,6 +29,14 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 - **V1.0 (planned):** launch only after school approval and release gates are satisfied. No real student data before approval.
 
 ## Implementation history
+
+### V0.10.34 — Global Header Refresh
+
+- Refresh the shared top application header with a stronger WizWallet brand lockup, refined action controls and a clearer staff workspace breadcrumb.
+- Preserve the existing PT Help, theme and install controls, their visibility rules, IDs and behavior. Keep student and staff navigation logic, role permissions, authentication and backend operations unchanged.
+- Responsive treatment for desktop and narrow mobile screens; retain dark mode, high-contrast palette and reduced-motion support.
+- Static source review completed. Desktop/mobile browser acceptance and live Cloudflare Pages deployment verification remain pending.
+
 
 ### Foundations (V0.1–V0.6a)
 - V0.1–V0.3: wallet, authentication, invite-based enrollment, individual rewards and store purchases.
