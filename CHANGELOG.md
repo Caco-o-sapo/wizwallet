@@ -1,5 +1,11 @@
 # Changelog
 
+## V0.10.38 — Desktop Header Vertical Offset
+
+- Lower the desktop header brand, workspace breadcrumb and action controls together by 7px after screenshot review showed the full content row still sitting too close to the top edge.
+- Keep the mobile header untouched and bump the stylesheet cache key so the adjustment is requested by browsers.
+- Source and cache-key checks completed; final visual acceptance remains pending.
+
 ## V0.10.37 — Header Stylesheet Cache Bust
 
 - Fix the desktop header alignment update not appearing because the stylesheet URL retained the previous cache-busting query string.
