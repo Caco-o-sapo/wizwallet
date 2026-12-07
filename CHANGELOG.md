@@ -1,5 +1,11 @@
 # Changelog
 
+## V0.10.37 — Header Stylesheet Cache Bust
+
+- Fix the desktop header alignment update not appearing because the stylesheet URL retained the previous cache-busting query string.
+- Update the stylesheet URL in the HTML entry point so browsers request the latest V0.10.36 vertical-centering rules.
+- Mobile CSS rules remain unchanged. Source references and stylesheet URL verified; browser/deployment confirmation remains pending.
+
 ## V0.10.36 — Desktop Header Vertical Alignment
 
 - Explicitly center the desktop header brand, workspace breadcrumb and action group within the header bar.
