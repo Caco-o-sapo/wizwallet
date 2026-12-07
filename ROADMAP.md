@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.35 — Desktop Header Alignment**
+**Current implementation milestone: V0.10.36 — Desktop Header Vertical Alignment**
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -29,6 +29,12 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 - **V1.0 (planned):** launch only after school approval and release gates are satisfied. No real student data before approval.
 
 ## Implementation history
+
+### V0.10.36 — Desktop Header Vertical Alignment
+
+- Vertically center the desktop header brand, breadcrumb and actions; normalize control heights and icon line boxes to prevent upward drift from inherited row/button styles.
+- Leave mobile header styling unchanged.
+- Static CSS review completed. Browser visual acceptance and live Cloudflare Pages deployment verification remain pending.
 
 ### V0.10.35 — Desktop Header Alignment
 
