@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.37 — Header Stylesheet Cache Bust**
+**Current implementation milestone: V0.10.38 — Desktop Header Vertical Offset**
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -29,6 +29,12 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 - **V1.0 (planned):** launch only after school approval and release gates are satisfied. No real student data before approval.
 
 ## Implementation history
+
+### V0.10.38 — Desktop Header Vertical Offset
+
+- Move the desktop header brand, breadcrumb and action controls down together by 7px to correct the visible top-heavy alignment reported after screenshot review.
+- Mobile rules remain untouched; update the stylesheet cache key.
+- Source verification completed. Awaiting screenshot-based visual acceptance after deployment.
 
 ### V0.10.37 — Header Stylesheet Cache Bust
 
