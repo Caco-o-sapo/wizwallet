@@ -1,5 +1,11 @@
 # Changelog
 
+## V0.10.36 — Desktop Header Vertical Alignment
+
+- Explicitly center the desktop header brand, workspace breadcrumb and action group within the header bar.
+- Normalize action button heights, line-height, margins and icon alignment to prevent inherited row styles from shifting controls upward.
+- Mobile header rules are untouched. Static CSS brace and selector review completed; browser visual verification and deployment confirmation remain pending.
+
 ## V0.10.35 — Desktop Header Alignment
 
 - Restore the WizWallet brand lockup at the left of the desktop header; keep the workspace/page breadcrumb as secondary context beside it and the action controls aligned at the far right.
