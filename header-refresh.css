@@ -68,7 +68,7 @@
   box-shadow:0 5px 12px #102b4b10;
 }
 .pilot>header .actions #help:before{
-  content:"PT";
+  content:"?";
   display:grid;
   place-items:center;
   width:22px;
