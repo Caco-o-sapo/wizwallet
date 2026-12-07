@@ -46,129 +46,32 @@ function clear(){resetTalk();resetAcademyHub();resetCheckout();resetStore();say(
 function handle(e){if(e.status===401){clear();say(tr("Session expired or sign-in unsuccessful. Please sign in again."),"error");}else say(tr("Unable to complete the request. Check your connection or contact school staff."),"error");}
 const PT_PREF="wizwallet-pt-help";
 try{portuguese=localStorage.getItem(PT_PREF)==="on";}catch{}
-let ptHelpTooltip=null,ptHelpAnchor=null,ptHelpTimer=0,ptHelpPreviousDescription=null;
-function ptHelpSourceText(anchor){
- return Array.from(anchor.children).filter(child=>child.classList?.contains("pt")).map(child=>child.textContent.trim()).filter(Boolean).join(" ");
-}
-function preparePtHelpNode(node){
- if(!node?.isConnected||!portuguese||staffPortuguese)return;
- node.parentElement?.classList.add("pt-help-anchor");
-}
-function ensurePtHelpTooltip(anchor){
- if(!ptHelpTooltip){
-  ptHelpTooltip=document.createElement("div");ptHelpTooltip.id="ptHelpTooltip";ptHelpTooltip.className="pt-help-tooltip";ptHelpTooltip.setAttribute("role","tooltip");ptHelpTooltip.hidden=true;
- }
- const host=anchor.closest("dialog[open]")||document.body;
- if(ptHelpTooltip.parentElement!==host)host.append(ptHelpTooltip);
- return ptHelpTooltip;
-}
-function positionPtHelpTooltip(anchor,tip){
- const rect=anchor.getBoundingClientRect();
- if(rect.bottom<0||rect.top>window.innerHeight)return false;
- tip.hidden=false;tip.style.left="12px";tip.style.top="12px";
- const box=tip.getBoundingClientRect(),gutter=12,gap=10;
- const maxLeft=Math.max(gutter,window.innerWidth-box.width-gutter);
- const left=Math.min(Math.max(gutter,rect.left),maxLeft);
- const below=window.innerHeight-rect.bottom-gutter>=box.height+gap;
- const above=rect.top-gutter>=box.height+gap;
- const top=below||!above?Math.min(window.innerHeight-box.height-gutter,rect.bottom+gap):Math.max(gutter,rect.top-box.height-gap);
- tip.style.left=left+"px";tip.style.top=top+"px";
- return true;
-}
-function hidePtHelpTooltip(){
- if(ptHelpTimer){clearTimeout(ptHelpTimer);ptHelpTimer=0;}
- if(ptHelpAnchor){
-  if(ptHelpPreviousDescription===null)ptHelpAnchor.removeAttribute("aria-describedby");
-  else ptHelpAnchor.setAttribute("aria-describedby",ptHelpPreviousDescription);
- }
- if(ptHelpTooltip){ptHelpTooltip.hidden=true;ptHelpTooltip.textContent="";}
- ptHelpAnchor=null;ptHelpPreviousDescription=null;
-}
-function showPtHelpTooltip(anchor,touch=false){
- if(!portuguese||staffPortuguese||!anchor?.isConnected)return;
- const text=ptHelpSourceText(anchor);if(!text)return;
- if(ptHelpAnchor!==anchor)hidePtHelpTooltip();
- const tip=ensurePtHelpTooltip(anchor);tip.textContent=text;tip.hidden=false;
- if(!positionPtHelpTooltip(anchor,tip)){hidePtHelpTooltip();return;}
- if(ptHelpAnchor!==anchor){
-  ptHelpPreviousDescription=anchor.getAttribute("aria-describedby");
-  const ids=(ptHelpPreviousDescription||"").split(/\s+/).filter(Boolean);
-  if(!ids.includes("ptHelpTooltip"))anchor.setAttribute("aria-describedby",ids.concat("ptHelpTooltip").join(" "));
-  ptHelpAnchor=anchor;
- }
- if(touch){
-  if(ptHelpTimer)clearTimeout(ptHelpTimer);
-  ptHelpTimer=window.setTimeout(()=>{ptHelpTimer=0;hidePtHelpTooltip();},3200);
- }
-}
-function ptPointerOverTooltip(event){
- if(!ptHelpTooltip||ptHelpTooltip.hidden||typeof event.clientX!=="number"||typeof event.clientY!=="number")return false;
- const rect=ptHelpTooltip.getBoundingClientRect();
- return event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom;
-}
-document.addEventListener("pointerover",event=>{
- if(event.pointerType==="touch"||!portuguese||staffPortuguese||ptPointerOverTooltip(event))return;
- const anchor=event.target.closest?.(".pt-help-anchor");
- if(!anchor||anchor.contains(event.relatedTarget))return;
- if(ptHelpTimer){clearTimeout(ptHelpTimer);ptHelpTimer=0;}
- showPtHelpTooltip(anchor);
-});
-document.addEventListener("pointerout",event=>{
- if(event.pointerType==="touch"||ptPointerOverTooltip(event))return;
- const anchor=event.target.closest?.(".pt-help-anchor");
- if(!anchor||anchor.contains(event.relatedTarget))return;
- if(anchor.contains(document.activeElement))return;
- const nextAnchor=event.relatedTarget?.closest?.(".pt-help-anchor");
- if(nextAnchor){showPtHelpTooltip(nextAnchor);return;}
- if(ptHelpAnchor===anchor)hidePtHelpTooltip();
-});
-document.addEventListener("pointermove",event=>{
- if(event.pointerType==="touch"||!ptHelpAnchor||!ptHelpTooltip||ptHelpTooltip.hidden||ptPointerOverTooltip(event))return;
- const nextAnchor=event.target.closest?.(".pt-help-anchor");
- if(nextAnchor){if(nextAnchor!==ptHelpAnchor)showPtHelpTooltip(nextAnchor);return;}
- if(!ptHelpAnchor.contains(document.activeElement))hidePtHelpTooltip();
-});
-document.addEventListener("pointerdown",event=>{
- if(!portuguese||staffPortuguese)return;
- const anchor=event.target.closest?.(".pt-help-anchor");
- if(event.pointerType==="touch"&&anchor){showPtHelpTooltip(anchor,true);return;}
- if(ptHelpAnchor&&!ptHelpAnchor.contains(event.target))hidePtHelpTooltip();
-},true);
-document.addEventListener("focusin",event=>{
- if(!portuguese||staffPortuguese)return;
- const anchor=event.target.closest?.(".pt-help-anchor");
- if(anchor)showPtHelpTooltip(anchor);
-});
-document.addEventListener("focusout",event=>{
- const anchor=event.target.closest?.(".pt-help-anchor");
- if(anchor&&!anchor.contains(event.relatedTarget)&&!anchor.matches(":hover")&&ptHelpAnchor===anchor)hidePtHelpTooltip();
-});
-function refreshPtHelpTooltip(){
- if(!ptHelpAnchor||!ptHelpTooltip||ptHelpTooltip.hidden)return;
- if(!ptHelpAnchor.isConnected||!positionPtHelpTooltip(ptHelpAnchor,ptHelpTooltip))hidePtHelpTooltip();
-}
-window.addEventListener("scroll",refreshPtHelpTooltip,true);
-window.addEventListener("resize",refreshPtHelpTooltip);
 function ptGuide(message,tag="p",style="pt-guide"){
- const node=el(tag,message,("pt "+style).trim());node.lang="pt-BR";node.hidden=true;
- if(portuguese&&!staffPortuguese)requestAnimationFrame(()=>preparePtHelpNode(node));
+ const node=el(tag,message,("pt "+style).trim());node.lang="pt-BR";node.hidden=staffPortuguese||!portuguese;
  return node;
 }
 function help(){
  const enabled=!staffPortuguese&&portuguese;
  document.querySelectorAll(".pt").forEach(e=>{
-  e.hidden=true;e.lang="pt-BR";
-  if(e.parentElement)e.parentElement.classList.toggle("pt-help-anchor",enabled);
+  e.hidden=!enabled;e.lang="pt-BR";
  });
  document.documentElement.dataset.ptHelp=enabled?"on":"off";
- if(!enabled)hidePtHelpTooltip();
- $("help").setAttribute("aria-pressed",String(portuguese));
- $("help").textContent=staffPortuguese?"Português":portuguese?"PT Help ✓":"PT Help";$("help").hidden=staffPortuguese;
- $("help").title=enabled?"Ajuda ativa: passe o cursor, use Tab ou toque em um item para ver a explicação. Clique para desativar.":"Ativar ajuda em português";
- $("settingsHelp").setAttribute("aria-pressed",String(portuguese));
- $("settingsHelp").textContent=portuguese?"PT Help: On":"PT Help: Off";$("settingsHelp").hidden=staffPortuguese;
+ $("help").setAttribute("aria-pressed",String(enabled));
+ $("help").textContent=staffPortuguese?"Português":enabled?"PT Help ✓":"PT Help";
+ $("help").hidden=staffPortuguese;
+ $("help").title=enabled?"Ajuda em português ativada: as traduções aparecem logo abaixo dos textos em inglês. Clique para ocultar.":"Mostrar traduções e explicações em português";
+ $("settingsHelp").setAttribute("aria-pressed",String(enabled));
+ $("settingsHelp").textContent=enabled?"PT Help: On":"PT Help: Off";
+ $("settingsHelp").hidden=staffPortuguese;
 }
-$("help").onclick=()=>{portuguese=!portuguese;try{localStorage.setItem(PT_PREF,portuguese?"on":"off");}catch{}help();};
+function togglePtHelp(){
+ if(staffPortuguese)return;
+ portuguese=!portuguese;
+ try{localStorage.setItem(PT_PREF,portuguese?"on":"off");}catch{}
+ help();
+}
+$("help").onclick=togglePtHelp;
+$("settingsHelp").onclick=togglePtHelp;
 help();
 $("loginForm").onsubmit=async e=>{
  e.preventDefault();if(busy)return;busy=true;const b=e.target.querySelector("button");b.disabled=true;say(tr("Signing in..."));
