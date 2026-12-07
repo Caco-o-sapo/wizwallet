@@ -283,3 +283,15 @@
     min-height:42px;
   }
 }
+
+
+/* V0.10.38 — lower the desktop header content as a group.
+   Screenshot review showed the whole content row sitting too close to the top edge. */
+@media(min-width:761px){
+  .pilot>header>.pilot-brand,
+  .pilot>header>.desktop-breadcrumb,
+  .pilot>header>.actions{
+    position:relative;
+    top:7px;
+  }
+}
