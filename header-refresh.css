@@ -174,3 +174,50 @@
 }
 :root[data-motion=reduce] .pilot>header .actions .quiet{transition:none}
 :root[data-motion=reduce] .pilot>header .actions .quiet:hover{transform:none}
+
+
+/* V0.10.35 — restore the brand anchor in the desktop header.
+   The workspace breadcrumb is secondary context, not a replacement for the logo. */
+@media(min-width:761px){
+  .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden]))>header{
+    justify-content:flex-start;
+    gap:clamp(14px,2vw,28px);
+  }
+  .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden]))>header>.pilot-brand{
+    display:flex!important;
+    order:1;
+    flex:0 0 auto;
+    max-width:245px;
+  }
+  .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden]))>header>.desktop-breadcrumb{
+    order:2;
+    flex:1 1 auto;
+    min-width:0;
+    padding-left:clamp(12px,1.5vw,22px);
+    border-left:1px solid var(--line);
+  }
+  .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden]))>header>.actions{
+    order:3;
+    flex:0 0 auto;
+    margin-left:auto;
+  }
+}
+@media(min-width:761px) and (max-width:1050px){
+  .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden]))>header{
+    gap:12px;
+    padding-inline:12px;
+  }
+  .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden]))>header>.pilot-brand{
+    max-width:205px;
+    gap:9px;
+  }
+  .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden]))>header .wordmark{
+    font-size:21px;
+  }
+  .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden]))>header>.desktop-breadcrumb{
+    padding-left:12px;
+  }
+  .pilot:has(#dashboard:not([hidden]) #adminNav:not([hidden]))>header .actions .quiet{
+    padding-inline:9px;
+  }
+}
