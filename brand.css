@@ -111,23 +111,26 @@
 
 /* V0.10.29 — compact student home */
 #dashboard[data-role=student] #wallet{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
-#dashboard[data-role=student] .student-home-card{position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:24px 28px;border-radius:20px;color:#fff;background:linear-gradient(112deg,#102b4b 0%,#173e62 58%,var(--book-hero,#99421f) 100%);box-shadow:0 12px 30px #102b4b18}
-#dashboard[data-role=student] .student-home-card:before{content:"";position:absolute;inset:0;z-index:-1;background:url("assets/wiz-pattern.svg") repeat;opacity:.14;pointer-events:none}
-#dashboard[data-role=student] .student-home-card>.dashboard-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:0;margin:0 0 15px;padding:0 0 16px;border:0;border-bottom:1px solid #ffffff30;border-radius:0;background:transparent;color:inherit;box-shadow:none;overflow:visible;isolation:auto}
+#dashboard[data-role=student] .student-home-card{position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:26px 30px;border:1px solid #ffffff24;border-radius:22px;color:#fff;background:radial-gradient(ellipse at 88% 12%,#43c7e52b 0%,transparent 38%),linear-gradient(118deg,#102b4b 0%,#16476b 56%,#0b7895 100%);box-shadow:0 16px 38px #102b4b30}
+#dashboard[data-role=student] .student-home-card:before{content:"";position:absolute;inset:0;z-index:-1;background:url("assets/wiz-pattern.svg") repeat;opacity:.09;pointer-events:none}
+#dashboard[data-role=student] .student-home-card:after{content:"";position:absolute;right:-96px;top:-170px;z-index:-1;width:320px;height:320px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 30px #ffffff08,0 0 0 62px #ffffff05;pointer-events:none}
+#dashboard[data-role=student] .student-home-card>.dashboard-hero{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:0;margin:0 0 18px;padding:0 0 18px;border:0;border-bottom:1px solid #ffffff28;border-radius:0;background:transparent;color:inherit;box-shadow:none;overflow:visible;isolation:auto}
 #dashboard[data-role=student] .student-home-card>.dashboard-hero:before{display:none}
 #dashboard[data-role=student] .student-home-card .hero-person{gap:14px;min-width:0}
 #dashboard[data-role=student] .student-home-card .hero-person h1{color:#fff}
-#dashboard[data-role=student] .student-home-card .hero-label{color:#c5deef}
-#dashboard[data-role=student] .student-home-card .dashboard-hero .muted{color:#d2e4f3}
-#dashboard[data-role=student] .student-home-card .hero-tag{color:#e6f1f8;background:#ffffff18}
+#dashboard[data-role=student] .student-home-card .hero-label{color:#c8e5f2}
+#dashboard[data-role=student] .student-home-card .dashboard-hero .muted{color:#d6e8f3}
+#dashboard[data-role=student] .student-home-card .hero-tag{color:#e6f4fa;background:#ffffff16;border:1px solid #ffffff20}
 #dashboard[data-role=student] .student-home-card .hero-right #logout{background:#fff;color:#102b4b;border:0}
-#dashboard[data-role=student] .student-home-balance{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,190px);gap:20px;align-items:center;min-width:0}
-#dashboard[data-role=student] .student-home-balance .wally-balance-copy{display:grid;gap:5px;min-width:0;position:relative;z-index:1}
-#dashboard[data-role=student] .student-home-balance .eyebrow{color:#c5deef}
-#dashboard[data-role=student] .student-home-balance .amount{margin:2px 0;color:#f9d477;font-size:clamp(36px,4vw,48px);font-weight:850;line-height:1.05;overflow-wrap:anywhere}
-#dashboard[data-role=student] .student-home-balance .muted,#dashboard[data-role=student] .student-home-balance .pt{margin:0;color:#d2e4f3}
-#dashboard[data-role=student] .student-home-balance .wizcard-wallet-button{justify-self:start;margin-top:7px;background:var(--book-accent,#9a4a20);color:#fff}
-#dashboard[data-role=student] .student-home-balance .wally-balance-art{width:100%;max-width:190px;justify-self:end;align-self:center}
+#dashboard[data-role=student] .student-home-balance{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,190px);gap:24px;align-items:center;min-width:0}
+#dashboard[data-role=student] .student-home-balance .wally-balance-copy{display:grid;gap:7px;min-width:0;position:relative;z-index:1}
+#dashboard[data-role=student] .student-home-balance .eyebrow{color:#c8e5f2}
+#dashboard[data-role=student] .student-home-balance .amount{margin:2px 0;color:#ffe08a;font-size:clamp(36px,4vw,48px);font-weight:850;line-height:1.05;overflow-wrap:anywhere;text-shadow:0 2px 16px #07162a55}
+#dashboard[data-role=student] .student-home-balance .muted,#dashboard[data-role=student] .student-home-balance .pt{margin:0;color:#d6e8f3}
+#dashboard[data-role=student] .student-home-balance .wizcard-wallet-button{justify-self:start;margin-top:8px;background:linear-gradient(135deg,#ffe08a,#eabf55);color:#102b4b;border:1px solid #ffecb6;box-shadow:0 6px 16px #07162a35;font-weight:800}
+#dashboard[data-role=student] .student-home-balance .wizcard-wallet-button:hover{filter:brightness(1.05)}
+#dashboard[data-role=student] .student-home-balance .wizcard-wallet-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#dashboard[data-role=student] .student-home-balance .wally-balance-art{width:100%;max-width:190px;justify-self:end;align-self:center;filter:drop-shadow(0 10px 14px #07162a55)}
 #dashboard[data-role=student] .student-launchpad{display:grid;gap:14px;padding:18px 20px}
 .student-launchpad-heading{display:grid;gap:3px}
 .student-launchpad-heading h2{margin:0;font-size:19px}
@@ -204,6 +207,8 @@
  .student-school-link{padding:6px 8px}
 }
 :root[data-contrast=high] #dashboard[data-role=student] .student-home-card{background:var(--panel);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+:root[data-contrast=high] #dashboard[data-role=student] .student-home-card:before,:root[data-contrast=high] #dashboard[data-role=student] .student-home-card:after{display:none}
+:root[data-contrast=high] #dashboard[data-role=student] .student-home-card>.dashboard-hero{border-bottom-color:var(--line)}
 :root[data-contrast=high] #dashboard[data-role=student] .student-home-card .hero-person h1,:root[data-contrast=high] #dashboard[data-role=student] .student-home-card .hero-label,:root[data-contrast=high] #dashboard[data-role=student] .student-home-card .hero-tag,:root[data-contrast=high] #dashboard[data-role=student] .student-home-balance .eyebrow,:root[data-contrast=high] #dashboard[data-role=student] .student-home-balance .amount,:root[data-contrast=high] #dashboard[data-role=student] .student-home-balance .muted,:root[data-contrast=high] #dashboard[data-role=student] .student-home-balance .pt{color:var(--ink);background:transparent}
 :root[data-contrast=high] #dashboard[data-role=student] .student-home-card .dashboard-hero .muted{color:var(--muted)}
 :root[data-contrast=high] #dashboard[data-role=student] .student-home-card .hero-right #logout,:root[data-contrast=high] #dashboard[data-role=student] .student-home-balance .wizcard-wallet-button{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
