@@ -1,11 +1,5 @@
 # Changelog
 
-## V0.10.31 — Inline Portuguese Help
-
-- Show Portuguese guidance directly below its related English text while PT Help is enabled; no hover, focus, touch discovery or floating tooltip.
-- Keep original text and controls intact, synchronize the header and Settings toggles, and make mobile checklist translations visible when enabled.
-- JavaScript syntax, CSS brace balance and source-level toggle checks passed. Full browser acceptance remains pending.
-
 ## V0.10.30 — Contextual Portuguese Help
 
 - Keep Portuguese guidance out of the page layout. The original paragraphs, labels, buttons and form controls remain unchanged; one floating tooltip shows the relevant explanation when the related item is hovered, keyboard-focused or tapped.
