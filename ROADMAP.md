@@ -1,6 +1,6 @@
 # WizWallet — Roadmap
 
-**Current implementation milestone: V0.10.34 — Global Header Refresh**
+**Current implementation milestone: V0.10.35 — Desktop Header Alignment**
 
 Private pilot; fictional accounts only. Implementation, database verification, browser acceptance and production approval are separate milestones.
 
@@ -29,6 +29,12 @@ Private pilot; fictional accounts only. Implementation, database verification, b
 - **V1.0 (planned):** launch only after school approval and release gates are satisfied. No real student data before approval.
 
 ## Implementation history
+
+### V0.10.35 — Desktop Header Alignment
+
+- Restore the WizWallet logo/wordmark as the leading desktop header element, with the workspace breadcrumb as secondary context and action buttons aligned to the right.
+- Add compact desktop spacing for intermediate viewport widths; leave mobile styling and navigation behavior unchanged.
+- Static source review completed. Visual browser acceptance and live Cloudflare Pages deployment verification remain pending.
 
 ### V0.10.34 — Global Header Refresh
 
